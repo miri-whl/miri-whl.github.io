@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="../../changelog.html" title="What each release delivered">
-    <span class="v">0.9.0</span><span class="what">changelog</span></a>
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -46,6 +46,19 @@
     
     
     <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
     
     
   </div>
@@ -87,7 +100,7 @@
     
     
     
-    <span class="planned"><span>Introspection schema</span><span class="mark">planned</span></span>
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
     
     
   </div>
@@ -184,7 +197,7 @@ $ echo $?
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>A documented-typed argument given a value outside its type (an unparseable version for <code>--since</code>, a path that cannot exist, a value outside an enumerated set) is accepted and reported as success rather than answered with <code>VALIDATION</code> — the check&#x27;s other clauses all presuppose a failure, so without this one a CLI that never rejects anything passes by never failing, and its callers cannot tell a real answer from a silently coerced one</li><li>An induced failure exits non-zero with prose only — no JSON error payload on the machine channel</li><li>The error payload lacks <code>error.code</code>, or lacks <code>ok: false</code>, on a failing invocation</li><li>Error codes appear nowhere in the documented wire contract, leaving message text as the only branching surface</li><li>The same induced failure yields an <code>error.code</code> different from the documented one</li><li>A standard code is raised with a meaning other than the one the error envelope §4 gives it, or a code of the tool&#x27;s own covers a situation a standard code already describes: a caller that recognizes AUTH has to be right about what it has been told, and a tool raising AUTH for a missing file makes every caller&#x27;s handling wrong</li><li><code>schema_version</code> is emitted as a JSON number rather than the string &quot;1&quot;: the envelope pins it to an integer string because three surfaces had already diverged on the format, one emitting 1 and one &quot;1.0&quot;</li>
+  <li>A documented-typed argument given a value outside its type (an unparseable version for <code>--since</code>, a path that cannot exist, a value outside an enumerated set) is accepted and reported as success rather than answered with <code>VALIDATION</code> — the check&#x27;s other clauses all presuppose a failure, so without this one a CLI that never rejects anything passes by never failing, and its callers cannot tell a real answer from a silently coerced one</li><li>An induced failure exits non-zero with prose only — no JSON error payload on the machine channel</li><li>The error payload lacks <code>error.code</code>, or lacks <code>ok: false</code>, on a failing invocation</li><li>Error codes appear nowhere in the documented wire contract, leaving message text as the only branching surface</li><li>The artifact emits a describe-v2 document and a command that can fail carries no <code>error_codes</code>. From v2 the describe document IS the documented wire contract for codes, so a consumer learns the set without a per-tool side table and this check can induce a failure and compare the code against what was declared. The clause applies only to a describe-v2 document, since v1 has no field to carry the list</li><li>An induced failure yields a code absent from the command&#x27;s declared <code>error_codes</code>: a declared set a tool raises outside of is worse than no declaration, because a consumer that trusted it wrote no fallback branch</li><li>The same induced failure yields an <code>error.code</code> different from the documented one</li><li>A standard code is raised with a meaning other than the one the error envelope §4 gives it, or a code of the tool&#x27;s own covers a situation a standard code already describes: a caller that recognizes AUTH has to be right about what it has been told, and a tool raising AUTH for a missing file makes every caller&#x27;s handling wrong</li><li><code>schema_version</code> is emitted as a JSON number rather than the string &quot;1&quot;: the envelope pins it to an integer string because three surfaces had already diverged on the format, one emitting 1 and one &quot;1.0&quot;</li>
 </ul>
 
 
@@ -232,7 +245,7 @@ canonical <a href="https://miri-whl.github.io/checks/cli/MIRI-CLI-013.html" clas
 </div>
 
 <div class="footer">
-  <span>miri-standard · 0.9.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>

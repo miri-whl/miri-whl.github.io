@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="changelog.html" title="What each release delivered">
-    <span class="v">0.9.0</span><span class="what">changelog</span></a>
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -46,6 +46,19 @@
     
     
     <a href="origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="families.html">Check families</a>
+    
+    
+    
+    <a href="error-envelope.html">The error envelope</a>
     
     
   </div>
@@ -87,7 +100,7 @@
     
     
     
-    <span class="planned"><span>Introspection schema</span><span class="mark">planned</span></span>
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
     
     
   </div>
@@ -155,6 +168,7 @@
 <h2 id="abstract">Abstract</h2>
 <p>The <a href="discovery-contract.html">Discovery Contract</a> places obligations on two programs. The <a href="consumer-conformance.html">Consumer Conformance</a> profile numbers the ones that bind a <strong>consumer</strong> and states plainly that it does not score the rest. This document is that rest: <strong>eighteen</strong> checks — the IDs are sparse and grouped in tens by category, so the range below is an address space rather than a count — running from <code>MIRI-SURFACE-001</code> through <code>MIRI-SURFACE-051</code>, weighted to 100, defining what a conformant <strong>metadata-query surface</strong> is.</p>
 <p>Without it the contract&#x27;s most load-bearing guarantees — that the envelope cannot be forged, that absence is distinguishable from failure, that discovery never executes an unvetted package — are normative prose with nothing verifying them. A reference implementation could regress on every one and no check in this standard would fire.</p>
+<p><strong>A product that ships several artifacts.</strong> Where this artifact is one of several a product ships, each family is scored on its own and no blended number is reported; a build fails when any applicable family reports a MUST failure, and a family reporting <code>undetermined</code> does not fail it. Artifacts are recognized as one product by their purl, and nothing is inferred about an artifact that was not judged. See <a href="families.html">Check Families §3.1 and §5</a>.</p>
 <h2 id="1-what-this-document-is">1. What This Document Is</h2>
 <p>A <strong>surface</strong> is any program that answers the <a href="discovery-contract.html">Discovery Contract §3</a> operations: the MCP context server that is the contract&#x27;s first binding, and any future binding of the same operations over a different transport. It sits between an installed environment and a consumer, and its job is narrow — read metadata, wrap it, relay it, and never do anything else.</p>
 <p>That narrowness is the point. Most of what this profile checks is the surface <strong>not</strong> doing something: not executing the package it is describing, not fetching what the package&#x27;s metadata points at, not merging publisher bytes into its own namespace, not serving a document outside a closed set, not repairing what it could not parse.</p>
@@ -282,7 +296,7 @@
 </script>
 
 <div class="footer">
-  <span>miri-standard · 0.9.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>

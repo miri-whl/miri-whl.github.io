@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="../../changelog.html" title="What each release delivered">
-    <span class="v">0.9.0</span><span class="what">changelog</span></a>
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -46,6 +46,19 @@
     
     
     <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
     
     
   </div>
@@ -87,7 +100,7 @@
     
     
     
-    <span class="planned"><span>Introspection schema</span><span class="mark">planned</span></span>
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
     
     
   </div>
@@ -153,7 +166,7 @@
   <span class="badge deprecated">must</span>
   <span class="badge maintenance">severity MEDIUM · 3</span>
   <span class="tag">weight 4</span>
-  
+  <span class="tag">conditional</span>
   
   <span class="tag">Agent Metadata §4.2</span><span class="tag">schema</span>
 </div>
@@ -186,7 +199,7 @@
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li><code>agent-metadata/usage-patterns.json</code> is absent</li><li>The top level lacks version, generated_at, or patterns</li><li>A pattern entry lacks any of id, name, description, complexity, category, or code</li><li><code>patterns</code> is present but an empty array. The two clauses below quantify over the pattern list, so an empty one satisfies them vacuously — and usage-patterns.json is the document whose entire value is its contents. The standard already says this for advisory sources (MIRI-PY-021, &quot;absent, null, or an empty array&quot;) and did not say it here. Raised by the miri-py team from scoring five real wheels.</li><li>A <code>categories</code> or <code>learning_paths</code> entry lists a pattern id that no pattern defines</li>
+  <li>APPLICABILITY. This check applies only to a library. A wheel is a library when its <code>lifecycle.json</code> declares <code>artifact_kind: &quot;library&quot;</code>, declares no <code>artifact_kind</code>, or is absent altogether. A wheel declaring <code>artifact_kind: &quot;tool&quot;</code> EXCLUDES this check from the numerator and the denominator alike, and the linter MUST report the exclusion and its reason. The predicate is read from the declaration only: a linter MUST NOT infer the kind from an entry point, a module layout, or a name, because an inferred kind makes the score depend on the linter. A wheel that ships both a command line and an import API is a library</li><li><code>agent-metadata/usage-patterns.json</code> is absent</li><li>The top level lacks version, generated_at, or patterns</li><li>A pattern entry lacks any of id, name, description, complexity, category, or code</li><li><code>patterns</code> is present but an empty array. The two clauses below quantify over the pattern list, so an empty one satisfies them vacuously — and usage-patterns.json is the document whose entire value is its contents. The standard already says this for advisory sources (MIRI-PY-021, &quot;absent, null, or an empty array&quot;) and did not say it here. Raised by the miri-py team from scoring five real wheels.</li><li>A <code>categories</code> or <code>learning_paths</code> entry lists a pattern id that no pattern defines</li>
 </ul>
 
 
@@ -228,7 +241,7 @@ canonical <a href="https://miri-whl.github.io/checks/python/MIRI-PY-008.html" cl
 </div>
 
 <div class="footer">
-  <span>miri-standard · 0.9.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>

@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="changelog.html" title="What each release delivered">
-    <span class="v">0.9.0</span><span class="what">changelog</span></a>
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -46,6 +46,19 @@
     
     
     <a href="origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="families.html">Check families</a>
+    
+    
+    
+    <a href="error-envelope.html">The error envelope</a>
     
     
   </div>
@@ -87,7 +100,7 @@
     
     
     
-    <span class="planned"><span>Introspection schema</span><span class="mark">planned</span></span>
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
     
     
   </div>
@@ -145,7 +158,7 @@
 </nav>
 <main class="content"><div class="inner">
 
-<div class="spec-eyebrow"><span>Document <b>docs/glossary.md</b></span><span>Version <b>0.9.0</b></span></div>
+<div class="spec-eyebrow"><span>Document <b>docs/glossary.md</b></span><span>Version <b>0.10.0</b></span></div>
 <h1>Glossary</h1>
 
 <p class="lede">Every term this standard defines, and a few it deliberately does not.</p>
@@ -168,6 +181,8 @@
 <div class="tablewrap"><table><thead><tr><th></th><th><code>ok</code></th><th><code>present</code></th><th>Means</th></tr></thead><tbody><tr><td><strong>served</strong></td><td><code>true</code></td><td><code>true</code></td><td>here it is</td></tr><tr><td><strong>absent</strong></td><td><code>true</code></td><td><code>false</code></td><td>the surface answered; the thing does not exist</td></tr><tr><td><strong>error</strong></td><td><code>false</code></td><td><em>omitted</em></td><td>the surface could not answer</td></tr></tbody></table></div>
 <p>Collapsing absent into error makes a consumer retry something that will never succeed. Collapsing it into served with an empty payload makes a consumer report &quot;no advisories&quot; when it means &quot;no advisory file&quot;. Three outcomes, never two.</p>
 <p><strong><code>reason</code></strong> (<a href="discovery-contract.html">Discovery Contract §4.1</a>) — free text explaining an absence, <strong>for humans only</strong>. A consumer branches on <code>ok</code> and <code>present</code> and never on <code>reason</code>; a surface never copies publisher bytes into it. It is omitted entirely when <code>ok</code> is <code>false</code>, because a failure is the response a consumer scrutinizes least and free text there is an injection channel wearing a helpful label.</p>
+<p><strong>Describe document</strong> (<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">CLI Lifecycle §3-6</a>; <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json"><code>describe-v2.json</code></a>) — what an artifact says about <strong>itself</strong>: identity, support state, advisory sources, and its command surface. A command line serves it from <code>--describe</code>; an MCP server serves the same document from the reserved <code>miri_describe</code> tool, which is why the schema stopped being called <code>cli-describe</code> at v2. Not to be confused with the Discovery Contract&#x27;s <code>document</code> operation, which serves a <em>package&#x27;s</em> metadata to a consumer: this one is the artifact describing itself, and the two travel in opposite directions.</p>
+<p><strong>Artifact kind</strong> (<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/lifecycle-security-metadata.md">Lifecycle §3.4</a>; <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/lifecycle-v1.json"><code>lifecycle-v1.json</code></a>) — whether a wheel is a <code>library</code>, code another program imports, or a <code>tool</code>, a program people and agents drive with no import API it asks anyone to use. Five <code>MIRI-PY</code> checks judge the import API, so for a tool they are <strong>excluded</strong> rather than failed. Absent means <code>library</code>, which is why no wheel published before 0.10.0 moved. Declared, never inferred: reading the kind off an entry point or a module layout would make a score depend on the linter rather than the artifact. A wheel that ships both is a library, because the import API is still a surface it offers.</p>
 <p><strong>Error envelope</strong> (<a href="error-envelope.html">The Error Envelope</a>; <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/error-envelope-v1.json"><code>error-envelope-v1.json</code></a>) — the failure response every Miri artifact with a machine channel emits: <code>ok: false</code> plus an <code>error</code> object carrying a machine <code>code</code> and a <code>retryable</code> boolean. Not to be confused with the <strong>envelope</strong> above, which wraps every Discovery Contract response, success included. This one is only the failure shape, and it is shared across families: a command line, a metadata surface and an MCP server all speak it. <code>retryable</code> is the field a caller routes on, and it is <code>true</code> only when the identical call may later succeed.</p>
 <p><strong>Standard code, and the floor</strong> (<a href="error-envelope.html">The Error Envelope §4</a>) — the five codes every Miri artifact shares: <code>TRANSIENT</code>, <code>VALIDATION</code>, <code>AUTH</code>, <code>CONFIRMATION_REQUIRED</code>, <code>FLAG_REMOVED</code>. &quot;Floor&quot; rather than &quot;vocabulary&quot; is the point. An artifact raises each one wherever its meaning applies, may add codes of its own for situations none of the five covers, and never gives a standard name another meaning. A code earns a place in the five by being a situation every machine-facing artifact reaches, which is why a code two or three tools happen to share stays a tool&#x27;s own: a defined code carries an obligation to raise it.</p>
 <p><strong>Refinement</strong> (<a href="error-envelope.html">The Error Envelope §6</a>) — a narrower code a specification defines for a situation a standard code already covers, declaring which standard code it refines. The Discovery Contract&#x27;s <code>INVALID_INPUT</code> refines <code>VALIDATION</code> and its <code>UNAUTHENTICATED</code> refines <code>AUTH</code>. A consumer that does not recognize a refined code treats it as the declared parent, which is what the mechanism buys: a client that knows only the five branches correctly on every Miri error ever defined. A refinement inherits its parent&#x27;s <code>retryable</code>, and where a code has been refined its parent is not also raised, so one situation keeps one name. Distinct from a tool&#x27;s <strong>own code</strong> (§5), which refines nothing because by definition no standard code describes it.</p>
@@ -281,7 +296,7 @@
 </script>
 
 <div class="footer">
-  <span>miri-standard · 0.9.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>

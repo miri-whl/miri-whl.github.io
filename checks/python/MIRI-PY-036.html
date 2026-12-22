@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="../../changelog.html" title="What each release delivered">
-    <span class="v">0.9.0</span><span class="what">changelog</span></a>
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -46,6 +46,19 @@
     
     
     <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
     
     
   </div>
@@ -87,7 +100,7 @@
     
     
     
-    <span class="planned"><span>Introspection schema</span><span class="mark">planned</span></span>
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
     
     
   </div>
@@ -153,7 +166,7 @@
   <span class="badge deprecated">must</span>
   <span class="badge maintenance">severity MEDIUM · 3</span>
   <span class="tag">weight 3</span>
-  
+  <span class="tag">conditional</span>
   <span class="tag">requires execution</span>
   <span class="tag">Miri Wheel Ext. §6</span><span class="tag">Agent Metadata Spec §5.4 (Generation Invariants)</span>
 </div>
@@ -185,7 +198,7 @@ AttributeError: module &#x27;weather_sdk&#x27; has no attribute &#x27;show_quick
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>Any §6.1 discovery function is absent from the package&#x27;s top-level namespace after installing the wheel into a clean venv</li><li>Calling a discovery function raises, or returns a path that does not exist in the installed distribution</li><li>Returned data contradicts the shipped files — e.g. <code>list_examples()</code> disagrees with <code>AGENT_EXAMPLES.json</code> or with the contents of <code>examples/</code>, or <code>get_agent_metadata()</code> disagrees with <code>agent-metadata/</code></li><li>An <code>sdk-manifest.json</code> api_index entry does not resolve against the installed package — the named class or function is absent, or a listed <code>key_methods</code> / <code>init_params</code> entry disagrees with the object&#x27;s actual <code>inspect.signature</code></li><li>An api_index entry names a console-script entry point declared in the wheel&#x27;s <code>entry_points</code> (<code>console_scripts</code>) — the CLI surface belongs in the CLI standard&#x27;s <code>--describe</code>, not api_index, and MUST be excluded from it (Generation Invariant §5.4)</li><li>A public definition importable from the installed package has no <code>api_index</code> entry reaching it, counting a module entry&#x27;s <code>members</code> and a class entry&#x27;s <code>key_methods</code> as reaching one. PUBLIC is defined in Agent Metadata §5.4 rather than left to the linter. It covers a name not beginning with <code>_</code> (except <code>__init__</code> and <code>__call__</code>), governed by <code>__all__</code> where a module declares one, counted once at its definition rather than at each re-export, and excluding inherited methods. Where <code>surface_coverage</code> is <code>declared</code>, a definition matched by a <code>surface_scope.exclude</code> pattern is out of scope and does not fire; where <code>surface_coverage</code> is absent or <code>complete</code>, every public definition is in scope. Console-script entry points are excluded by the clause above and never fire this one. This clause needs no execution, because the wheel carries its own sources and the comparison is a pure static one. It sits in this check for cohesion, and <code>MIRI-PY-043</code> deliberately does not depend on it, so that a linter declining to execute code can still settle coverage for itself</li>
+  <li>APPLICABILITY. This check applies only to a library. A wheel is a library when its <code>lifecycle.json</code> declares <code>artifact_kind: &quot;library&quot;</code>, declares no <code>artifact_kind</code>, or is absent altogether. A wheel declaring <code>artifact_kind: &quot;tool&quot;</code> EXCLUDES this check from the numerator and the denominator alike, and the linter MUST report the exclusion and its reason. The predicate is read from the declaration only: a linter MUST NOT infer the kind from an entry point, a module layout, or a name, because an inferred kind makes the score depend on the linter. A wheel that ships both a command line and an import API is a library</li><li>Any §6.1 discovery function is absent from the package&#x27;s top-level namespace after installing the wheel into a clean venv</li><li>Calling a discovery function raises, or returns a path that does not exist in the installed distribution</li><li>Returned data contradicts the shipped files — e.g. <code>list_examples()</code> disagrees with <code>AGENT_EXAMPLES.json</code> or with the contents of <code>examples/</code>, or <code>get_agent_metadata()</code> disagrees with <code>agent-metadata/</code></li><li>An <code>sdk-manifest.json</code> api_index entry does not resolve against the installed package — the named class or function is absent, or a listed <code>key_methods</code> / <code>init_params</code> entry disagrees with the object&#x27;s actual <code>inspect.signature</code></li><li>An api_index entry names a console-script entry point declared in the wheel&#x27;s <code>entry_points</code> (<code>console_scripts</code>) — the CLI surface belongs in the CLI standard&#x27;s <code>--describe</code>, not api_index, and MUST be excluded from it (Generation Invariant §5.4)</li><li>A public definition importable from the installed package has no <code>api_index</code> entry reaching it, counting a module entry&#x27;s <code>members</code> and a class entry&#x27;s <code>key_methods</code> as reaching one. PUBLIC is defined in Agent Metadata §5.4 rather than left to the linter. It covers a name not beginning with <code>_</code> (except <code>__init__</code> and <code>__call__</code>), governed by <code>__all__</code> where a module declares one, counted once at its definition rather than at each re-export, and excluding inherited methods. Where <code>surface_coverage</code> is <code>declared</code>, a definition matched by a <code>surface_scope.exclude</code> pattern is out of scope and does not fire; where <code>surface_coverage</code> is absent or <code>complete</code>, every public definition is in scope. Console-script entry points are excluded by the clause above and never fire this one. This clause needs no execution, because the wheel carries its own sources and the comparison is a pure static one. It sits in this check for cohesion, and <code>MIRI-PY-043</code> deliberately does not depend on it, so that a linter declining to execute code can still settle coverage for itself</li>
 </ul>
 
 
@@ -229,7 +242,7 @@ canonical <a href="https://miri-whl.github.io/checks/python/MIRI-PY-036.html" cl
 </div>
 
 <div class="footer">
-  <span>miri-standard · 0.9.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>

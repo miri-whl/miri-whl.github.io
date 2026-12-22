@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="../../changelog.html" title="What each release delivered">
-    <span class="v">0.9.0</span><span class="what">changelog</span></a>
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -46,6 +46,19 @@
     
     
     <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
     
     
   </div>
@@ -87,7 +100,7 @@
     
     
     
-    <span class="planned"><span>Introspection schema</span><span class="mark">planned</span></span>
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
     
     
   </div>
@@ -153,7 +166,7 @@
   <span class="badge deprecated">must</span>
   <span class="badge deprecated">severity HIGH · 4</span>
   <span class="tag">weight 5</span>
-  
+  <span class="tag">conditional</span>
   
   <span class="tag">Agent Metadata §4.1</span><span class="tag">schema</span>
 </div>
@@ -186,7 +199,7 @@
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li><code>agent-metadata/sdk-manifest.json</code> is absent from the wheel</li><li>The document fails validation against sdk-manifest-v1.json (any of sdk_version, generated_at, miri_version, quick_reference, api_index missing)</li><li><code>quick_reference</code> lacks primary_classes, key_methods, or common_imports</li><li><code>api_index</code> is present but empty. The clause below quantifies over its entries, so an empty index satisfies it vacuously and a manifest declaring no public surface passes. The miri-py proposal that raised this class believed 007 already failed an empty index &quot;on other grounds&quot;; it does not, and verifying that claim turned up a second instance rather than fewer.</li><li>An <code>api_index</code> entry lacks <code>type</code> or <code>purpose</code>, or uses a <code>type</code> outside the schema&#x27;s allowed values</li>
+  <li>APPLICABILITY. This check applies only to a library. A wheel is a library when its <code>lifecycle.json</code> declares <code>artifact_kind: &quot;library&quot;</code>, declares no <code>artifact_kind</code>, or is absent altogether. A wheel declaring <code>artifact_kind: &quot;tool&quot;</code> EXCLUDES this check from the numerator and the denominator alike, and the linter MUST report the exclusion and its reason. The predicate is read from the declaration only: a linter MUST NOT infer the kind from an entry point, a module layout, or a name, because an inferred kind makes the score depend on the linter. A wheel that ships both a command line and an import API is a library</li><li><code>agent-metadata/sdk-manifest.json</code> is absent from the wheel</li><li>The document fails validation against sdk-manifest-v1.json (any of sdk_version, generated_at, miri_version, quick_reference, api_index missing)</li><li><code>quick_reference</code> lacks primary_classes, key_methods, or common_imports</li><li><code>api_index</code> is present but empty. The clause below quantifies over its entries, so an empty index satisfies it vacuously and a manifest declaring no public surface passes. The miri-py proposal that raised this class believed 007 already failed an empty index &quot;on other grounds&quot;; it does not, and verifying that claim turned up a second instance rather than fewer.</li><li>An <code>api_index</code> entry lacks <code>type</code> or <code>purpose</code>, or uses a <code>type</code> outside the schema&#x27;s allowed values</li>
 </ul>
 
 
@@ -236,7 +249,7 @@ canonical <a href="https://miri-whl.github.io/checks/python/MIRI-PY-007.html" cl
 </div>
 
 <div class="footer">
-  <span>miri-standard · 0.9.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>

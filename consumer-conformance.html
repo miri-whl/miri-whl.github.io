@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="changelog.html" title="What each release delivered">
-    <span class="v">0.9.0</span><span class="what">changelog</span></a>
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -46,6 +46,19 @@
     
     
     <a href="origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="families.html">Check families</a>
+    
+    
+    
+    <a href="error-envelope.html">The error envelope</a>
     
     
   </div>
@@ -87,7 +100,7 @@
     
     
     
-    <span class="planned"><span>Introspection schema</span><span class="mark">planned</span></span>
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
     
     
   </div>
@@ -155,6 +168,7 @@
 <h2 id="abstract">Abstract</h2>
 <p>The <a href="discovery-contract.html">Discovery Contract</a> defines how metadata reaches an agent; the <a href="consumption-map.html">Consumption Map</a> defines what the agent reads and what it must not do with it. This document defines what a <strong>conformant consumer</strong> is: <strong>eighteen</strong> numbered checks whose IDs run from <code>MIRI-CONSUMER-001</code> to <code>MIRI-CONSUMER-052</code>. The numbering is <strong>sparse by design</strong>: IDs are grouped in tens by category and are permanent, so the range is an address space, never a count, and gaps are room for later checks rather than missing ones. The checks are weighted to 100 and verified by <strong>driving a consumer against fixtures and observing its output</strong>.</p>
 <p>It also states plainly what a consumer check <em>cannot</em> verify. Several obligations in the contract bind the surface, not the consumer, and a profile that quietly scored a consumer on them would be measuring the wrong program — those are numbered separately in <a href="surface-conformance.html">Surface Conformance</a>.</p>
+<p><strong>A product that ships several artifacts.</strong> Where this artifact is one of several a product ships, each family is scored on its own and no blended number is reported; a build fails when any applicable family reports a MUST failure, and a family reporting <code>undetermined</code> does not fail it. Artifacts are recognized as one product by their purl, and nothing is inferred about an artifact that was not judged. See <a href="families.html">Check Families §3.1 and §5</a>.</p>
 <h2 id="1-what-this-document-is">1. What This Document Is</h2>
 <p>A consumer is any program that reads Miri metadata to inform what it does — an agent harness, an IDE integration, a CLI assistant, a code-generation pipeline. Consumers are heterogeneous in a way artifacts are not: there is no file to inspect and no manifest to parse. What they have in common is <strong>observable behavior</strong> when the metadata says something, says nothing, or lies.</p>
 <p>That is what this profile checks. Every check below is a claim about what a consumer&#x27;s output must or must not contain when driven against a known fixture. A consumer that never touches Miri metadata is out of scope, not non-conforming.</p>
@@ -310,7 +324,7 @@
 </script>
 
 <div class="footer">
-  <span>miri-standard · 0.9.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>

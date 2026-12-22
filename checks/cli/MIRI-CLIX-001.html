@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRI-CLIX-001 — Model use declared · miri-standard</title>
+<link rel="icon" type="image/png" href="../../assets/miri-green.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="../../index.html"><img class="avatar" src="../../assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="../../changelog.html" title="What each release delivered">
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="../../index.html">Overview</a>
+    
+    
+    
+    <a href="../../why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="../../glossary.html">Glossary</a>
+    
+    
+    
+    <a href="../../changelog.html">Changelog</a>
+    
+    
+    
+    <a href="../../downloads.html">Downloads</a>
+    
+    
+    
+    <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="../../checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a class="active" href="../../checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="../../checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="../../checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="../../discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="../../consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="../../consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="../../surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="../../agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Schema <b>check-v1</b></span><span>Status <b>canonical</b></span><span>Added <b>0.4-draft</b></span></div>
+<h1>MIRI-CLIX-001 — Model use declared</h1>
+<p class="lede">Every command says whether running it calls a language model</p>
+
+<div class="badgerow">
+  <span class="badge neutral">should</span>
+  <span class="badge neutral">severity MINOR · 2</span>
+  <span class="tag">weight 0</span>
+  <span class="tag">conditional</span>
+  
+  <span class="tag">CLI Spec §6.5</span><span class="tag">describe-v2.json</span>
+</div>
+
+<p class="deffile">Definition:
+<span class="mono">standards/cli/checks/MIRI-CLIX-001.yaml</span> ·
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/checks/MIRI-CLIX-001.yaml">view</a> ·
+<a href="https://raw.githubusercontent.com/miri-whl/miri-standard/main/standards/cli/checks/MIRI-CLIX-001.yaml">raw</a></p>
+
+<div class="cardstack">
+  <div class="card"><div class="card-title">Violation</div>
+    <span class="mono example-bad">$ tool --describe | jq &#x27;.commands[] | select(.name==&quot;summarize&quot;)&#x27;
+{&quot;name&quot;: &quot;summarize&quot;, &quot;description&quot;: &quot;Summarize the changes since a ref.&quot;, &quot;mutating&quot;: false}
+Whether summarize calls a model is undeterminable; a caller that must not spend cannot use this tool at all.</span></div>
+  <div class="card"><div class="card-title">Compliant</div>
+    <span class="mono example-good">$ tool --describe | jq &#x27;.commands[] | select(.name==&quot;summarize&quot;)&#x27;
+{&quot;name&quot;: &quot;summarize&quot;, &quot;mutating&quot;: false, &quot;uses_model&quot;: true,
+ &quot;description&quot;: &quot;Summarize the changes since a ref.&quot;}
+Sibling commands carry &quot;uses_model&quot;: false rather than omitting it.</span></div>
+</div>
+
+<h2>Why this matters</h2>
+<p>A tool that calls a model and a tool that computes an answer are different things to anything that has to reproduce a result, audit it, or run it in a job that must not spend money. Nothing in the describe document could say which until 0.10.0, so a consumer had to infer it from a tool&#x27;s name or its documentation, and a linter that itself calls a model could not state that its own scoring does not. The field is scored at weight 0 because it shipped in the same release that defined it: no tool emits it yet, and taking weight from a check that has been scoring real artifacts since 0.1-draft to fund one nothing can pass would move every CLI&#x27;s score for a field with no adoption. Health-only reporting puts the obligation on the record and lets a maintainer act on it before it is weighted, which is the path the standard used for <code>order</code> at 0.9.0.</p>
+
+<h2>Definition</h2>
+<p>A consumer deciding what to automate needs to know which commands are deterministic. This check verifies: every command in a describe-v2 document carries <code>uses_model</code>, including the commands that call no model.</p>
+
+<h2>When it fires</h2>
+<ul class="plain">
+  <li>APPLICABILITY. This check applies only to an artifact emitting a describe-v2 document, which a linter decides by reading <code>$schema</code>, or <code>schema_version</code> where the document declares no <code>$schema</code>. A v1 document has no field to carry the declaration, so the check is EXCLUDED from the numerator and the denominator alike and the linter reports the exclusion with its reason</li><li>A command in the document carries no <code>uses_model</code>. Absent is not the same as false: an omission cannot be told apart from a tool that never considered the question, which is the rule the Discovery Contract §4.1 applies to <code>truncated</code> and <code>matched</code> for exactly this reason</li><li>A command declares <code>uses_model: false</code> and observably issues a request to a model provider when run against a fixture</li>
+</ul>
+
+
+<h2>How to fix it</h2>
+<p>Declare uses_model on every command, false included.</p>
+<ol class="plain">
+  <li>Declare <code>uses_model</code> on every command in the schema-as-data source so <code>--describe</code> derives it (§2.3), including <code>false</code> on the commands that call no model</li><li>Where a command calls a model only under a flag, declare the command <code>uses_model: true</code>: the consumer&#x27;s question is whether invoking it CAN reach a model, and a flag it does not control does not answer that</li><li>Move to describe-v2 if the tool still emits v1, which has no field to carry the declaration</li>
+</ol>
+
+<h2>Fields</h2>
+<dl class="meta">
+  <dt>severity.default</dt><dd>MINOR (numeric 2 of 5)</dd>
+  <dt>violation_unit</dt><dd>each command whose model use is undeclared</dd>
+  
+  <dt>population_unit</dt><dd>all commands in --describe</dd>
+  
+  
+  <dt>category</dt><dd>Machine Output</dd>
+  <dt>status</dt><dd>active</dd>
+  <dt>added_in</dt><dd>0.4-draft</dd>
+  
+</dl>
+
+<h2>References</h2>
+<ul class="plain">
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">CLI Spec §6.5</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/../../schemas/describe-v2.json">describe-v2.json</a> <em>(spec)</em></li>
+  
+</ul>
+
+<p class="source-note">Source of truth:
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/checks/MIRI-CLIX-001.yaml" class="mono">MIRI-CLIX-001.yaml</a> ·
+schema <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/check-v1.json" class="mono">check-v1.json</a> ·
+canonical <a href="https://miri-whl.github.io/checks/cli/MIRI-CLIX-001.html" class="mono">MIRI-CLIX-001.html</a></p>
+
+<div class="prevnext">
+  <a href="MIRI-CLI-043.html">← MIRI-CLI-043</a>
+  <span></span>
+</div>
+
+<div class="footer">
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>
