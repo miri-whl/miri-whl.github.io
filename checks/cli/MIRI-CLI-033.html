@@ -155,7 +155,7 @@
   <span class="tag">weight 4</span>
   <span class="tag">conditional</span>
   <span class="tag">requires previous-release</span>
-  <span class="tag">CLI Spec §6/§6.3-4</span>
+  <span class="tag">CLI Spec §6/§6.3-4</span><span class="tag">The Error Envelope</span>
 </div>
 
 <p class="deffile">Definition:
@@ -191,7 +191,7 @@ Usage: acme-cli get [flags]
 <h2>How to fix it</h2>
 <p>Serve the structured teaching error: code, retryable false, suggestions.</p>
 <ol class="plain">
-  <li>Keep removed surfaces registered in the schema-as-data source as tombstones (<code>status: &quot;removed&quot;</code>) rather than deleting their entries, so the parser still recognizes them</li><li>Route tombstone hits to the §6 structured error: <code>{&quot;schema_version&quot;: &quot;1&quot;, &quot;ok&quot;: false, &quot;error&quot;: {&quot;code&quot;: &quot;FLAG_REMOVED&quot;, &quot;flag&quot;: ..., &quot;removed_in&quot;: ..., &quot;retryable&quot;: false, &quot;suggestions&quot;: [...]}}</code></li><li>Derive <code>suggestions</code> from the tombstone&#x27;s <code>lifecycle.replacement</code> field so the guidance cannot drift from the surface that actually exists (§6.3-3)</li><li>Add the §6.3-4 verification to release CI: invoke every surface removed since the prior release and assert the structured error, not a usage dump</li>
+  <li>Keep removed surfaces registered in the schema-as-data source as tombstones (<code>status: &quot;removed&quot;</code>) rather than deleting their entries, so the parser still recognizes them</li><li>Route tombstone hits to the §2.6 structured error: <code>{&quot;schema_version&quot;: &quot;1&quot;, &quot;ok&quot;: false, &quot;error&quot;: {&quot;code&quot;: &quot;FLAG_REMOVED&quot;, &quot;flag&quot;: ..., &quot;removed_in&quot;: ..., &quot;retryable&quot;: false, &quot;suggestions&quot;: [...]}}</code></li><li>Derive <code>suggestions</code> from the tombstone&#x27;s <code>lifecycle.replacement</code> field so the guidance cannot drift from the surface that actually exists (§6.3-3)</li><li>Add the §6.3-4 verification to release CI: invoke every surface removed since the prior release and assert the structured error, not a usage dump</li>
 </ol>
 
 <h2>Fields</h2>
@@ -214,6 +214,8 @@ Usage: acme-cli get [flags]
 <ul class="plain">
   
   <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">CLI Spec §6/§6.3-4</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/../error-envelope.md">The Error Envelope</a> <em>(spec)</em></li>
   
 </ul>
 

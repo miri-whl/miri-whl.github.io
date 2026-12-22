@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Error Envelope · miri-standard</title>
+<link rel="icon" type="image/png" href="assets/miri-green.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="index.html"><img class="avatar" src="assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="changelog.html" title="What each release delivered">
+    <span class="v">0.9.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="index.html">Overview</a>
+    
+    
+    
+    <a href="why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="glossary.html">Glossary</a>
+    
+    
+    
+    <a href="changelog.html">Changelog</a>
+    
+    
+    
+    <a href="downloads.html">Downloads</a>
+    
+    
+    
+    <a href="origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Introspection schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Document <b>standards/error-envelope.md</b></span><span>Status <b>0.1-draft</b></span></div>
+<h1>The Error Envelope</h1>
+
+<p class="lede">How every Miri artifact reports a failure, the five codes they share, and how a code set grows.</p>
+<div class="prose-layout">
+<article class="prose">
+<p><em>Specification Version: 0.1-draft</em> <em>Status: Draft</em> <em>Created: 2026</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>Every Miri artifact that answers a machine reports its failures the same way: a JSON object carrying <code>ok: false</code> and an <code>error</code> object whose <code>code</code> is a machine name from a closed set. This document defines that envelope, the five standard codes every artifact shares, and the two ways a code set grows: a tool adding a code for a situation none of the five covers, and a specification refining a standard code into a narrower one.</p>
+<p>The envelope was defined in the CLI specification and has been reused outside it since 0.3-draft, when the Discovery Contract adopted it for a surface that has no command line. This document is where it lives now, so that a specification citing it is not citing a document about command lines. The CLI specification (<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">§2.6</a>) and the Discovery Contract (<a href="discovery-contract.html">§4.3</a>) both cite this one.</p>
+<h2 id="1-scope">1. Scope</h2>
+<p>This document governs the failure response of any Miri artifact with a machine channel: a command-line program emitting JSON on stdout, a metadata surface answering over a transport, or any other artifact a Miri specification defines as answering a machine.</p>
+<p>It does not govern retry policy, which belongs to the caller, and it does not govern the shape of a <em>successful</em> response, which each specification defines for itself. The Discovery Contract&#x27;s success envelope (<a href="discovery-contract.html">§4.1</a>) is one such shape and is not generalized here.</p>
+<h2 id="2-the-envelope">2. The Envelope</h2>
+<p>A failure MUST be a single JSON object carrying a top-level <code>schema_version</code>, <code>ok: false</code>, and an <code>error</code> object:</p>
+<div class="codeblock"><pre><code>{
+  &quot;schema_version&quot;: &quot;1&quot;,
+  &quot;ok&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;CONFIRMATION_REQUIRED&quot;,
+    &quot;retryable&quot;: false,
+    &quot;suggestions&quot;: [&quot;re-run with --force&quot;]
+  }
+}</code></pre></div>
+<p><code>schema_version</code> is the wire-schema version of the envelope, and it is an <strong>integer string</strong>: <code>&quot;1&quot;</code>, <code>&quot;2&quot;</code>, compared numerically. The format is pinned rather than left to prose because three surfaces had already diverged on it, one emitting the integer <code>1</code> and one the string <code>&quot;1.0&quot;</code>. <code>schema_version</code> is the ecosystem convention for the wire version of <em>any</em> machine-readable JSON document a Miri artifact emits, linter reports included, so no document substitutes a per-format alias such as <code>report_version</code>.</p>
+<p><code>error.code</code> is an UPPER_SNAKE machine name. It is the whole of what a caller branches on: prose wording is free to change between releases, and a caller that matched on message text breaks silently when it does.</p>
+<p><code>error</code> carries <code>code</code>, <code>retryable</code>, an optional <code>legacy_code</code> (§7), and whatever code-specific fields the document defining the code names, such as <code>flag</code> and <code>removed_in</code> for <code>FLAG_REMOVED</code>. Beyond those the key set is closed.</p>
+<p><strong>An artifact may describe its own failure. It MUST NOT pass through content derived from something it reports on.</strong> A command-line program writing <code>suggestions</code> about its own invocation is describing itself, and a caller that trusts the tool it invoked already trusts that text. A surface serving metadata about a third-party package is in a different position: text taken from that package and placed in an error object reaches a consumer in the one response class it scrutinizes least. The Discovery Contract therefore forbids free text in its errors outright (<a href="discovery-contract.html">§4.3</a>), and any specification whose artifact answers <em>about</em> something else MUST do the same. Diagnostics belong in the artifact&#x27;s own logs, which no consumer parses.</p>
+<h2 id="3-retryable">3. <code>retryable</code></h2>
+<p><code>error.retryable</code> states whether re-running the <strong>identical</strong> invocation may later succeed. It is <code>true</code> only for transient failures: a network error, a timeout, a rate limit. It is never <code>true</code> for a failure that requires the caller to change the command, the input, or the environment first.</p>
+<p>Callers branch on this field, so a wrong value produces one of two failures. A <code>true</code> on a permanent error gives a blind retry loop. A <code>false</code> on a transient one gives a caller that abandons work it would have completed a second later. The field exists so that a caller routes on the flag rather than on a code list it has to keep current.</p>
+<h2 id="4-the-standard-codes">4. The Standard Codes</h2>
+<div class="tablewrap"><table><thead><tr><th><code>code</code></th><th><code>retryable</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>TRANSIENT</code></td><td><code>true</code></td><td>Network error, timeout, or rate limit; the same call may succeed later</td></tr><tr><td><code>VALIDATION</code></td><td><code>false</code></td><td>Malformed or invalid arguments; the caller must fix the input</td></tr><tr><td><code>AUTH</code></td><td><code>false</code></td><td>Missing or rejected credentials; the caller must authenticate</td></tr><tr><td><code>CONFIRMATION_REQUIRED</code></td><td><code>false</code></td><td>A destructive action needs explicit confirmation the caller did not supply</td></tr><tr><td><code>FLAG_REMOVED</code></td><td><code>false</code></td><td>The flag, subcommand, or operation was removed; the caller must use its replacement</td></tr></tbody></table></div>
+<p><strong>These five are a floor, not a vocabulary.</strong> An artifact raises each one wherever its meaning applies, unless a specification has refined it (§6). An artifact MUST NOT give a standard name another meaning: a caller that recognizes <code>AUTH</code> has to be right about what it has been told, and a tool that raises <code>AUTH</code> for a missing file makes every caller&#x27;s handling of it wrong.</p>
+<p><code>CONFIRMATION_REQUIRED</code> covers any destructive action invoked without the confirmation its contract requires. On a command line that is a missing <code>--force</code> or <code>--yes</code>. On an MCP tool it is a call made without the confirm token the tool&#x27;s plan returned. The two are the same situation reached by different transports, so they carry the same code, and a caller holding either knows the same thing: the action is permitted, and it needs an explicit second step.</p>
+<p><strong>A defined code carries an obligation to raise it.</strong> An artifact MUST answer a malformed or invalid argument with this envelope and <code>VALIDATION</code>, never by accepting the value and reporting success. The rule is stated because a code table alone does not create one: a tool that silently coerces an unparseable <code>--since</code> into &quot;everything&quot; satisfies every clause about the <em>shape</em> of its errors by never producing one, and its caller receives a complete history it believes to be a delta. Where an input has a documented type, a version, a path, an enumerated value, a value outside that type is invalid input and the machine channel must say so rather than guess. A tool that deliberately accepts a lenient form MUST document it as valid, which converts the silence into a contract.</p>
+<p>The table is deliberately short. A code earns a place in it by being a situation every artifact with a machine channel reaches and every caller must branch on. Codes that two or three tools happen to share, such as a not-found or a catch-all internal failure, are a tool&#x27;s own under §5 or a specification&#x27;s refinement under §6: promoting one here would oblige every conforming artifact to raise it, on the evidence that some artifacts already do.</p>
+<h2 id="5-codes-a-tool-adds">5. Codes a Tool Adds</h2>
+<p>A tool MAY define codes of its own for situations no standard code covers. They are UPPER_SNAKE, they appear in the tool&#x27;s documented wire contract, and where the tool serves a describe document they are listed there.</p>
+<p>The set is an API. Codes are added, never repurposed and never renumbered, for the same reason a function is not given a new meaning under its old name: a caller branching on <code>QUOTA_EXHAUSTED</code> has written code against what that name meant when it read the contract.</p>
+<p>A tool&#x27;s own code MUST NOT shadow a standard one. Where the situation is covered by a standard code the tool raises the standard code, and where it is not, the tool&#x27;s code is new ground rather than a rename.</p>
+<h2 id="6-codes-a-specification-refines">6. Codes a Specification Refines</h2>
+<p>A Miri specification MAY define a narrower code for a situation a standard code already covers, and MUST declare which standard code it refines. The Discovery Contract does this twice. A discovery surface raises <code>INVALID_INPUT</code> where <code>VALIDATION</code> applies, because an input that violated a grammar and an argument that failed to parse are different things to a consumer debugging the call. It raises <code>UNAUTHENTICATED</code> where <code>AUTH</code> applies, because the surface MUST NOT say whether the token was missing or wrong.</p>
+<p>Four rules make a refinement safe:</p>
+<ol><li><strong>The parent is declared.</strong> The table defining the code names the standard code it refines. A specification</li><li>   that cannot name one has not refined a code; it has added one under §5.</li><li><strong>The parent is the fallback.</strong> A consumer that does not recognize a refined code MUST treat it as its declared</li><li>   parent. This is what the mechanism buys: a client that knows only the five branches correctly on every Miri</li><li>   error ever defined, and a client that knows more branches more precisely.</li><li><strong><code>retryable</code> is inherited.</strong> A refining code carries the same <code>retryable</code> as its parent. A refinement narrows</li><li>   what happened, never whether trying again can help.</li><li><strong>The parent is not also raised.</strong> Where a specification has refined a code, its artifacts raise the refinement</li><li>   and not the parent, so a consumer sees one name for one situation.</li></ol>
+<p>Refinement is open to a tool as well, declared the same way in whatever the tool publishes as its code list.</p>
+<h2 id="7-renaming-a-code">7. Renaming a Code</h2>
+<p>A tool that renames a code to match this document SHOULD carry the old name in a <code>legacy_code</code> field on the error object for one minor release:</p>
+<div class="codeblock"><pre><code>{
+  &quot;schema_version&quot;: &quot;1&quot;,
+  &quot;ok&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;CONFIRMATION_REQUIRED&quot;,
+    &quot;legacy_code&quot;: &quot;EXECUTE_NOT_CONFIRMED&quot;,
+    &quot;retryable&quot;: false
+  }
+}</code></pre></div>
+<p>A caller still branching on the old name finds it, a caller already on the new one ignores a field it does not read, and the tool has a release in which both are true at once. After that release the field is dropped. It is a SHOULD rather than a MUST because a tool with no callers outside its own repository has nobody to carry.</p>
+<p><code>legacy_code</code> is for a rename. It is not a second code, and a tool MUST NOT use it to report a different situation from the one <code>code</code> reports.</p>
+<p>---</p>
+<h2 id="references">References</h2>
+<ul><li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">Miri Standard: CLI Lifecycle and Vulnerability Signaling</a>, §2.6</li><li><a href="discovery-contract.html">Miri Discovery Contract</a>, §4.1 and §4.3</li><li><a href="https://www.rfc-editor.org/rfc/rfc7807">RFC 7807</a>, Problem Details for HTTP APIs, which separates a stable</li><li>  machine <code>type</code> from human <code>title</code> and <code>detail</code> for the reason §2 closes the key set</li><li><a href="https://grpc.github.io/grpc/core/md_doc_statuscodes.html">gRPC status codes</a>, prior art for a small closed set</li><li>  every implementation shares, with service-specific detail carried alongside rather than in the code</li></ul>
+</article>
+
+<aside class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <nav>
+    <ol>
+    
+      <li class="lvl2"><a href="#abstract">Abstract</a></li>
+    
+      <li class="lvl2"><a href="#1-scope">1. Scope</a></li>
+    
+      <li class="lvl2"><a href="#2-the-envelope">2. The Envelope</a></li>
+    
+      <li class="lvl2"><a href="#3-retryable">3. retryable</a></li>
+    
+      <li class="lvl2"><a href="#4-the-standard-codes">4. The Standard Codes</a></li>
+    
+      <li class="lvl2"><a href="#5-codes-a-tool-adds">5. Codes a Tool Adds</a></li>
+    
+      <li class="lvl2"><a href="#6-codes-a-specification-refines">6. Codes a Specification Refines</a></li>
+    
+      <li class="lvl2"><a href="#7-renaming-a-code">7. Renaming a Code</a></li>
+    
+      <li class="lvl2"><a href="#references">References</a></li>
+    
+    </ol>
+  </nav>
+</aside>
+
+</div>
+<script>
+// Scroll-spy: mark the section the reader is currently under, so the sidebar answers "where am I"
+// as well as "where can I go". A heading counts as passed once its top crosses the trigger line,
+// and the last passed heading is the active one — which keeps a section highlighted while the
+// reader is deep inside it, where the heading itself is far off-screen above.
+(function () {
+  var links = {}, order = [];
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    var id = decodeURIComponent(a.getAttribute("href").slice(1));
+    links[id] = a;
+    order.push(id);
+  });
+  var heads = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!heads.length) return;
+
+  var box = document.querySelector(".toc nav");
+  function paint() {
+    var active = null, line = 96;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= line) { active = heads[i].id; } else { break; }
+    }
+    if (!active) { active = heads[0].id; }
+    for (var id in links) { links[id].classList.toggle("here", id === active); }
+    var el = links[active];
+    if (box && el && (el.offsetTop < box.scrollTop ||
+        el.offsetTop > box.scrollTop + box.clientHeight - 40)) {
+      box.scrollTop = Math.max(0, el.offsetTop - box.clientHeight / 2);
+    }
+  }
+
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; paint(); });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll, { passive: true });
+  paint();
+})();
+</script>
+
+<div class="footer">
+  <span>miri-standard · 0.9.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

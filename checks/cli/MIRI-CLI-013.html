@@ -155,7 +155,7 @@
   <span class="tag">weight 3</span>
   
   
-  <span class="tag">CLI Spec §2.6</span><span class="tag">CLI Spec §6</span><span class="tag">RFC 9457</span>
+  <span class="tag">CLI Spec §2.6</span><span class="tag">The Error Envelope</span><span class="tag">error-envelope-v1.json</span><span class="tag">RFC 9457</span>
 </div>
 
 <p class="deffile">Definition:
@@ -177,21 +177,21 @@ $ echo $?
 </div>
 
 <h2>Why this matters</h2>
-<p>CLI Spec §6 makes the machine code the one stable surface of a failure: prose wording is free to change between releases, so an agent that branches on message text breaks silently the first time a sentence is reworded. The precedent is settled API practice — AWS service errors carry machine codes such as ThrottlingException that SDK retry classifiers branch on, and RFC 9457 separates the stable problem <code>type</code> from the human <code>detail</code> field consumers are told not to parse. A failure that emits only prose and a bare non-zero exit is the dead end of landscape §3.3: the agent retries with hallucinated variants until something works, and no bug report is ever filed.</p>
+<p>The error envelope makes the machine code the one stable surface of a failure: prose wording is free to change between releases, so an agent that branches on message text breaks silently the first time a sentence is reworded. The precedent is settled API practice — AWS service errors carry machine codes such as ThrottlingException that SDK retry classifiers branch on, and RFC 9457 separates the stable problem <code>type</code> from the human <code>detail</code> field consumers are told not to parse. A failure that emits only prose and a bare non-zero exit is the dead end of landscape §3.3: the agent retries with hallucinated variants until something works, and no bug report is ever filed.</p>
 
 <h2>Definition</h2>
 <p>Agents parse stdout; anything unstructured, inconsistent, or polluted forces guesswork and burns recovery turns. This check verifies: Failures emit JSON with a stable machine <code>error.code</code>.</p>
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>A documented-typed argument given a value outside its type (an unparseable version for <code>--since</code>, a path that cannot exist, a value outside an enumerated set) is accepted and reported as success rather than answered with <code>VALIDATION</code> — the check&#x27;s other clauses all presuppose a failure, so without this one a CLI that never rejects anything passes by never failing, and its callers cannot tell a real answer from a silently coerced one</li><li>An induced failure exits non-zero with prose only — no JSON error payload on the machine channel</li><li>The error payload lacks <code>error.code</code>, or lacks <code>ok: false</code>, on a failing invocation</li><li>Error codes appear nowhere in the documented wire contract, leaving message text as the only branching surface</li><li>The same induced failure yields an <code>error.code</code> different from the documented one</li>
+  <li>A documented-typed argument given a value outside its type (an unparseable version for <code>--since</code>, a path that cannot exist, a value outside an enumerated set) is accepted and reported as success rather than answered with <code>VALIDATION</code> — the check&#x27;s other clauses all presuppose a failure, so without this one a CLI that never rejects anything passes by never failing, and its callers cannot tell a real answer from a silently coerced one</li><li>An induced failure exits non-zero with prose only — no JSON error payload on the machine channel</li><li>The error payload lacks <code>error.code</code>, or lacks <code>ok: false</code>, on a failing invocation</li><li>Error codes appear nowhere in the documented wire contract, leaving message text as the only branching surface</li><li>The same induced failure yields an <code>error.code</code> different from the documented one</li><li>A standard code is raised with a meaning other than the one the error envelope §4 gives it, or a code of the tool&#x27;s own covers a situation a standard code already describes: a caller that recognizes AUTH has to be right about what it has been told, and a tool raising AUTH for a missing file makes every caller&#x27;s handling wrong</li><li><code>schema_version</code> is emitted as a JSON number rather than the string &quot;1&quot;: the envelope pins it to an integer string because three surfaces had already diverged on the format, one emitting 1 and one &quot;1.0&quot;</li>
 </ul>
 
 
 <h2>How to fix it</h2>
 <p>Emit structured errors with a stable machine error.code.</p>
 <ol class="plain">
-  <li>Emit {&quot;schema_version&quot;: &quot;1&quot;, &quot;ok&quot;: false, &quot;error&quot;: {&quot;code&quot;: ...}} as JSON on the machine channel for every failure path, per CLI Spec §6</li><li>Assign UPPER_SNAKE codes from a closed, documented set (AUTH_EXPIRED, FLAG_REMOVED, RESOURCE_NOT_FOUND) and treat the set as API: codes are added, never repurposed or renumbered</li><li>Keep the human explanation in a separate message field that may change freely; keep warnings on stderr so they never corrupt the payload (§2.5)</li><li>Route removed-surface invocations through the structured FLAG_REMOVED teaching error of §6 rather than the argument parser&#x27;s generic failure</li>
+  <li>Emit {&quot;schema_version&quot;: &quot;1&quot;, &quot;ok&quot;: false, &quot;error&quot;: {&quot;code&quot;: ...}} as JSON on the machine channel for every failure path, per CLI Spec §2.6. <code>schema_version</code> is the string &quot;1&quot;, never the integer 1</li><li>Raise each of the five standard codes (TRANSIENT, VALIDATION, AUTH, CONFIRMATION_REQUIRED, FLAG_REMOVED) wherever its meaning applies: they are a floor, not a vocabulary</li><li>Add UPPER_SNAKE codes of your own only for situations none of the five covers, publish them in the documented wire contract, and treat the set as API: codes are added, never repurposed or renumbered. Never give a standard name another meaning; to rename a code onto a standard one, carry the old name in <code>legacy_code</code> for one minor release</li><li>Keep the human explanation in a separate message field that may change freely; keep warnings on stderr so they never corrupt the payload (§2.5)</li><li>Route removed-surface invocations through the structured FLAG_REMOVED teaching error of §6 rather than the argument parser&#x27;s generic failure</li>
 </ol>
 
 <h2>Fields</h2>
@@ -213,7 +213,9 @@ $ echo $?
   
   <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">CLI Spec §2.6</a> <em>(spec)</em></li>
   
-  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">CLI Spec §6</a> <em>(spec)</em></li>
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/../error-envelope.md">The Error Envelope</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/../../schemas/error-envelope-v1.json">error-envelope-v1.json</a> <em>(spec)</em></li>
   
   <li><a href="https://datatracker.ietf.org/doc/html/rfc9457">RFC 9457</a></li>
   

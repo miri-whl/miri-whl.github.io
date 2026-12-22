@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check Families · miri-standard</title>
+<link rel="icon" type="image/png" href="assets/miri-green.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="index.html"><img class="avatar" src="assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="changelog.html" title="What each release delivered">
+    <span class="v">0.9.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="index.html">Overview</a>
+    
+    
+    
+    <a href="why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="glossary.html">Glossary</a>
+    
+    
+    
+    <a href="changelog.html">Changelog</a>
+    
+    
+    
+    <a href="downloads.html">Downloads</a>
+    
+    
+    
+    <a href="origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Introspection schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Document <b>standards/families.md</b></span><span>Status <b>0.1-draft</b></span></div>
+<h1>Check Families</h1>
+
+<p class="lede">What each check family judges, which ones apply to a project, and when each one runs.</p>
+<div class="prose-layout">
+<article class="prose">
+<p><em>Specification Version: 0.1-draft</em> <em>Status: Draft. Sections 3, 4 and 5 describe behavior that is proposed and not yet normative.</em> <em>Created: 2026</em></p>
+<p>The Miri Standard groups its checks into <strong>families</strong>. A family judges one kind of thing a project ships. The families do not depend on each other: a project runs the ones that match what it ships, and no family requires another.</p>
+<p>This page says what each family judges, which families apply to a project, how their results are read together, and when in a project&#x27;s life each one runs. It is the map; each family&#x27;s own checklist is the authority for its checks.</p>
+<p>Much of what follows is settled. Section 2&#x27;s MIRI-MCP is a proposal, and sections 3 and 5 state rules the standard does not yet carry. Each is marked where it appears, and section 8 lists the open proposals.</p>
+<h2 id="contents">Contents</h2>
+<ol><li><a href="#1-the-families-at-a-glance">The families at a glance</a></li><li><a href="#2-what-each-family-judges">What each family judges</a></li><li><a href="#3-which-families-apply-to-a-project">Which families apply to a project</a></li><li><a href="#4-four-kinds-of-project">Four kinds of project</a></li><li><a href="#5-one-verdict-for-a-product-that-ships-several-artifacts">One verdict for a product that ships several artifacts</a></li><li><a href="#6-when-each-family-runs">When each family runs</a></li><li><a href="#7-languages-and-implementations">Languages and implementations</a></li><li><a href="#8-open-proposals">Open proposals</a></li></ol>
+<h2 id="1-the-families-at-a-glance">1. The families at a glance</h2>
+<div class="tablewrap"><table><thead><tr><th>Family</th><th>Subject</th><th>Active checks</th><th>Status</th></tr></thead><tbody><tr><td><code>MIRI-PY</code></td><td>A built Python wheel</td><td>43, of which 31 are MUST and 15 conditional</td><td>Developed</td></tr><tr><td><code>MIRI-CLI</code></td><td>A command-line program&#x27;s argv, in any language</td><td>43, of which 36 are MUST</td><td>Developed</td></tr><tr><td><code>MIRI-MCP</code></td><td>An MCP server&#x27;s launch command or URL, in any language</td><td>11 proposed</td><td><strong>Proposed</strong></td></tr><tr><td><code>MIRI-SURFACE</code></td><td>A discovery server that answers the Discovery Contract</td><td>18, all MUST</td><td>Developed</td></tr><tr><td><code>MIRI-CONSUMER</code></td><td>A program that reads Miri metadata for an agent</td><td>18, of which 17 are MUST</td><td>Developed</td></tr></tbody></table></div>
+<p>Only <code>MIRI-PY</code> is tied to one language. The other four take a running program as their subject and probe it from outside, so the language it is written in does not change what they ask.</p>
+<h2 id="2-what-each-family-judges">2. What each family judges</h2>
+<h3 id="miri-py-the-wheel">MIRI-PY: the wheel</h3>
+<p><code>MIRI-PY</code> asks whether a wheel carries what an agent needs in order to use the package: the <code>agent-metadata/</code> documents, runnable examples, identity, security metadata and deprecation records. Its subject is a file, which is what separates it from the rest: the other families start a program and talk to it.</p>
+<p>The family was written for a library that agents import. A tool that people and agents drive through a command line or a server has no import API, and five of its MUST checks cannot be satisfied by one: <code>MIRI-PY-007</code> and <code>008</code> (the SDK manifest and usage patterns), <code>014</code> (a quickstart), and <code>015</code> and <code>036</code> (runnable examples, and discovery checked against the manifest). Proposal 31 would let a wheel declare <code>&quot;artifact_kind&quot;: &quot;tool&quot;</code> and make those five conditional on a library. Until it is accepted, a tool wheel fails them.</p>
+<p>See the <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Python Linter Checklist</a>.</p>
+<h3 id="miri-cli-any-command-line-program">MIRI-CLI: any command-line program</h3>
+<p><code>MIRI-CLI</code> asks whether an agent can drive a command line safely and keep it current. Its checks cover baseline conventions, machine-readable output, identity and introspection, updates and changelog, deprecation coherence and safety. Most of them run the program with flags the standard names, such as <code>--help</code>, <code>--version</code>, <code>--describe</code> and <code>--json</code>, and read what comes back.</p>
+<p><strong>The family is not Python-specific.</strong> <code>MIRI-CLI-016</code> asks for the purl type of the real distribution channel, and names <code>pkg:npm</code>, <code>pkg:cargo</code> and <code>pkg:golang</code> alongside <code>pkg:pypi</code>, with <code>pkg:generic</code> for a direct binary download. The <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">CLI Lifecycle Specification</a> covers private and internal CLIs in the same structure as public ones. The Rust and Go folders plan <em>CLI conformance profiles</em>, which say how a Rust-built or Go-built CLI meets this same specification; a profile helps a CLI pass <code>MIRI-CLI</code> and adds no family of its own.</p>
+<p>See the <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">CLI Linter Checklist</a>.</p>
+<h3 id="miri-mcp-any-mcp-server-proposed">MIRI-MCP: any MCP server (proposed)</h3>
+<p>No family judges how an MCP server behaves. Proposal 33 would add <code>MIRI-MCP</code> for what an agent relies on when it drives a server: honest tool labels, gates that hold, results that match their schemas, and a server that stays inside its workspace. It would leave base protocol conformance to the MCP SDKs and to the MCP Inspector.</p>
+<p>Its 11 proposed checks come in two levels. Level 1 applies to every server: annotations on every tool, a read-only tool that changes nothing, an <code>outputSchema</code> that each structured result validates against, confinement of paths and symlinks, untrusted text marked as untrusted, errors carrying the standard&#x27;s codes, and, over HTTP, <code>Host</code> and <code>Origin</code> checks with a token required off loopback. Level 2 applies to servers with gated tools, and is conditional: a read-only server leaves those checks out of its score.</p>
+<p>A server written in any language and shipping no command line would be judged on every check that applies to it. One proposed check compares each tool&#x27;s annotations against its command-line twin&#x27;s <code>--describe</code> marks; that one is conditional on the product also shipping a CLI.</p>
+<h3 id="miri-surface-what-a-discovery-server-answers">MIRI-SURFACE: what a discovery server answers</h3>
+<p>The <a href="discovery-contract.html">Discovery Contract</a> defines the read-only operations an agent uses to read the Miri metadata of installed packages. A <strong>surface</strong> is any program that answers those operations. <code>MIRI-SURFACE</code>&#x27;s checks cover the envelope, absence and errors, boundaries, bounded answers, provenance and the binding. Most of them check that the surface does <em>not</em> do something: execute the package it describes, fetch what the metadata points at, or repair a document it could not parse.</p>
+<p><code>MIRI-SURFACE</code> judges <strong>content</strong>: what each operation must answer. <code>MIRI-MCP</code> would judge <strong>behavior</strong>: the labels, gates, schemas and confinement of any server. A discovery server is an MCP server, so both would judge it, and their checks do not overlap.</p>
+<p>See <a href="surface-conformance.html">Surface Conformance</a>.</p>
+<h3 id="miri-consumer-the-program-that-reads-for-an-agent">MIRI-CONSUMER: the program that reads for an agent</h3>
+<p><code>MIRI-CONSUMER</code> judges a program that reads Miri metadata on an agent&#x27;s behalf. It is verified by <strong>driving</strong> that program against the fixture set rather than by inspecting an artifact, because a consumer ships no document whose shape could be checked.</p>
+<p>See <a href="consumer-conformance.html">Consumer Conformance</a>.</p>
+<h2 id="3-which-families-apply-to-a-project">3. Which families apply to a project</h2>
+<p><em>Proposed in 35. The rule below is how the standard intends applicability to work; it is not yet normative.</em></p>
+<p>One rule covers every project. Look at what it ships, and run the family for each thing:</p>
+<div class="tablewrap"><table><thead><tr><th>If the project ships</th><th>Run</th><th>As</th></tr></thead><tbody><tr><td>A Python wheel that agents import</td><td><code>MIRI-PY</code></td><td>a library, the default</td></tr><tr><td>A Python wheel that installs a command line or a server</td><td><code>MIRI-PY</code></td><td>a tool, once proposal 31 is accepted</td></tr><tr><td>A command-line program, in any language</td><td><code>MIRI-CLI</code></td><td>the program&#x27;s argv</td></tr><tr><td>An MCP server, in any language</td><td><code>MIRI-MCP</code> (proposed)</td><td>its launch command or URL</td></tr><tr><td>A server that answers the Discovery Contract</td><td><code>MIRI-SURFACE</code>, as well as <code>MIRI-MCP</code></td><td>its launch command</td></tr><tr><td>A program that reads Miri metadata for an agent</td><td><code>MIRI-CONSUMER</code></td><td>its launch command</td></tr></tbody></table></div>
+<p>A family never runs because another one did.</p>
+<p><strong>The open question is who decides.</strong> A linter can be told which artifacts a product ships, it can be passed a flag per run, or it can look for them. Each has a cost: a declaration can be missing or wrong, a flag makes the result depend on who ran it, and discovery has to know where to look. The standard&#x27;s position elsewhere is that an artifact declares and a consumer computes, which argues for a declaration, and would make proposal 31&#x27;s <code>artifact_kind</code> and this declaration one mechanism rather than two. Proposal 35 asks for the ruling.</p>
+<h2 id="4-four-kinds-of-project">4. Four kinds of project</h2>
+<p>Each kind lists what the project ships and the subject each family takes. The families are the same ones; only the subjects change.</p>
+<h3 id="a-wheel-only">A wheel only</h3>
+<p>A Python library, with no command line and no server. <code>MIRI-PY</code> alone applies, and it judges the wheel as a library. The subject is the built <code>.whl</code> file.</p>
+<h3 id="a-command-line-only">A command line only</h3>
+<p>A command-line program with no MCP server, such as a Go or Rust binary or an npm package. <code>MIRI-CLI</code> alone applies, and the subject is the program&#x27;s argv: the linter starts the program, reads its <code>--describe</code>, its machine-readable output and its error envelope, none of which depends on the program&#x27;s language. If the command line happens to ship as a Python wheel, that wheel also gets <code>MIRI-PY</code>, as a tool.</p>
+<p>For the few details <code>--describe</code> cannot give, a subject may name a small standalone file. That file is never <code>pyproject.toml</code>, which only Python projects have.</p>
+<h3 id="an-mcp-server-only">An MCP server only</h3>
+<p>A server in any language with no command line. <code>MIRI-MCP</code> alone would apply, and would judge the server fully. The cross-check against <code>--describe</code> leaves the score, because there is no command line to compare against; so do the level 2 checks, if the server has no gated tools. The subject is the command that starts the server over stdio, or its URL over HTTP.</p>
+<h3 id="a-command-line-and-a-server-together">A command line and a server together</h3>
+<p>A command line and an MCP server over one core, installed from a Python wheel. People and agents drive such a product rather than importing it.</p>
+<div class="tablewrap"><table><thead><tr><th>Family</th><th>Subject</th><th>Notes</th></tr></thead><tbody><tr><td><code>MIRI-PY</code></td><td>The <code>.whl</code> file</td><td>As a tool: the five library MUSTs leave the score, once proposal 31 is accepted</td></tr><tr><td><code>MIRI-CLI</code></td><td>The console script&#x27;s argv</td><td>The same checks as a command line on its own</td></tr><tr><td><code>MIRI-MCP</code></td><td>The server&#x27;s launch command</td><td>Level 1 for every server, level 2 where tools are gated, plus the cross-check</td></tr><tr><td><code>MIRI-SURFACE</code></td><td>The server&#x27;s launch command</td><td>Only when that server answers the Discovery Contract</td></tr></tbody></table></div>
+<p>A product may ship more than one server. A producer server whose tools write into a project is gated, and would take <code>MIRI-MCP</code> level 2. A read-only discovery server takes level 1 and all of <code>MIRI-SURFACE</code>.</p>
+<h2 id="5-one-verdict-for-a-product-that-ships-several-artifacts">5. One verdict for a product that ships several artifacts</h2>
+<p><em>Proposed in 35. Not yet normative.</em></p>
+<p>A product of the last kind is judged by up to four families. The proposal is that <strong>each family keeps its own score and grade, and no blended number is ever reported</strong>. The consumption profiles already argue this way for their own two scales: a single score &quot;would not say which one is broken&quot; (<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/consumption/README.md">Consumption README</a>). When a wheel reaches Gold beside a server with a broken gate, the report shows both, and the maintainer knows which artifact to fix.</p>
+<p>From separate grades, a gate follows. The proposal is that <strong>a build fails when any applicable family reports a MUST failure</strong>. A family that reports <code>undetermined</code>, because a MUST could not be assessed in that run, does not fail the gate: the <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">CLI Linter Checklist</a> already states that <code>undetermined</code> is not non-conformance. The grade is still printed, so that nobody reads it as a pass.</p>
+<h2 id="6-when-each-family-runs">6. When each family runs</h2>
+<p>A family runs at three stages, and what it can decide depends on what the run is given. The standard names the capabilities a check may require beyond static inspection: <code>network</code>, <code>previous-release</code> and <code>execution</code>. A check that needs one it was not given is <strong>forfeited and reported</strong>, never silently skipped, and a forfeited MUST leaves conformance <code>undetermined</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Stage</th><th>What the run has</th><th>What it settles</th></tr></thead><tbody><tr><td>The development loop</td><td>Baseline inspection only</td><td>The checks that read the artifact as built</td></tr><tr><td>The CI gate</td><td>Baseline, and the build&#x27;s own artifacts</td><td>The same, failing the job on a MUST failure</td></tr><tr><td>The release</td><td><code>previous-release</code>, <code>network</code>, and <code>execution</code> where a container makes it safe</td><td>Deprecation coherence against the last release, declared URLs and advisories, and examples that actually run</td></tr></tbody></table></div>
+<p>For <code>MIRI-PY</code> there is a fourth distinction, because the standard describes a producer as well as a judge. The <code>agent-metadata/</code> documents are generated at build time from the package&#x27;s own sources, and the family then reads them. For <code>MIRI-CLI</code>, <code>MIRI-MCP</code> and <code>MIRI-SURFACE</code> nothing is generated: a command line&#x27;s <code>--describe</code> and a server&#x27;s annotations are the product&#x27;s own work, and the family only reads them.</p>
+<h2 id="7-languages-and-implementations">7. Languages and implementations</h2>
+<p>Four of the five families probe a running program: they start it, send it arguments or MCP requests, and read what comes back. That probing works the same in every language, so one linter can judge a Go command line or a TypeScript server as readily as a Python one. Only <code>MIRI-PY</code> reads a language-specific artifact.</p>
+<p>This gives a rule for where linters live. A new language needs a linter for <strong>its own artifacts</strong>, such as a crate linter for Rust agent metadata or a module linter for Go. It does not need its own implementation of <code>MIRI-CLI</code>, <code>MIRI-MCP</code> or <code>MIRI-SURFACE</code>, because those families already work from outside the program, and a second implementation would add nothing a Rust or Go product needs while drifting from the first. The standard&#x27;s own experience is that implementations drift from the specification when nothing holds them together: the error codes of one implementation have already diverged from the table in the CLI specification (proposal 30).</p>
+<h2 id="8-open-proposals">8. Open proposals</h2>
+<p>The standard owns the families: the IDs, definitions, levels and conditions. Six proposals are open, filed by the maintainers of the reference linter after an audit of how fairly it can judge other projects.</p>
+<div class="tablewrap"><table><thead><tr><th>Proposal</th><th>What it would settle</th></tr></thead><tbody><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/30">30</a></td><td>The five error codes are a floor, and how a tool adds documented codes of its own</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/31">31</a></td><td>A declared <code>artifact_kind</code>, and five <code>MIRI-PY</code> checks conditional on a library</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/32">32</a></td><td><code>cli-describe-v2</code>, with <code>uses_model</code>, <code>open_world</code> and <code>error_codes</code></td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/33">33</a></td><td><code>MIRI-MCP</code>, a family for any MCP server</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/34">34</a></td><td>The umbrella: the order the five are needed in</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/35">35</a></td><td>Which families apply to a product, one grade per family, and the gate</td></tr></tbody></table></div>
+<p>Two smaller points travel with them. A lint report SHOULD record the SHA-256 and filename of the artifact it judged, so that two reports can be tied to the same bytes; <code>lint-report-v1</code>&#x27;s <code>artifact</code> object is open and declares no properties at all today. And the error code table lives in the CLI specification, where a server that ships no command line would still be bound by it; proposal 33 asks whether to cite it from there or to move it to a section both families can share.</p>
+</article>
+
+<aside class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <nav>
+    <ol>
+    
+      <li class="lvl2"><a href="#contents">Contents</a></li>
+    
+      <li class="lvl2"><a href="#1-the-families-at-a-glance">1. The families at a glance</a></li>
+    
+      <li class="lvl2"><a href="#2-what-each-family-judges">2. What each family judges</a></li>
+    
+      <li class="lvl3"><a href="#miri-py-the-wheel">MIRI-PY: the wheel</a></li>
+    
+      <li class="lvl3"><a href="#miri-cli-any-command-line-program">MIRI-CLI: any command-line program</a></li>
+    
+      <li class="lvl3"><a href="#miri-mcp-any-mcp-server-proposed">MIRI-MCP: any MCP server (proposed)</a></li>
+    
+      <li class="lvl3"><a href="#miri-surface-what-a-discovery-server-answers">MIRI-SURFACE: what a discovery server answers</a></li>
+    
+      <li class="lvl3"><a href="#miri-consumer-the-program-that-reads-for-an-agent">MIRI-CONSUMER: the program that reads for an agent</a></li>
+    
+      <li class="lvl2"><a href="#3-which-families-apply-to-a-project">3. Which families apply to a project</a></li>
+    
+      <li class="lvl2"><a href="#4-four-kinds-of-project">4. Four kinds of project</a></li>
+    
+      <li class="lvl3"><a href="#a-wheel-only">A wheel only</a></li>
+    
+      <li class="lvl3"><a href="#a-command-line-only">A command line only</a></li>
+    
+      <li class="lvl3"><a href="#an-mcp-server-only">An MCP server only</a></li>
+    
+      <li class="lvl3"><a href="#a-command-line-and-a-server-together">A command line and a server together</a></li>
+    
+      <li class="lvl2"><a href="#5-one-verdict-for-a-product-that-ships-several-artifacts">5. One verdict for a product that ships several artifacts</a></li>
+    
+      <li class="lvl2"><a href="#6-when-each-family-runs">6. When each family runs</a></li>
+    
+      <li class="lvl2"><a href="#7-languages-and-implementations">7. Languages and implementations</a></li>
+    
+      <li class="lvl2"><a href="#8-open-proposals">8. Open proposals</a></li>
+    
+    </ol>
+  </nav>
+</aside>
+
+</div>
+<script>
+// Scroll-spy: mark the section the reader is currently under, so the sidebar answers "where am I"
+// as well as "where can I go". A heading counts as passed once its top crosses the trigger line,
+// and the last passed heading is the active one — which keeps a section highlighted while the
+// reader is deep inside it, where the heading itself is far off-screen above.
+(function () {
+  var links = {}, order = [];
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    var id = decodeURIComponent(a.getAttribute("href").slice(1));
+    links[id] = a;
+    order.push(id);
+  });
+  var heads = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!heads.length) return;
+
+  var box = document.querySelector(".toc nav");
+  function paint() {
+    var active = null, line = 96;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= line) { active = heads[i].id; } else { break; }
+    }
+    if (!active) { active = heads[0].id; }
+    for (var id in links) { links[id].classList.toggle("here", id === active); }
+    var el = links[active];
+    if (box && el && (el.offsetTop < box.scrollTop ||
+        el.offsetTop > box.scrollTop + box.clientHeight - 40)) {
+      box.scrollTop = Math.max(0, el.offsetTop - box.clientHeight / 2);
+    }
+  }
+
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; paint(); });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll, { passive: true });
+  paint();
+})();
+</script>
+
+<div class="footer">
+  <span>miri-standard · 0.9.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

@@ -179,7 +179,7 @@
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>A query for a document the package does not ship returns <code>ok: false</code> or an <code>error</code> object</li><li>Absence is signalled by an empty success with no <code>present: false</code></li><li><code>present</code> is absent from a document-returning response</li>
+  <li>A query for a document the package does not ship returns <code>ok: false</code> or an <code>error</code> object</li><li>Absence is signalled by an empty success with no <code>present: false</code></li><li><code>present</code> is absent from a document-returning response</li><li>A response carrying <code>present: false</code> also carries a payload key. §4.2 admits no payload on an absent response, for every key §4.1 names rather than the three that were written down first, and the remediation below has always said so with no clause detecting it: absence delivered with a fully-formed <code>resolution</code> claims a read of a document the surface did not find</li>
 </ul>
 
 
@@ -192,7 +192,7 @@
 <h2>Fields</h2>
 <dl class="meta">
   <dt>severity.default</dt><dd>CRITICAL (numeric 5 of 5)</dd>
-  <dt>violation_unit</dt><dd>each absence reported as an error or as a silent empty success</dd>
+  <dt>violation_unit</dt><dd>each absence reported as an error, as a silent empty success, or carrying a payload key</dd>
   
   
   <dt>category</dt><dd>Absence and Error</dd>
