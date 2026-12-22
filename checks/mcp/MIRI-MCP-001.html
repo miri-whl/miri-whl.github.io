@@ -218,7 +218,7 @@ non-destructive or never asked, and both readings are defensible from this docum
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>A tool returned by <code>tools/list</code> omits <code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code> or <code>openWorldHint</code></li><li>A tool carries an <code>annotations</code> object that is present but empty, or that names only some of the four</li><li>An annotation is present with a non-boolean value, so a consumer branching on it cannot</li>
+  <li>A tool returned by <code>tools/list</code> omits <code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code> or <code>openWorldHint</code></li><li>A tool that can destroy data in something it drives - an application under test, a running service - answers <code>destructiveHint</code> false because the workspace is untouched. The hint is scoped to the tool&#x27;s ENVIRONMENT, which is the base protocol&#x27;s own word, not to a directory</li><li>A tool carries an <code>annotations</code> object that is present but empty, or that names only some of the four</li><li>An annotation is present with a non-boolean value, so a consumer branching on it cannot</li>
 </ul>
 
 

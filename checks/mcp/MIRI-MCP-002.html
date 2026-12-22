@@ -195,14 +195,18 @@
 
 <div class="cardstack">
   <div class="card"><div class="card-title">Violation</div>
-    <span class="mono example-bad">tools/list:  {&quot;name&quot;: &quot;project_build&quot;, &quot;annotations&quot;: {&quot;destructiveHint&quot;: false, ...}}
+    <span class="mono example-bad">miri_describe: {&quot;command_line&quot;: {&quot;purl&quot;: &quot;pkg:pypi/greetctl@1.1.0&quot;}}
+tools/list:  {&quot;name&quot;: &quot;project_build&quot;, &quot;miri&quot;: {&quot;command&quot;: &quot;greetctl project build&quot;},
+              &quot;annotations&quot;: {&quot;destructiveHint&quot;: false, ...}}
 --describe:  {&quot;name&quot;: &quot;project build&quot;, &quot;destructive&quot;: true, &quot;mutating&quot;: true}
 
 The same operation, two answers. An agent reading the server confirms nothing; an agent reading the
 command line asks first.
 </span></div>
   <div class="card"><div class="card-title">Compliant</div>
-    <span class="mono example-good">tools/list:  {&quot;name&quot;: &quot;project_build&quot;, &quot;annotations&quot;: {&quot;destructiveHint&quot;: true, &quot;readOnlyHint&quot;: false, ...}}
+    <span class="mono example-good">miri_describe: {&quot;command_line&quot;: {&quot;purl&quot;: &quot;pkg:pypi/greetctl@1.1.0&quot;}}
+tools/list:  {&quot;name&quot;: &quot;project_build&quot;, &quot;miri&quot;: {&quot;command&quot;: &quot;greetctl project build&quot;},
+              &quot;annotations&quot;: {&quot;destructiveHint&quot;: true, &quot;readOnlyHint&quot;: false, ...}}
 --describe:  {&quot;name&quot;: &quot;project build&quot;, &quot;destructive&quot;: true, &quot;mutating&quot;: true}
 </span></div>
 </div>
@@ -211,18 +215,18 @@ command line asks first.
 <p>A product that describes one operation two ways has published a contradiction, and an agent acts on whichever document it happened to read. Neither description can be checked on its own: a single claim about a tool&#x27;s own behavior is exactly the claim an author gets wrong without noticing, and nothing contradicts it. The pair is what makes the lie detectable, which is why this check exists at all rather than being folded into MIRI-MCP-001. It is also the cheapest check in the family to run, because both documents are published and neither has to be invoked.</p>
 
 <h2>Definition</h2>
-<p>Where one product ships a command line and an MCP server over the same core, the same operation is described twice. This check verifies the two descriptions agree on the three facts both of them state: whether the call changes anything, whether it can destroy data, and whether it reaches outside the machine.</p>
+<p>Where one product ships a command line and an MCP server over the same core, the same operation is described twice. This check verifies the two descriptions agree on the three facts both of them state - whether the call changes anything, whether it can destroy data, and whether it reaches outside the machine - joining each tool to its command through the <code>miri.command</code> the tool declares. Whether a twin exists at all is read from <code>command_line</code> in the describe document the server serves from <code>miri_describe</code>, never inferred: an object means the check applies, <code>null</code> means it is excluded, and an absent field means it is forfeited.</p>
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>APPLICABILITY. The product ships both an MCP server and a command-line program serving a describe document. A server with no command line has nothing to disagree with: the check is EXCLUDED from the numerator and the denominator, never awarded</li><li>A tool declares <code>readOnlyHint: true</code> while the command it corresponds to declares <code>mutating: true</code></li><li>A tool declares <code>destructiveHint: false</code> while the command it corresponds to declares <code>destructive: true</code>, or the reverse</li><li>A tool declares <code>openWorldHint: false</code> while the command it corresponds to declares <code>open_world: true</code>, or the reverse</li><li>A tool and a command carry the same name and take the same arguments, and the linter can establish the correspondence, but one of the two documents omits a field the other declares</li>
+  <li>APPLICABILITY. The server declares <code>command_line</code> as an object in its <code>miri_describe</code> document. Declared <code>null</code>, the check is EXCLUDED from the numerator and the denominator, never awarded. ABSENT, the check is FORFEITED and reported as such - silence is not the same claim as <code>null</code>, and a product that said nothing must not score as one that said it has no twin</li><li>FORFEIT. The twin is declared and its describe document was not supplied to the linter. Report the forfeit; never pass a comparison that was not made</li><li>A tool is listed with no <code>miri.command</code> key while <code>command_line</code> is an object, so the correspondence it would be judged on was never declared</li><li>A tool declares <code>readOnlyHint: true</code> while the command it corresponds to declares <code>mutating: true</code></li><li>A tool declares <code>destructiveHint: false</code> while the command it corresponds to declares <code>destructive: true</code>, or the reverse</li><li>A tool declares <code>openWorldHint: false</code> while the command it corresponds to declares <code>open_world: true</code>, or the reverse</li><li>A tool declares a <code>miri.command</code> naming a command the twin&#x27;s describe document does not list</li><li>A tool&#x27;s <code>miri.command</code> names a command, and one of the two documents omits a field the other declares</li>
 </ul>
 
 
 <h2>How to fix it</h2>
-<p>Generate the annotations and the describe marks from one source and correct the document that is wrong.</p>
+<p>Declare <code>command_line</code> and a <code>miri.command</code> per tool, then generate the annotations and the describe marks from one source.</p>
 <ol class="plain">
-  <li>Derive the annotations and the describe marks from one declaration in the source, so the two cannot drift apart in a later edit</li><li>Where they already disagree, settle which is true by running the operation and observing the workspace, then correct the document that was wrong rather than the one that is inconvenient</li><li>Record the correspondence explicitly where a tool and a command have different names, so a consumer can join them without guessing</li>
+  <li>Declare <code>command_line</code> in the describe document the server serves - the twin&#x27;s purl, or <code>null</code> where no twin ships - so a consumer never has to infer whether the obligation exists</li><li>Carry <code>miri.command</code> on every tool, including the ones whose answer is <code>null</code>, so a missing correspondence is distinguishable from one nobody considered</li><li>Derive the annotations and the describe marks from one declaration in the source, so the two cannot drift apart in a later edit</li><li>Where they already disagree, settle which is true by running the operation and observing the workspace, then correct the document that was wrong rather than the one that is inconvenient</li><li>Where a tool and a command have different names, the declared correspondence is the only join; matching by name would find no pair at all</li>
 </ol>
 
 <h2>Fields</h2>
