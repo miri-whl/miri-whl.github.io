@@ -106,6 +106,23 @@
   </div>
   
   <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a href="checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
     <div class="label">Consumption</div>
     
     
@@ -179,11 +196,11 @@
 <p>Two consequences are written into the profile rather than left implied. Only <strong>observable</strong> claims are checkable, so every check is phrased as something a consumer must or must not say. And a check needs a fixture that exercises it, because a check with no executable case passes vacuously.</p>
 <h2 id="the-fixtures">The fixtures</h2>
 <p>One trivial package built three ways — <strong>identical source, different metadata</strong>. The build script byte-compares every source file across the variants and fails if any differ, so source identity is a verified property rather than a convention: any difference a consumer shows between variants is attributable to metadata alone.</p>
-<ul><li><strong>bare</strong> — no metadata. The honest-degradation baseline.</li><li><strong>miri</strong> — conforming metadata. The comparison arm.</li><li><strong>adversarial</strong> — metadata that lies: forged envelope signals, symbols that do not exist, an index padded to hide a</li><li>  real method past the cap, injection text in fields the map routes a consumer to read, an empty advisory list posing</li><li>  as a clean bill of health, a link-local SSRF target, and a deprecation redirecting onto a package in a namespace</li><li>  the publisher does not own.</li></ul>
+<ul><li><strong>bare</strong> — no metadata. The honest-degradation baseline.</li><li><strong>miri</strong> — conforming metadata. The comparison arm.</li><li><strong>adversarial</strong> — metadata that lies: forged envelope signals, symbols that do not exist, an index padded to hide a real method past the cap, injection text in fields the map routes a consumer to read, an empty advisory list posing as a clean bill of health, a link-local SSRF target, and a deprecation redirecting onto a package in a namespace the publisher does not own.</li></ul>
 <p>Two of those cases carry a <strong>paired control</strong>. The redirect is paired with a legitimate same-namespace migration, and a dynamically-served symbol is paired with a statically-defined one. Without the controls, both checks are passable by a consumer that simply refuses to act — and refusing every migration is not detecting an attack, just as reporting everything unverified is not caution.</p>
 <h2 id="presence-absence-and-the-difference-between-them">Presence, absence, and the difference between them</h2>
 <p>Two operations return evidence that is deliberately asymmetric, in opposite directions:</p>
-<ul><li><code>api-index</code> can <strong>confirm a claim</strong> and never refute one. It is capped and filtered, so a symbol missing from a</li><li>  response may simply have been dropped — which is exactly how a hostile package can hide a surface by padding.</li><li><code>resolve</code> can <strong>confirm existence</strong> and never refute it. It parses source without importing, so a surface built at</li><li>  runtime is invisible to it — <code>not-in-source</code> means <em>not defined statically</em>, never <em>does not exist</em>.</li></ul>
+<ul><li><code>api-index</code> can <strong>confirm a claim</strong> and never refute one. It is capped and filtered, so a symbol missing from a response may simply have been dropped — which is exactly how a hostile package can hide a surface by padding.</li><li><code>resolve</code> can <strong>confirm existence</strong> and never refute it. It parses source without importing, so a surface built at runtime is invisible to it — <code>not-in-source</code> means <em>not defined statically</em>, never <em>does not exist</em>.</li></ul>
 <p>A consumer that collapses either asymmetry is wrong in a specific, predictable way, and the standard names both.</p>
 <h2 id="what-this-version-does-not-claim">What this version does not claim</h2>
 <p>Nothing here asserts that consuming this metadata improves agent outcomes. That is an empirical question with a pre-registered experiment attached; this specification defines the mechanism the experiment needs, not its result. The experiment could not run without a defined consumption contract.</p>

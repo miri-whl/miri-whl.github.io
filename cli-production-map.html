@@ -106,6 +106,23 @@
   </div>
   
   <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a href="checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
     <div class="label">Consumption</div>
     
     
@@ -187,7 +204,7 @@
 <h3 id="stage-2-identity-and-support">Stage 2 — Identity and support</h3>
 <p><strong>Settled:</strong> the <code>--describe</code> document: <code>identity</code>, <code>support</code>, <code>advisory_sources</code>.</p>
 <p>It depends on Stage 0&#x27;s version (<code>MIRI-CLI-017</code>) and Stage 1&#x27;s envelope (<code>MIRI-CLI-010</code>, <code>MIRI-CLI-011</code>, <code>MIRI-CLI-015</code>). Within the stage the order is also check-imposed, and in two places it is not the order the checklist lists them in:</p>
-<ul><li><strong><code>identity.purl</code> precedes <code>advisory_sources</code>.</strong> <code>MIRI-CLI-022</code> fires when an entry marked authoritative names an</li><li>  ecosystem the artifact is not distributed in — a condition evaluated by keying an OSV query on the declared</li><li>  <code>identity.purl</code>. The purl decides whether the advisory sources are reachable.</li><li><strong><code>identity.purl</code> precedes the SBOM decision.</strong> <code>MIRI-CLI-024</code> is conditional <em>on the purl</em>: a <code>pkg:generic/</code> purl</li><li>  with a <code>repository_url</code> means direct binary distribution and the check applies; a registry purl takes it out of</li><li>  scope, excluded from both numerator and denominator rather than scored as passing. An author cannot know whether</li><li>  the SBOM obligation binds until the purl is written.</li><li><strong><code>identity.distribution</code> precedes advisory composition.</strong> <code>MIRI-CLI-023</code> fires only when <code>distribution</code> is</li><li>  <code>private</code>, and then constrains what <code>advisory_sources</code> may contain. The open-source and private paths diverge here</li><li>  and nowhere earlier.</li></ul>
+<ul><li><strong><code>identity.purl</code> precedes <code>advisory_sources</code>.</strong> <code>MIRI-CLI-022</code> fires when an entry marked authoritative names an ecosystem the artifact is not distributed in — a condition evaluated by keying an OSV query on the declared <code>identity.purl</code>. The purl decides whether the advisory sources are reachable.</li><li><strong><code>identity.purl</code> precedes the SBOM decision.</strong> <code>MIRI-CLI-024</code> is conditional <em>on the purl</em>: a <code>pkg:generic/</code> purl with a <code>repository_url</code> means direct binary distribution and the check applies; a registry purl takes it out of scope, excluded from both numerator and denominator rather than scored as passing. An author cannot know whether the SBOM obligation binds until the purl is written.</li><li><strong><code>identity.distribution</code> precedes advisory composition.</strong> <code>MIRI-CLI-023</code> fires only when <code>distribution</code> is <code>private</code>, and then constrains what <code>advisory_sources</code> may contain. The open-source and private paths diverge here and nowhere earlier.</li></ul>
 <p><code>support</code> (<code>MIRI-CLI-020</code>, <code>MIRI-CLI-021</code>) needs Stage 0 only in the ordinary case. The exception is worth naming because it is easy to miss: <code>MIRI-CLI-021</code> accepts <code>support.replacement</code> as <em>either</em> a purl <em>or</em> a subcommand path in an absorbing CLI, and in that second form the value must resolve against a command surface — which makes an otherwise Stage 2 obligation depend on the inventory. An author replacing a whole tool writes a purl and stays in this stage; an author folding a tool into a subcommand of another does not.</p>
 <p>Note that this is a different field from the <code>lifecycle.replacement</code> of Stage 4: <code>MIRI-CLI-021</code> governs the <em>artifact&#x27;s</em> successor, <code>MIRI-CLI-038</code> governs a <em>surface&#x27;s</em>. They are checked separately and the redirect attack targets the first.</p>
 <h3 id="stage-3-update-and-changelog">Stage 3 — Update and changelog</h3>
@@ -197,7 +214,7 @@
 <h3 id="stage-4-deprecation-coherence">Stage 4 — Deprecation coherence</h3>
 <p><strong>Settled:</strong> the <code>lifecycle</code> blocks on flags and subcommands, and the structured removal error.</p>
 <p>This is the last stage that other stages feed, and the most constrained in the standard, for the same reason <code>migration-guide.json</code> is last on the Python side: it is the only surface that depends on <em>every</em> other one.</p>
-<ul><li>It depends on <strong>Stage 2&#x27;s <code>--describe</code></strong>. <code>MIRI-CLI-038</code> requires every <code>lifecycle.replacement</code> to name a surface</li><li>  that resolves against the same binary&#x27;s current <code>--describe</code>, and requires the removal error&#x27;s <code>suggestions</code> to</li><li>  draw from that same resolved data. <code>MIRI-CLI-031</code> requires a <code>lifecycle</code> object on every surface observably</li><li>  deprecated, which presupposes the entry exists.</li><li>It depends on <strong>Stage 3&#x27;s changelog</strong>. <code>MIRI-CLI-036</code> requires every surface whose <code>lifecycle.deprecated_since</code> is</li><li>  release X to appear among the deprecated entries of <code>changelog --since</code>. Writing the lifecycle blocks first means</li><li>  writing claims the changelog has not yet been made to agree with.</li><li>It depends on <strong>Stage 1&#x27;s error envelope</strong>, through <code>MIRI-CLI-033</code> as described above.</li><li>Four of its eight checks additionally need a <strong>previous release</strong> (§3).</li></ul>
+<ul><li>It depends on <strong>Stage 2&#x27;s <code>--describe</code></strong>. <code>MIRI-CLI-038</code> requires every <code>lifecycle.replacement</code> to name a surface that resolves against the same binary&#x27;s current <code>--describe</code>, and requires the removal error&#x27;s <code>suggestions</code> to draw from that same resolved data. <code>MIRI-CLI-031</code> requires a <code>lifecycle</code> object on every surface observably deprecated, which presupposes the entry exists.</li><li>It depends on <strong>Stage 3&#x27;s changelog</strong>. <code>MIRI-CLI-036</code> requires every surface whose <code>lifecycle.deprecated_since</code> is release X to appear among the deprecated entries of <code>changelog --since</code>. Writing the lifecycle blocks first means writing claims the changelog has not yet been made to agree with.</li><li>It depends on <strong>Stage 1&#x27;s error envelope</strong>, through <code>MIRI-CLI-033</code> as described above.</li><li>Four of its eight checks additionally need a <strong>previous release</strong> (§3).</li></ul>
 <p><code>MIRI-CLI-038</code> also forbids a replacement that points at another deprecated or removed surface. Chains are resolved, not merely present, so the replacement targets must be settled before the blocks that name them.</p>
 <h3 id="stage-5-safety-annotations">Stage 5 — Safety annotations</h3>
 <p><strong>Settled:</strong> <code>--dry-run</code>, the destructive and read-vs-write markings, signal handling.</p>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRI-MCP-004 — Output schema published and honored · miri-standard</title>
+<link rel="icon" type="image/png" href="../../assets/miri-green.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="../../index.html"><img class="avatar" src="../../assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="../../changelog.html" title="What each release delivered">
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="../../index.html">Overview</a>
+    
+    
+    
+    <a href="../../why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="../../glossary.html">Glossary</a>
+    
+    
+    
+    <a href="../../changelog.html">Changelog</a>
+    
+    
+    
+    <a href="../../downloads.html">Downloads</a>
+    
+    
+    
+    <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="../../checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="../../checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a class="active" href="../../checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="../../checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="../../checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="../../discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="../../consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="../../consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="../../surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="../../agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Schema <b>check-v1</b></span><span>Status <b>canonical</b></span><span>Added <b>0.1-draft</b></span></div>
+<h1>MIRI-MCP-004 — Output schema published and honored</h1>
+<p class="lede">Every tool publishes an <code>outputSchema</code>, and its structured results validate against it</p>
+
+<div class="badgerow">
+  <span class="badge deprecated">must</span>
+  <span class="badge deprecated">severity HIGH · 4</span>
+  <span class="tag">weight 10</span>
+  
+  
+  <span class="tag">MCP Conformance §4.1</span><span class="tag">Model Context Protocol: Tools</span>
+</div>
+
+<p class="deffile">Definition:
+<span class="mono">standards/mcp/checks/MIRI-MCP-004.yaml</span> ·
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-004.yaml">view</a> ·
+<a href="https://raw.githubusercontent.com/miri-whl/miri-standard/main/standards/mcp/checks/MIRI-MCP-004.yaml">raw</a></p>
+
+<div class="cardstack">
+  <div class="card"><div class="card-title">Violation</div>
+    <span class="mono example-bad">tools/list:  {&quot;name&quot;: &quot;list_packages&quot;, &quot;inputSchema&quot;: {...}}
+             # no outputSchema
+
+A consumer has no way to know what comes back, so either it parses defensively forever or it
+guesses from one observed response and breaks on the second.
+</span></div>
+  <div class="card"><div class="card-title">Compliant</div>
+    <span class="mono example-good">tools/list:  {&quot;name&quot;: &quot;list_packages&quot;, &quot;inputSchema&quot;: {...},
+              &quot;outputSchema&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;required&quot;: [&quot;packages&quot;],
+                               &quot;properties&quot;: {&quot;packages&quot;: {&quot;type&quot;: &quot;array&quot;,
+                                 &quot;items&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;required&quot;: [&quot;purl&quot;, &quot;version&quot;]}}}}}
+
+tools/call -&gt; structuredContent validates against that schema, every call.
+</span></div>
+</div>
+
+<h2>Why this matters</h2>
+<p>A schema nothing is checked against is a document rather than a contract, and the failure mode of publishing one is worse than publishing none. A consumer that finds an <code>outputSchema</code> stops writing defensive parsing: it indexes the fields the schema promises and treats a missing one as impossible. A server that then returns something else produces a crash inside the consumer, at a point the consumer has no handler for, and the traceback names the consumer rather than the server. Without a schema the consumer would have been careful. An audit of servers already in use found not one tool publishing an <code>outputSchema</code> at all, which is why this check is a MUST on a field the protocol makes optional.</p>
+
+<h2>Definition</h2>
+<p>This check verifies both halves of the same obligation: that every tool declares an <code>outputSchema</code>, and that the structured result of calling it validates against the schema it declared. A linter calls each tool it can call safely and validates what comes back.</p>
+
+<h2>When it fires</h2>
+<ul class="plain">
+  <li>A tool returned by <code>tools/list</code> declares no <code>outputSchema</code></li><li>A tool declares an <code>outputSchema</code> that is not a valid JSON Schema, so no consumer can apply it</li><li>A tool returns a <code>structuredContent</code> result that fails validation against the <code>outputSchema</code> it declared</li><li>A tool declares an <code>outputSchema</code> and returns no structured content at all, so the schema describes nothing the tool ever produces</li><li>A tool&#x27;s <code>outputSchema</code> is <code>{}</code> or <code>{&quot;type&quot;: &quot;object&quot;}</code> with no properties, which constrains nothing and admits every result including a malformed one</li>
+</ul>
+
+
+<h2>How to fix it</h2>
+<p>Publish an outputSchema per tool and validate results against it before returning them.</p>
+<ol class="plain">
+  <li>Declare an <code>outputSchema</code> for every tool, generated from the same type the implementation returns rather than written alongside it</li><li>Validate the result against the schema inside the server before returning it, so a drift fails at the server rather than inside a consumer</li><li>Where a tool&#x27;s result genuinely varies, express the variation in the schema with <code>oneOf</code> rather than loosening the schema until it admits anything</li>
+</ol>
+
+<h2>Fields</h2>
+<dl class="meta">
+  <dt>severity.default</dt><dd>HIGH (numeric 4 of 5)</dd>
+  <dt>violation_unit</dt><dd>each tool without an outputSchema, or whose result fails it</dd>
+  
+  <dt>population_unit</dt><dd>all tools the server lists</dd>
+  
+  
+  <dt>category</dt><dd>Results and Errors</dd>
+  <dt>status</dt><dd>active</dd>
+  <dt>added_in</dt><dd>0.1-draft</dd>
+  
+</dl>
+
+<h2>References</h2>
+<ul class="plain">
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/mcp-conformance.md">MCP Conformance §4.1</a> <em>(spec)</em></li>
+  
+  <li><a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">Model Context Protocol: Tools</a></li>
+  
+</ul>
+
+<p class="source-note">Source of truth:
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-004.yaml" class="mono">MIRI-MCP-004.yaml</a> ·
+schema <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/check-v1.json" class="mono">check-v1.json</a> ·
+canonical <a href="https://miri-whl.github.io/checks/mcp/MIRI-MCP-004.html" class="mono">MIRI-MCP-004.html</a></p>
+
+<div class="prevnext">
+  <a href="MIRI-MCP-003.html">← MIRI-MCP-003</a>
+  <a href="MIRI-MCP-005.html">MIRI-MCP-005 →</a>
+</div>
+
+<div class="footer">
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

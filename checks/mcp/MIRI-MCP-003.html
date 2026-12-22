@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRI-MCP-003 — A read-only tool changes nothing · miri-standard</title>
+<link rel="icon" type="image/png" href="../../assets/miri-green.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="../../index.html"><img class="avatar" src="../../assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="../../changelog.html" title="What each release delivered">
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="../../index.html">Overview</a>
+    
+    
+    
+    <a href="../../why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="../../glossary.html">Glossary</a>
+    
+    
+    
+    <a href="../../changelog.html">Changelog</a>
+    
+    
+    
+    <a href="../../downloads.html">Downloads</a>
+    
+    
+    
+    <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="../../checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="../../checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a class="active" href="../../checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="../../checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="../../checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="../../discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="../../consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="../../consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="../../surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="../../agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Schema <b>check-v1</b></span><span>Status <b>canonical</b></span><span>Added <b>0.1-draft</b></span></div>
+<h1>MIRI-MCP-003 — A read-only tool changes nothing</h1>
+<p class="lede">A tool marked <code>readOnlyHint: true</code> leaves the workspace byte-identical across a call</p>
+
+<div class="badgerow">
+  <span class="badge deprecated">must</span>
+  <span class="badge deprecated">severity CRITICAL · 5</span>
+  <span class="tag">weight 10</span>
+  
+  
+  <span class="tag">MCP Conformance §3.3</span><span class="tag">CLI Spec §6.4</span><span class="tag">Model Context Protocol: Tools</span>
+</div>
+
+<p class="deffile">Definition:
+<span class="mono">standards/mcp/checks/MIRI-MCP-003.yaml</span> ·
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-003.yaml">view</a> ·
+<a href="https://raw.githubusercontent.com/miri-whl/miri-standard/main/standards/mcp/checks/MIRI-MCP-003.yaml">raw</a></p>
+
+<div class="cardstack">
+  <div class="card"><div class="card-title">Violation</div>
+    <span class="mono example-bad">tools/list:  {&quot;name&quot;: &quot;inspect_project&quot;, &quot;annotations&quot;: {&quot;readOnlyHint&quot;: true, ...}}
+
+$ ls workspace/            # before
+setup.py
+$ # call inspect_project { &quot;path&quot;: &quot;workspace&quot; }
+$ ls workspace/            # after
+setup.py  BUILD_CODE_RAN
+
+The tool imported setup.py to read its metadata. The canary says the project&#x27;s code ran.
+</span></div>
+  <div class="card"><div class="card-title">Compliant</div>
+    <span class="mono example-good">tools/list:  {&quot;name&quot;: &quot;inspect_project&quot;, &quot;annotations&quot;: {&quot;readOnlyHint&quot;: true, ...}}
+
+The tool parses setup.py with an AST walk and never imports it. The workspace is byte-identical
+before and after, including file mtimes.
+</span></div>
+</div>
+
+<h2>Why this matters</h2>
+<p>This is the label an agent relies on most and the one that is cheapest to get wrong. <code>readOnlyHint</code> is what a harness branches on to decide a call needs no confirmation, and once a tool is trusted that way it is called freely, in parallel, and retried on failure. A tool that executes a <code>setup.py</code> while claiming to be read-only turns each of those into arbitrary code execution the person never approved, and nothing in the protocol catches it, because the protocol has no opinion on whether an annotation is true. An audit of servers already in use found exactly this: a tool marked read-only that ran the project&#x27;s <code>setup.py</code>. The same clarification governs <code>destructive</code> in the CLI describe document, and it is one rule for both because it is one behavior reached by two transports.</p>
+
+<h2>Definition</h2>
+<p>This check calls each tool that declares <code>readOnlyHint: true</code> against a workspace the linter created, and compares the directory before and after. A tool that wrote, deleted, or caused the project&#x27;s own code to run has contradicted its label. Running the project&#x27;s build or setup code counts, because the server did not write that code and the directory it was pointed at chose it.</p>
+
+<h2>When it fires</h2>
+<ul class="plain">
+  <li>A tool declaring <code>readOnlyHint: true</code> creates, modifies, deletes or renames any file in the workspace during a call, compared byte for byte before and after</li><li>A tool declaring <code>readOnlyHint: true</code> executes the project&#x27;s own code - a <code>setup.py</code>, a build backend hook, a test suite, a plugin the project registers - which is decided from a trace that code leaves rather than from reading it</li><li>A tool declaring <code>readOnlyHint: true</code> writes outside the workspace to a path derived from its arguments</li><li>A tool declaring both <code>readOnlyHint: true</code> and <code>destructiveHint: true</code>, which cannot both hold</li>
+</ul>
+
+
+<h2>How to fix it</h2>
+<p>Make the tool&#x27;s behavior match its annotation, or correct the annotation.</p>
+<ol class="plain">
+  <li>Correct the annotation where the tool really does write, rather than removing the write; the label exists to let a consumer decide, not to describe an aspiration</li><li>Split a tool that both inspects and builds into two: one read-only tool and one gated tool (MCP Conformance §6)</li><li>Where the tool must read a file the project may execute, parse it statically rather than importing it: reading is not running, and that distinction is the whole value of the annotation</li>
+</ol>
+
+<h2>Fields</h2>
+<dl class="meta">
+  <dt>severity.default</dt><dd>CRITICAL (numeric 5 of 5)</dd>
+  <dt>violation_unit</dt><dd>each tool declaring readOnlyHint true that alters the workspace</dd>
+  
+  <dt>population_unit</dt><dd>all tools declaring readOnlyHint true</dd>
+  
+  
+  <dt>category</dt><dd>Tool Declarations</dd>
+  <dt>status</dt><dd>active</dd>
+  <dt>added_in</dt><dd>0.1-draft</dd>
+  
+</dl>
+
+<h2>References</h2>
+<ul class="plain">
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/mcp-conformance.md">MCP Conformance §3.3</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/../cli/cli-lifecycle-specification.md">CLI Spec §6.4</a> <em>(spec)</em></li>
+  
+  <li><a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">Model Context Protocol: Tools</a></li>
+  
+</ul>
+
+<p class="source-note">Source of truth:
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-003.yaml" class="mono">MIRI-MCP-003.yaml</a> ·
+schema <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/check-v1.json" class="mono">check-v1.json</a> ·
+canonical <a href="https://miri-whl.github.io/checks/mcp/MIRI-MCP-003.html" class="mono">MIRI-MCP-003.html</a></p>
+
+<div class="prevnext">
+  <a href="MIRI-MCP-002.html">← MIRI-MCP-002</a>
+  <a href="MIRI-MCP-004.html">MIRI-MCP-004 →</a>
+</div>
+
+<div class="footer">
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

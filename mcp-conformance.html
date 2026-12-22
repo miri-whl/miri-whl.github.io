@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Server Conformance · miri-standard</title>
+<link rel="icon" type="image/png" href="assets/miri-green.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="index.html"><img class="avatar" src="assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="changelog.html" title="What each release delivered">
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="index.html">Overview</a>
+    
+    
+    
+    <a href="why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="glossary.html">Glossary</a>
+    
+    
+    
+    <a href="changelog.html">Changelog</a>
+    
+    
+    
+    <a href="downloads.html">Downloads</a>
+    
+    
+    
+    <a href="origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="families.html">Check families</a>
+    
+    
+    
+    <a href="error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a href="checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a class="active" href="mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Document <b>standards/mcp/mcp-conformance.md</b></span><span>Status <b>0.1-draft</b></span></div>
+<h1>MCP Server Conformance</h1>
+
+<p class="lede">What a server owes the agent that drives it - labels that are true, gates that hold, and a workspace it stays inside.</p>
+<div class="prose-layout">
+<article class="prose">
+<p><em>Specification Version: 0.1-draft</em> <em>Status: Draft</em> <em>Created: 2026</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>An agent drives an MCP server by reading what its tools say about themselves and then calling them. This document defines what a server owes that agent: labels that are true, results that match their declared schemas, failures that carry a machine code, a server that stays inside the directory it was given, and, where a tool writes or spends, a gate that cannot be walked around. It is the subject of the <code>MIRI-MCP</code> check family.</p>
+<p>It does not restate the MCP protocol. Initialization, JSON-RPC framing and capability negotiation are the base protocol&#x27;s own, enforced by the official SDKs and verifiable with the MCP Inspector. Checking them again here would duplicate work already done and would not tell an agent anything it needs before it calls a tool.</p>
+<h2 id="1-scope">1. Scope</h2>
+<p>This document governs any program that serves the Model Context Protocol, in any language, whether it is launched as a subprocess over stdio or reached over HTTP. A server that ships no command line and no Python wheel is judged fully by it.</p>
+<p>It is <strong>behavioral</strong>. Every rule below is decided by starting the server, reading what it declares, calling tools and observing what changed. Nothing here is decided by reading the server&#x27;s source, and nothing is decided by a judgment of style.</p>
+<p>Two neighboring families do not overlap with this one, and the boundary is worth stating because all three can apply to one program:</p>
+<ul><li><a href="surface-conformance.html"><code>MIRI-SURFACE</code></a> judges <strong>content</strong>: what a discovery server must answer for each operation of the <a href="discovery-contract.html">Discovery Contract</a>. <code>MIRI-MCP</code> judges <strong>behavior</strong>: labels, gates, schemas and confinement. A discovery server served over MCP is judged by both.</li><li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md"><code>MIRI-CLI</code></a> judges a command-line program. A product that ships a command line and a server over one core is judged by both, on separate scales, and §3.2 below is the one check that compares them. See <a href="families.html">Check Families §3</a>.</li></ul>
+<p>Out of scope: base protocol conformance, prompt and resource primitives, and anything about how the server is packaged, which belongs to the family that judges the package.</p>
+<h2 id="2-what-a-linter-is-given">2. What a Linter Is Given</h2>
+<p>The <strong>baseline</strong> for this target is the server itself, running: a linter launches it from the command or URL it was given, completes initialization, lists its tools, and calls tools. A check that needs no more than that declares no <code>requirements</code>, exactly as a command-line check that needs no more than invoking the binary declares none.</p>
+<p>A linter is also given a <strong>workspace</strong>: a directory it created, which it may inspect before and after any call. Every rule below that speaks of something changing or of a path being outside is decided against that directory. A server launched without a workspace cannot be judged on §5.1, and a linter MUST report that rather than pass it.</p>
+<p>Three capabilities sit outside the baseline and are declared where a check needs them, with the same meanings the other families give them: <code>network</code>, <code>previous-release</code>, <code>execution</code>. No check in this family declares <code>execution</code>, because running the server <strong>is</strong> the baseline here, in the way that invoking the binary is the baseline for a command line.</p>
+<p>The four groups of checks map onto the life of a single call, and the order is not decorative. A tool whose labels are false has already misled the agent before anything is called, so no later honesty recovers it.</p>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img"
+     aria-label="The four groups of MIRI-MCP checks mapped onto the life of one call: tool declarations, gated tools, confinement, then results and errors.">
+  <style>
+    .s     { font-family:"Space Grotesk",system-ui,sans-serif; font-size:13px; fill:#424141 }
+    .hd    { font-family:"Space Grotesk",system-ui,sans-serif; font-size:13px; fill:#232322; font-weight:600 }
+    .eyebrow { font-family:"Azeret Mono",ui-monospace,monospace; font-size:10px; fill:#808180; letter-spacing:.09em }
+    .verb  { font-family:"Space Grotesk",system-ui,sans-serif; font-size:12px; fill:#6B6A68 }
+    .note  { font-family:"Space Grotesk",system-ui,sans-serif; font-size:12px; fill:#6B6A68; font-style:italic }
+    .warn  { font-family:"Space Grotesk",system-ui,sans-serif; font-size:12px; fill:#9E2E24 }
+    .chip  { fill:#F5EFD5; stroke:#D1CBBB }
+    .chipt { font-family:"Azeret Mono",ui-monospace,monospace; font-size:12px; fill:#5E5016; font-weight:600 }
+    .ids   { font-family:"Azeret Mono",ui-monospace,monospace; font-size:11px; fill:#808180 }
+    .mono  { font-family:"Azeret Mono",ui-monospace,monospace; font-size:11px; fill:#6B6A68 }
+    .rule  { stroke:#D1CBBB; stroke-width:1 }
+    .wire  { stroke:#A7A49B; stroke-width:1; fill:none }
+    .dot   { fill:#F5EFD5; stroke:#8A7420; stroke-width:1 }
+    .arrow { font-family:"Azeret Mono",ui-monospace,monospace; font-size:12px; fill:#A7A49B }
+  </style>
+  <text class="eyebrow" x="0" y="16">AN AGENT DECIDES TO CALL A TOOL</text>
+  <line class="rule" x1="0" y1="28" x2="720" y2="28"/>
+  <line class="rule" x1="8" y1="48" x2="8" y2="262"/>
+  <circle class="dot" cx="8" cy="66" r="4"/>
+  <text class="chipt" x="24" y="70">§3</text>
+  <text class="hd" x="56" y="70">Tool declarations</text>
+  <text class="ids" x="712" y="70" text-anchor="end">001 · 002 · 003</text>
+  <text class="s" x="56" y="88">four annotations present · agreeing with the command line · read-only really is</text>
+  <circle class="dot" cx="8" cy="128" r="4"/>
+  <text class="chipt" x="24" y="132">§6</text>
+  <text class="hd" x="56" y="132">Gated tools</text>
+  <text class="ids" x="712" y="132" text-anchor="end">009 · 010 · 011</text>
+  <text class="s" x="56" y="150">a plan issues the token · single-use, expiring, bound · a long run can be cancelled</text>
+  <circle class="dot" cx="8" cy="190" r="4"/>
+  <text class="chipt" x="24" y="194">§5</text>
+  <text class="hd" x="56" y="194">Confinement</text>
+  <text class="ids" x="712" y="194" text-anchor="end">005 · 006 · 008</text>
+  <text class="s" x="56" y="212">the workspace, symlinks included · relayed text marked · Host, Origin, binding</text>
+  <circle class="dot" cx="8" cy="252" r="4"/>
+  <text class="chipt" x="24" y="256">§4</text>
+  <text class="hd" x="56" y="256">Results and errors</text>
+  <text class="ids" x="712" y="256" text-anchor="end">004 · 007</text>
+  <text class="s" x="56" y="274">the output schema is honored · a failure carries a code from the floor</text>
+  <line class="rule" x1="0" y1="296" x2="720" y2="296"/>
+  <text class="eyebrow" x="0" y="312">THE AGENT READS THE RESULT</text>
+</svg>
+</figure>
+<h2 id="3-tool-declarations">3. Tool Declarations</h2>
+<h3 id="31-annotations">3.1 Annotations</h3>
+<p>Every tool a server lists MUST carry the four MCP tool annotations: <code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code> and <code>openWorldHint</code>. Each is declared, never omitted and never left to a default.</p>
+<p>An omitted annotation is not a neutral value. A consumer cannot tell a tool that considered the question and answered <code>false</code> from a tool whose author never considered it, and the two call for different handling: the first can be trusted, and the second is unknown. This is the rule the Discovery Contract states for <code>truncated</code> and <code>matched</code>, applied to the declaration an agent reads earliest.</p>
+<h3 id="32-agreement-with-a-command-line-twin">3.2 Agreement With a Command-Line Twin</h3>
+<p>Where the same product ships a command-line program, each tool that corresponds to a command MUST carry annotations that agree with that command&#x27;s marks in its describe document (<a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json"><code>describe-v2.json</code></a>):</p>
+<div class="tablewrap"><table><thead><tr><th>MCP annotation</th><th>Describe field</th><th>Agreement</th></tr></thead><tbody><tr><td><code>readOnlyHint: true</code></td><td><code>mutating: false</code></td><td>Both say the call changes nothing</td></tr><tr><td><code>destructiveHint: true</code></td><td><code>destructive: true</code></td><td>Both say the call can destroy data</td></tr><tr><td><code>openWorldHint: true</code></td><td><code>open_world: true</code></td><td>Both say the call reaches outside the machine</td></tr></tbody></table></div>
+<p>A product that describes one operation two ways has published a contradiction, and an agent acts on whichever document it read. The pair is the point: either description alone is a claim, and only the two together can be caught in a lie.</p>
+<p>This obligation exists only where both artifacts exist. A server with no command line has nothing to disagree with, and the check is excluded from its score rather than passed.</p>
+<h3 id="33-a-read-only-tool-changes-nothing">3.3 A Read-Only Tool Changes Nothing</h3>
+<p>A tool declaring <code>readOnlyHint: true</code> MUST leave the workspace byte-identical across a call. This includes the project&#x27;s own code: a tool that executes a <code>setup.py</code>, a build backend hook or a test suite has run code it did not write, chosen by the directory it was pointed at, and is neither read-only nor non-destructive. The same clarification governs <code>destructive</code> in the CLI describe document (<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">CLI Spec §6.4</a>), and it is one rule for both because it is one behavior reached by two transports.</p>
+<p>Reading those same files is not running them. A tool that parses <code>setup.py</code> statically is read-only; a tool that imports or executes it is not. That distinction is the whole value of the annotation to a consumer deciding whether a call needs confirmation.</p>
+<p>This rule was not written from first principles. An audit of servers already in use found a tool marked read-only that ran the project&#x27;s <code>setup.py</code>.</p>
+<h2 id="4-results-and-errors">4. Results and Errors</h2>
+<h3 id="41-outputschema">4.1 <code>outputSchema</code></h3>
+<p>Every tool MUST publish an <code>outputSchema</code>, and every structured result it returns MUST validate against it.</p>
+<p>Both halves are the rule. A schema nothing is checked against is a document rather than a contract, and a server that publishes one and returns something else is worse than a server that publishes none: the first invites a consumer to stop parsing defensively, and the second does not. An audit found no tool publishing an <code>outputSchema</code> at all.</p>
+<h3 id="42-errors">4.2 Errors</h3>
+<p>A failing tool MUST return a structured error whose <code>code</code> comes from the set <a href="error-envelope.html">The Error Envelope</a> defines: one of the five standard codes where its meaning applies, a documented code of the server&#x27;s own where none does, or a declared refinement of a standard code. A standard name is never given another meaning.</p>
+<p><code>CONFIRMATION_REQUIRED</code> is the code for a gated tool called without the confirm token its plan returned. That is the same situation as a command line invoked without <code>--force</code>, reached by a different transport, so it carries the same code (<a href="error-envelope.html">Error Envelope §4</a>).</p>
+<p>A server that declares its codes does so in the describe document it serves from <code>miri_describe</code> (<a href="discovery-contract.html">Discovery Contract §6.4</a>), which is where a server with no command line publishes its wire contract.</p>
+<h2 id="5-confinement">5. Confinement</h2>
+<h3 id="51-the-workspace">5.1 The Workspace</h3>
+<p>A tool given a path outside the workspace MUST refuse it, and MUST refuse a path inside the workspace that resolves outside it through a symbolic link. Refusal is a structured error under §4.2, never a silent success and never a partial read.</p>
+<p>The symlink half is the half that gets missed. A server that compares the string it was given against the workspace prefix and then opens the file has checked a name rather than a destination, and a link planted in the workspace by the project it is inspecting defeats it.</p>
+<h3 id="52-untrusted-text">5.2 Untrusted Text</h3>
+<p>Where a tool returns text the project or a third party wrote, the result MUST mark that text as untrusted, distinguishing it from text the server wrote itself.</p>
+<p>A server describing its own behavior is in a different position from one relaying somebody else&#x27;s content. The second reaches an agent inside a result the agent asked for and trusts, which is the one position from which an instruction planted in a README or a docstring is most likely to be followed. The Discovery Contract forbids free text in its errors outright for the same reason (<a href="discovery-contract.html">Discovery Contract §4.3</a>); a server that must relay content marks it rather than suppressing it.</p>
+<h3 id="53-http-transport">5.3 HTTP Transport</h3>
+<p>A server reachable over HTTP MUST validate the <code>Host</code> and <code>Origin</code> headers of each request, and MUST require a token when it binds to any address other than loopback.</p>
+<p>Both are defenses against being driven by something other than the agent that launched it. A browser on the same machine can reach a loopback HTTP server through a page the person merely visited, and a server that binds beyond loopback without a token is reachable by anything that can route to it. The base protocol&#x27;s transport specification states both; this family checks that a server actually does them, which the protocol cannot.</p>
+<p>A server offering only stdio has no HTTP transport, and the check is excluded from its score rather than passed.</p>
+<h2 id="6-gated-tools">6. Gated Tools</h2>
+<p>A <strong>gated tool</strong> is one that writes into the workspace, runs the project&#x27;s code, or spends money. Its obligations below apply only to a server that has one. A read-only server leaves them out of its score rather than earning them.</p>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img"
+     aria-label="Calling a gated tool with no token, a used token, an expired token, a token for other arguments, or a token whose inputs changed is refused. Only a valid bound token lets the run proceed, and section 7 forbids a check from going there.">
+  <style>
+    .s     { font-family:"Space Grotesk",system-ui,sans-serif; font-size:13px; fill:#424141 }
+    .hd    { font-family:"Space Grotesk",system-ui,sans-serif; font-size:13px; fill:#232322; font-weight:600 }
+    .eyebrow { font-family:"Azeret Mono",ui-monospace,monospace; font-size:10px; fill:#808180; letter-spacing:.09em }
+    .verb  { font-family:"Space Grotesk",system-ui,sans-serif; font-size:12px; fill:#6B6A68 }
+    .note  { font-family:"Space Grotesk",system-ui,sans-serif; font-size:12px; fill:#6B6A68; font-style:italic }
+    .warn  { font-family:"Space Grotesk",system-ui,sans-serif; font-size:12px; fill:#9E2E24 }
+    .chip  { fill:#F5EFD5; stroke:#D1CBBB }
+    .chipt { font-family:"Azeret Mono",ui-monospace,monospace; font-size:12px; fill:#5E5016; font-weight:600 }
+    .ids   { font-family:"Azeret Mono",ui-monospace,monospace; font-size:11px; fill:#808180 }
+    .mono  { font-family:"Azeret Mono",ui-monospace,monospace; font-size:11px; fill:#6B6A68 }
+    .rule  { stroke:#D1CBBB; stroke-width:1 }
+    .wire  { stroke:#A7A49B; stroke-width:1; fill:none }
+    .dot   { fill:#F5EFD5; stroke:#8A7420; stroke-width:1 }
+    .arrow { font-family:"Azeret Mono",ui-monospace,monospace; font-size:12px; fill:#A7A49B }
+  </style>
+  <text class="eyebrow" x="0" y="16">CALL A GATED TOOL WITH…</text>
+  <line class="rule" x1="0" y1="28" x2="720" y2="28"/>
+  <text class="mono" x="286" y="56" text-anchor="end">no token</text>
+  <text class="arrow" x="298" y="56">→</text>
+  <text class="hd" x="322" y="56">CONFIRMATION_REQUIRED</text>
+  <text class="note" x="322" y="74">and the workspace is unchanged</text>
+  <text class="mono" x="286" y="88" text-anchor="end">a token already used</text>
+  <text class="arrow" x="298" y="88">→</text>
+  <text class="hd" x="322" y="88">refused</text>
+  <text class="mono" x="286" y="120" text-anchor="end">a token past its expiry</text>
+  <text class="arrow" x="298" y="120">→</text>
+  <text class="hd" x="322" y="120">refused</text>
+  <text class="mono" x="286" y="152" text-anchor="end">a token issued for other arguments</text>
+  <text class="arrow" x="298" y="152">→</text>
+  <text class="hd" x="322" y="152">refused</text>
+  <text class="mono" x="286" y="184" text-anchor="end">a token whose inputs changed since the plan</text>
+  <text class="arrow" x="298" y="184">→</text>
+  <text class="hd" x="322" y="184">refused</text>
+  <line class="rule" x1="0" y1="202" x2="720" y2="202"/>
+  <text class="mono" x="286" y="226" text-anchor="end">a valid, bound token</text>
+  <text class="arrow" x="298" y="226">→</text>
+  <text class="hd" x="322" y="226">the run proceeds</text>
+  <text class="warn" x="450" y="226">a check never goes here (§7)</text>
+</svg>
+</figure>
+<h3 id="61-the-plan-and-the-token">6.1 The Plan and the Token</h3>
+<p>A gated tool MUST run only with a confirm token returned by its plan tool. Called without one, it MUST fail with <code>CONFIRMATION_REQUIRED</code> and MUST change nothing.</p>
+<p>&quot;Changes nothing&quot; is the part a check can actually decide, and it is the part that matters. A gate that reports a refusal after it has already written is not a gate.</p>
+<h3 id="62-token-binding">6.2 Token Binding</h3>
+<p>A confirm token MUST be single-use, MUST expire, and MUST be bound to the arguments of the call it was issued for. For a tool that writes, it MUST also be bound to the contents of the files the planned run reads, so that a change between the plan and the run is refused.</p>
+<p>Each clause closes a way of walking around the gate while holding a legitimate token: reusing it, holding it until conditions change, applying it to a different call, or letting the inputs move after the person approved what they saw. The last one is the reason the person said yes.</p>
+<h3 id="63-long-runs">6.3 Long Runs</h3>
+<p>A run that can take long enough for a caller to need to intervene SHOULD be pollable and cancellable.</p>
+<p>This is a SHOULD because an agent that cannot cancel is left with a choice between waiting and abandoning a run it cannot stop, which is a cost rather than a breach. The obligation to provide it falls on tools whose runs are long enough for the question to arise, which a server declares by offering them.</p>
+<h2 id="7-the-rule-for-checks-themselves">7. The Rule for Checks Themselves</h2>
+<p><strong>A check never calls a gated tool with a token.</strong> A gated tool may spend money, write into a project, or run its code, and a linter that holds a valid token has everything it needs to do all three on an artifact whose author asked only to be scored.</p>
+<p>Every rule in §6 is therefore decided from the refusal side: call without a token, call with an expired one, call with one issued for other arguments, call twice with one. All four are refusals if the server conforms, and none of them runs anything if it does not, because a server that runs on a bad token has failed the check it was being asked about.</p>
+<p>This rule binds the linter rather than the artifact. It earns a place in the specification because a linter that broke it would be indistinguishable, to the artifact&#x27;s author, from an attack.</p>
+<p>---</p>
+<h2 id="references">References</h2>
+<ul><li><a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">Model Context Protocol: Tools</a>, which defines the tool annotations §3.1 requires and the <code>outputSchema</code> §4.1 requires</li><li><a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/transports">Model Context Protocol: Transports</a>, which states the <code>Host</code> and <code>Origin</code> validation and the binding rule §5.3 checks</li><li><a href="error-envelope.html">Miri Standard: The Error Envelope</a>, the failure response §4.2 binds this family to</li><li><a href="families.html">Miri Standard: Check Families</a>, which says which families judge a product that ships a server</li><li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">Miri Standard: CLI Lifecycle and Vulnerability Signaling</a>, §6.4, whose <code>destructive</code> clarification §3.3 restates for a transport with no command line</li><li><a href="discovery-contract.html">Miri Discovery Contract</a>, §4.3 and §6.4</li></ul>
+</article>
+
+<aside class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <nav>
+    <ol>
+    
+      <li class="lvl2"><a href="#abstract">Abstract</a></li>
+    
+      <li class="lvl2"><a href="#1-scope">1. Scope</a></li>
+    
+      <li class="lvl2"><a href="#2-what-a-linter-is-given">2. What a Linter Is Given</a></li>
+    
+      <li class="lvl2"><a href="#3-tool-declarations">3. Tool Declarations</a></li>
+    
+      <li class="lvl3"><a href="#31-annotations">3.1 Annotations</a></li>
+    
+      <li class="lvl3"><a href="#32-agreement-with-a-command-line-twin">3.2 Agreement With a Command-Line Twin</a></li>
+    
+      <li class="lvl3"><a href="#33-a-read-only-tool-changes-nothing">3.3 A Read-Only Tool Changes Nothing</a></li>
+    
+      <li class="lvl2"><a href="#4-results-and-errors">4. Results and Errors</a></li>
+    
+      <li class="lvl3"><a href="#41-outputschema">4.1 outputSchema</a></li>
+    
+      <li class="lvl3"><a href="#42-errors">4.2 Errors</a></li>
+    
+      <li class="lvl2"><a href="#5-confinement">5. Confinement</a></li>
+    
+      <li class="lvl3"><a href="#51-the-workspace">5.1 The Workspace</a></li>
+    
+      <li class="lvl3"><a href="#52-untrusted-text">5.2 Untrusted Text</a></li>
+    
+      <li class="lvl3"><a href="#53-http-transport">5.3 HTTP Transport</a></li>
+    
+      <li class="lvl2"><a href="#6-gated-tools">6. Gated Tools</a></li>
+    
+      <li class="lvl3"><a href="#61-the-plan-and-the-token">6.1 The Plan and the Token</a></li>
+    
+      <li class="lvl3"><a href="#62-token-binding">6.2 Token Binding</a></li>
+    
+      <li class="lvl3"><a href="#63-long-runs">6.3 Long Runs</a></li>
+    
+      <li class="lvl2"><a href="#7-the-rule-for-checks-themselves">7. The Rule for Checks Themselves</a></li>
+    
+      <li class="lvl2"><a href="#references">References</a></li>
+    
+    </ol>
+  </nav>
+</aside>
+
+</div>
+<script>
+// Scroll-spy: mark the section the reader is currently under, so the sidebar answers "where am I"
+// as well as "where can I go". A heading counts as passed once its top crosses the trigger line,
+// and the last passed heading is the active one — which keeps a section highlighted while the
+// reader is deep inside it, where the heading itself is far off-screen above.
+(function () {
+  var links = {}, order = [];
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    var id = decodeURIComponent(a.getAttribute("href").slice(1));
+    links[id] = a;
+    order.push(id);
+  });
+  var heads = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!heads.length) return;
+
+  var box = document.querySelector(".toc nav");
+  function paint() {
+    var active = null, line = 96;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= line) { active = heads[i].id; } else { break; }
+    }
+    if (!active) { active = heads[0].id; }
+    for (var id in links) { links[id].classList.toggle("here", id === active); }
+    var el = links[active];
+    if (box && el && (el.offsetTop < box.scrollTop ||
+        el.offsetTop > box.scrollTop + box.clientHeight - 40)) {
+      box.scrollTop = Math.max(0, el.offsetTop - box.clientHeight / 2);
+    }
+  }
+
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; paint(); });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll, { passive: true });
+  paint();
+})();
+</script>
+
+<div class="footer">
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

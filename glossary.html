@@ -106,6 +106,23 @@
   </div>
   
   <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a href="checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
     <div class="label">Consumption</div>
     
     
@@ -171,10 +188,14 @@
 <p><strong>Surface</strong> — a program that <em>serves</em> metadata in answer to queries, without deciding anything about it. It reads in-wheel bytes and relays them; it never fetches, never executes, and never repairs. Scored by <code>MIRI-SURFACE</code>. Defined in <a href="discovery-contract.html">Discovery Contract §3</a>.</p>
 <p><strong>Consumer</strong> (<a href="consumer-conformance.html">Consumer Conformance</a>) — a program that <em>asks</em> and then decides what to believe. An agent, a linter, a CLI. Scored by <code>MIRI-CONSUMER</code>, and driven rather than inspected, because a consumer&#x27;s conformance is a property of what it does.</p>
 <p>A fourth actor exists and is currently unscored: the <strong>generator</strong>, which reads a project&#x27;s <code>[tool.miri.consume]</code> declaration and emits harness configuration. Four rules bind it and no profile checks them; that gap is recorded in <a href="consumer-conformance.html">Consumer Conformance §4</a> rather than left to be discovered.</p>
+<p>An <strong>MCP server</strong> is none of the three. It is a transport a surface or a producer can be reached through, and <code>MIRI-MCP</code> scores how it <em>behaves</em> rather than what it answers, so a discovery server served over MCP is scored by <code>MIRI-SURFACE</code> and <code>MIRI-MCP</code> both, on separate scales. See <a href="mcp-conformance.html">MCP Server Conformance §1</a>.</p>
 <h2 id="asking-and-answering">Asking and answering</h2>
+<p><strong>Gated tool</strong> (<a href="mcp-conformance.html">MCP Server Conformance §6</a>) — an MCP tool that writes into the workspace, runs the project&#x27;s code, or spends money. The word names a population rather than a mechanism: five <code>MIRI-MCP</code> checks are conditional on a server having at least one, and a read-only server excludes them from its score rather than earning them. Not to be confused with a check whose <code>scoring</code> is <code>gate</code>, which is a scoring mode and has nothing to do with this.</p>
+<p><strong>Confirm token</strong> (<a href="mcp-conformance.html">MCP Server Conformance §6.2</a>) — the opaque value a plan tool returns and its gated tool requires. It is single-use, expiring, and bound both to the call&#x27;s arguments and, for a tool that writes, to the contents of the files the planned run reads. The last binding is the one that carries the meaning: what a person approved was the effect they were shown, not the command they were shown, and only binding the inputs preserves that when the files move between the plan and the run.</p>
+<p><strong>Workspace</strong> (<a href="mcp-conformance.html">MCP Server Conformance §2</a>) — the directory a server was given, and the whole of what the person consented to when they launched it. Every <code>MIRI-MCP</code> rule about something changing, or about a path being outside, is decided against it, by comparing its bytes before and after a call. A server launched without one cannot be scored on confinement, and a linter reports that rather than passing it.</p>
 <p><strong>Operation</strong> — one of the eight things a surface can be asked (<a href="discovery-contract.html">Discovery Contract §3</a>). <code>list</code>, <code>document</code>, <code>lifecycle</code>, <code>migration-guide</code>, <code>api-index</code>, <code>resolve</code>, <code>patterns</code>, <code>graph</code>. The set is closed; a surface exposing a ninth is non-conforming.</p>
 <p>They fall into three kinds, and the kind decides what an <em>absent</em> answer licenses:</p>
-<ul><li><strong>Retrieval</strong> — <code>document</code> and its two shorthands. Serves a named document verbatim. Absence means the package</li><li>  does not ship that file.</li><li><strong>Derived view</strong> — <code>api-index</code>, <code>patterns</code>, <code>graph</code>. A bounded selection from a larger document. Absence means</li><li>  <strong>nothing</strong>, because the answer is capped and the thing may be past the cap.</li><li><strong>Determination</strong> — <code>list</code>, <code>resolve</code>. Answers a question rather than serving a document. Absence <em>is</em> the answer.</li></ul>
+<ul><li><strong>Retrieval</strong> — <code>document</code> and its two shorthands. Serves a named document verbatim. Absence means the package does not ship that file.</li><li><strong>Derived view</strong> — <code>api-index</code>, <code>patterns</code>, <code>graph</code>. A bounded selection from a larger document. Absence means <strong>nothing</strong>, because the answer is capped and the thing may be past the cap.</li><li><strong>Determination</strong> — <code>list</code>, <code>resolve</code>. Answers a question rather than serving a document. Absence <em>is</em> the answer.</li></ul>
 <p><strong>Envelope</strong> (<a href="discovery-contract.html">Discovery Contract §4</a>; <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/discovery-envelope-v1.json"><code>discovery-envelope-v1.json</code></a>) — the JSON object wrapping every response. Its top level is owned entirely by the <strong>surface</strong>; the publisher&#x27;s bytes appear only nested under a payload key. That is the whole anti-forgery mechanism: a package can write <code>&quot;ok&quot;: false</code> into its own <code>lifecycle.json</code>, and those bytes are still served intact — one level down, where they are data rather than signal. The standard does not sanitize the payload; it denies the payload the position from which it could be believed. Governed by <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/discovery-envelope-v1.json"><code>discovery-envelope-v1.json</code></a>.</p>
 <p><strong>Payload key</strong> — the field carrying the answer (<a href="discovery-contract.html">Discovery Contract §4.1</a>): <code>packages</code>, <code>document</code>, <code>entries</code>, <code>resolution</code>, <code>patterns</code>, <code>graph</code>, and <code>findings</code> for a trigger response. Exactly one appears, and only when <code>present</code> is true.</p>
 <p><strong>Absent versus error</strong> (<a href="discovery-contract.html">Discovery Contract §4.2</a>) — two independent booleans, and the distinction the whole contract rests on.</p>

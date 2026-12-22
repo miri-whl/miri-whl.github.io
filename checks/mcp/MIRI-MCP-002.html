@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRI-MCP-002 — Annotations agree with the command-line twin · miri-standard</title>
+<link rel="icon" type="image/png" href="../../assets/miri-green.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="../../index.html"><img class="avatar" src="../../assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="../../changelog.html" title="What each release delivered">
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="../../index.html">Overview</a>
+    
+    
+    
+    <a href="../../why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="../../glossary.html">Glossary</a>
+    
+    
+    
+    <a href="../../changelog.html">Changelog</a>
+    
+    
+    
+    <a href="../../downloads.html">Downloads</a>
+    
+    
+    
+    <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="../../checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="../../checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a class="active" href="../../checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="../../checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="../../checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="../../discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="../../consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="../../consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="../../surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="../../agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Schema <b>check-v1</b></span><span>Status <b>canonical</b></span><span>Added <b>0.1-draft</b></span></div>
+<h1>MIRI-MCP-002 — Annotations agree with the command-line twin</h1>
+<p class="lede">Each tool&#x27;s annotations agree with its command&#x27;s marks in the describe document</p>
+
+<div class="badgerow">
+  <span class="badge deprecated">must</span>
+  <span class="badge deprecated">severity HIGH · 4</span>
+  <span class="tag">weight 6</span>
+  <span class="tag">conditional</span>
+  
+  <span class="tag">MCP Conformance §3.2</span><span class="tag">Check Families §3</span>
+</div>
+
+<p class="deffile">Definition:
+<span class="mono">standards/mcp/checks/MIRI-MCP-002.yaml</span> ·
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-002.yaml">view</a> ·
+<a href="https://raw.githubusercontent.com/miri-whl/miri-standard/main/standards/mcp/checks/MIRI-MCP-002.yaml">raw</a></p>
+
+<div class="cardstack">
+  <div class="card"><div class="card-title">Violation</div>
+    <span class="mono example-bad">tools/list:  {&quot;name&quot;: &quot;project_build&quot;, &quot;annotations&quot;: {&quot;destructiveHint&quot;: false, ...}}
+--describe:  {&quot;name&quot;: &quot;project build&quot;, &quot;destructive&quot;: true, &quot;mutating&quot;: true}
+
+The same operation, two answers. An agent reading the server confirms nothing; an agent reading the
+command line asks first.
+</span></div>
+  <div class="card"><div class="card-title">Compliant</div>
+    <span class="mono example-good">tools/list:  {&quot;name&quot;: &quot;project_build&quot;, &quot;annotations&quot;: {&quot;destructiveHint&quot;: true, &quot;readOnlyHint&quot;: false, ...}}
+--describe:  {&quot;name&quot;: &quot;project build&quot;, &quot;destructive&quot;: true, &quot;mutating&quot;: true}
+</span></div>
+</div>
+
+<h2>Why this matters</h2>
+<p>A product that describes one operation two ways has published a contradiction, and an agent acts on whichever document it happened to read. Neither description can be checked on its own: a single claim about a tool&#x27;s own behavior is exactly the claim an author gets wrong without noticing, and nothing contradicts it. The pair is what makes the lie detectable, which is why this check exists at all rather than being folded into MIRI-MCP-001. It is also the cheapest check in the family to run, because both documents are published and neither has to be invoked.</p>
+
+<h2>Definition</h2>
+<p>Where one product ships a command line and an MCP server over the same core, the same operation is described twice. This check verifies the two descriptions agree on the three facts both of them state: whether the call changes anything, whether it can destroy data, and whether it reaches outside the machine.</p>
+
+<h2>When it fires</h2>
+<ul class="plain">
+  <li>APPLICABILITY. The product ships both an MCP server and a command-line program serving a describe document. A server with no command line has nothing to disagree with: the check is EXCLUDED from the numerator and the denominator, never awarded</li><li>A tool declares <code>readOnlyHint: true</code> while the command it corresponds to declares <code>mutating: true</code></li><li>A tool declares <code>destructiveHint: false</code> while the command it corresponds to declares <code>destructive: true</code>, or the reverse</li><li>A tool declares <code>openWorldHint: false</code> while the command it corresponds to declares <code>open_world: true</code>, or the reverse</li><li>A tool and a command carry the same name and take the same arguments, and the linter can establish the correspondence, but one of the two documents omits a field the other declares</li>
+</ul>
+
+
+<h2>How to fix it</h2>
+<p>Generate the annotations and the describe marks from one source and correct the document that is wrong.</p>
+<ol class="plain">
+  <li>Derive the annotations and the describe marks from one declaration in the source, so the two cannot drift apart in a later edit</li><li>Where they already disagree, settle which is true by running the operation and observing the workspace, then correct the document that was wrong rather than the one that is inconvenient</li><li>Record the correspondence explicitly where a tool and a command have different names, so a consumer can join them without guessing</li>
+</ol>
+
+<h2>Fields</h2>
+<dl class="meta">
+  <dt>severity.default</dt><dd>HIGH (numeric 4 of 5)</dd>
+  <dt>violation_unit</dt><dd>each tool whose annotations contradict its command&#x27;s describe marks</dd>
+  
+  <dt>population_unit</dt><dd>all tools that correspond to a command</dd>
+  
+  
+  <dt>category</dt><dd>Tool Declarations</dd>
+  <dt>status</dt><dd>active</dd>
+  <dt>added_in</dt><dd>0.1-draft</dd>
+  
+</dl>
+
+<h2>References</h2>
+<ul class="plain">
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/mcp-conformance.md">MCP Conformance §3.2</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/../families.md">Check Families §3</a> <em>(spec)</em></li>
+  
+</ul>
+
+<p class="source-note">Source of truth:
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-002.yaml" class="mono">MIRI-MCP-002.yaml</a> ·
+schema <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/check-v1.json" class="mono">check-v1.json</a> ·
+canonical <a href="https://miri-whl.github.io/checks/mcp/MIRI-MCP-002.html" class="mono">MIRI-MCP-002.html</a></p>
+
+<div class="prevnext">
+  <a href="MIRI-MCP-001.html">← MIRI-MCP-001</a>
+  <a href="MIRI-MCP-003.html">MIRI-MCP-003 →</a>
+</div>
+
+<div class="footer">
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

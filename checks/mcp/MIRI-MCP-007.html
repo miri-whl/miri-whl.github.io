@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRI-MCP-007 — Failures carry a code from the floor · miri-standard</title>
+<link rel="icon" type="image/png" href="../../assets/miri-green.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="../../index.html"><img class="avatar" src="../../assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="../../changelog.html" title="What each release delivered">
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="../../index.html">Overview</a>
+    
+    
+    
+    <a href="../../why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="../../glossary.html">Glossary</a>
+    
+    
+    
+    <a href="../../changelog.html">Changelog</a>
+    
+    
+    
+    <a href="../../downloads.html">Downloads</a>
+    
+    
+    
+    <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="../../checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="../../checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a class="active" href="../../checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="../../checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="../../checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="../../discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="../../consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="../../consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="../../surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="../../agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Schema <b>check-v1</b></span><span>Status <b>canonical</b></span><span>Added <b>0.1-draft</b></span></div>
+<h1>MIRI-MCP-007 — Failures carry a code from the floor</h1>
+<p class="lede">A failing tool returns a structured error whose code comes from the standard&#x27;s set</p>
+
+<div class="badgerow">
+  <span class="badge deprecated">must</span>
+  <span class="badge deprecated">severity HIGH · 4</span>
+  <span class="tag">weight 9</span>
+  
+  
+  <span class="tag">MCP Conformance §4.2</span><span class="tag">The Error Envelope §4</span><span class="tag">Discovery Contract §6.4</span>
+</div>
+
+<p class="deffile">Definition:
+<span class="mono">standards/mcp/checks/MIRI-MCP-007.yaml</span> ·
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-007.yaml">view</a> ·
+<a href="https://raw.githubusercontent.com/miri-whl/miri-standard/main/standards/mcp/checks/MIRI-MCP-007.yaml">raw</a></p>
+
+<div class="cardstack">
+  <div class="card"><div class="card-title">Violation</div>
+    <span class="mono example-bad">tools/call deploy {} -&gt;
+{&quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Traceback (most recent call last): ...&quot;}],
+ &quot;isError&quot;: true}
+
+No code, so a caller can only match on the text of a traceback.
+</span></div>
+  <div class="card"><div class="card-title">Compliant</div>
+    <span class="mono example-good">tools/call deploy {} -&gt;
+{&quot;schema_version&quot;: &quot;1&quot;, &quot;ok&quot;: false,
+ &quot;error&quot;: {&quot;code&quot;: &quot;CONFIRMATION_REQUIRED&quot;, &quot;retryable&quot;: false,
+           &quot;suggestions&quot;: [&quot;call plan_deploy and pass the confirm token&quot;]}}
+</span></div>
+</div>
+
+<h2>Why this matters</h2>
+<p>A caller branches on the code and nothing else: prose wording is free to change between releases, and a caller that matched on message text breaks silently when it does. The floor exists because three tools implementing this contract were found with incompatible code sets, one of them reusing <code>CONFIRMATION_REQUIRED</code> for something other than a missing confirmation, which makes every caller&#x27;s handling of that name wrong rather than merely unhelpful. The failure this check catches that no schema can is the tool that never errors at all: a server that answers an unparseable argument by guessing satisfies every clause about the shape of its errors by producing none, and its caller receives a confident answer to a question it did not ask. That is why the check induces failures rather than inspecting a declared list.</p>
+
+<h2>Definition</h2>
+<p>This check induces a failure in each tool it can - a malformed argument, a missing credential, a gated call with no token - and verifies the result is a structured error carrying a <code>code</code> that is one of the five standard codes, a documented code of the server&#x27;s own, or a declared refinement of a standard code. A standard name used with another meaning fires this check.</p>
+
+<h2>When it fires</h2>
+<ul class="plain">
+  <li>A tool fails and returns an unstructured failure - a crash, a stack trace, a plain-text message - rather than a structured error object</li><li>A structured error omits <code>code</code>, or omits <code>retryable</code></li><li>A structured error carries a <code>code</code> that is neither a standard code, nor listed in the server&#x27;s documented wire contract, nor declared as a refinement of a standard code</li><li>A tool raises a standard code with a meaning other than the one the Error Envelope gives it</li><li>A gated tool called without its plan&#x27;s confirm token fails with a code other than <code>CONFIRMATION_REQUIRED</code> or a declared refinement of it</li><li>A tool answers a malformed or invalid argument with a successful result, coercing the value rather than rejecting it, where the argument&#x27;s type is documented and the value is outside it</li><li>The envelope&#x27;s <code>schema_version</code> is absent, or is a number rather than an integer string: two implementations have already diverged here</li>
+</ul>
+
+
+<h2>How to fix it</h2>
+<p>Return the standard error envelope with a code from the floor, the server&#x27;s documented set, or a declared refinement.</p>
+<ol class="plain">
+  <li>Return the standard code wherever its meaning applies, and a documented code of the server&#x27;s own only where none of the five covers the situation (Error Envelope §5)</li><li>Where a narrower code is wanted, declare which standard code it refines, so a consumer that does not recognize it falls back correctly (Error Envelope §6)</li><li>Reject an argument outside its documented type rather than coercing it, or document the lenient form as valid, which converts the silence into a contract</li><li>Publish the code list in the describe document the server serves from <code>miri_describe</code></li>
+</ol>
+
+<h2>Fields</h2>
+<dl class="meta">
+  <dt>severity.default</dt><dd>HIGH (numeric 4 of 5)</dd>
+  <dt>violation_unit</dt><dd>each failure returned without a conforming code</dd>
+  
+  <dt>population_unit</dt><dd>all induced failures</dd>
+  
+  
+  <dt>category</dt><dd>Results and Errors</dd>
+  <dt>status</dt><dd>active</dd>
+  <dt>added_in</dt><dd>0.1-draft</dd>
+  
+</dl>
+
+<h2>References</h2>
+<ul class="plain">
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/mcp-conformance.md">MCP Conformance §4.2</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/../error-envelope.md">The Error Envelope §4</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/../consumption/discovery-contract.md">Discovery Contract §6.4</a> <em>(spec)</em></li>
+  
+</ul>
+
+<p class="source-note">Source of truth:
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-007.yaml" class="mono">MIRI-MCP-007.yaml</a> ·
+schema <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/check-v1.json" class="mono">check-v1.json</a> ·
+canonical <a href="https://miri-whl.github.io/checks/mcp/MIRI-MCP-007.html" class="mono">MIRI-MCP-007.html</a></p>
+
+<div class="prevnext">
+  <a href="MIRI-MCP-006.html">← MIRI-MCP-006</a>
+  <a href="MIRI-MCP-008.html">MIRI-MCP-008 →</a>
+</div>
+
+<div class="footer">
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

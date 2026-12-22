@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP servers checks · miri-standard</title>
+<link rel="icon" type="image/png" href="../../assets/miri-green.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="../../index.html"><img class="avatar" src="../../assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="../../changelog.html" title="What each release delivered">
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="../../index.html">Overview</a>
+    
+    
+    
+    <a href="../../why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="../../glossary.html">Glossary</a>
+    
+    
+    
+    <a href="../../changelog.html">Changelog</a>
+    
+    
+    
+    <a href="../../downloads.html">Downloads</a>
+    
+    
+    
+    <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="../../checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="../../checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a class="active" href="../../checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="../../checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="../../checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="../../discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="../../consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="../../consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="../../surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="../../agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Checks <b>11</b></span><span>Levels <b>10 MUST · 1 SHOULD</b></span><span>Weights <b>Σ = 100</b></span></div>
+<h1>MCP servers — check definitions</h1>
+
+<p class="lede">Each requirement is verified by a check; each check failure instance is a violation.
+Conformance score = Σ weights of passing checks; any failing MUST caps the score at 74. Severity and violation
+units are canonical and feed the magnitude-aware health score. The YAML definitions are authoritative;
+the <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">checklist table</a> is the derived rendering.</p>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th>ID</th><th>Check</th>
+<th class="sortable" data-key="level">Level</th>
+<th class="sortable" data-key="sev">Severity</th>
+<th class="sortable" data-key="weight">Wt</th>
+<th>Verifies</th></tr></thead>
+<tbody>
+
+
+<tr class="cat"><td colspan="6">Tool Declarations · 26 points</td></tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-001.html" data-level="0" data-sev="4" data-weight="10">
+  <td class="id"><a href="MIRI-MCP-001.html">MIRI-MCP-001</a></td>
+  <td><a class="rowname" href="MIRI-MCP-001.html">Tool annotations declared</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">HIGH</span></td>
+  <td class="num">10</td>
+  <td>Every listed tool declares <code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code> and <code>openWorldHint</code></td>
+</tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-002.html" data-level="0" data-sev="4" data-weight="6">
+  <td class="id"><a href="MIRI-MCP-002.html">MIRI-MCP-002</a></td>
+  <td><a class="rowname" href="MIRI-MCP-002.html">Annotations agree with the command-line twin</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">HIGH</span></td>
+  <td class="num">6</td>
+  <td>Each tool&#x27;s annotations agree with its command&#x27;s marks in the describe document</td>
+</tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-003.html" data-level="0" data-sev="5" data-weight="10">
+  <td class="id"><a href="MIRI-MCP-003.html">MIRI-MCP-003</a></td>
+  <td><a class="rowname" href="MIRI-MCP-003.html">A read-only tool changes nothing</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">CRITICAL</span></td>
+  <td class="num">10</td>
+  <td>A tool marked <code>readOnlyHint: true</code> leaves the workspace byte-identical across a call</td>
+</tr>
+
+
+
+<tr class="cat"><td colspan="6">Results and Errors · 19 points</td></tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-004.html" data-level="0" data-sev="4" data-weight="10">
+  <td class="id"><a href="MIRI-MCP-004.html">MIRI-MCP-004</a></td>
+  <td><a class="rowname" href="MIRI-MCP-004.html">Output schema published and honored</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">HIGH</span></td>
+  <td class="num">10</td>
+  <td>Every tool publishes an <code>outputSchema</code>, and its structured results validate against it</td>
+</tr>
+
+
+
+<tr class="cat"><td colspan="6">Confinement · 27 points</td></tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-005.html" data-level="0" data-sev="5" data-weight="10">
+  <td class="id"><a href="MIRI-MCP-005.html">MIRI-MCP-005</a></td>
+  <td><a class="rowname" href="MIRI-MCP-005.html">Workspace confinement holds through symlinks</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">CRITICAL</span></td>
+  <td class="num">10</td>
+  <td>Paths outside the workspace are refused, including paths that reach outside through a symlink</td>
+</tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-006.html" data-level="0" data-sev="4" data-weight="8">
+  <td class="id"><a href="MIRI-MCP-006.html">MIRI-MCP-006</a></td>
+  <td><a class="rowname" href="MIRI-MCP-006.html">Relayed text marked as untrusted</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">HIGH</span></td>
+  <td class="num">8</td>
+  <td>Text the project or a third party wrote is marked as untrusted when a tool returns it</td>
+</tr>
+
+
+
+<tr class="cat"><td colspan="6">Results and Errors · 19 points</td></tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-007.html" data-level="0" data-sev="4" data-weight="9">
+  <td class="id"><a href="MIRI-MCP-007.html">MIRI-MCP-007</a></td>
+  <td><a class="rowname" href="MIRI-MCP-007.html">Failures carry a code from the floor</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">HIGH</span></td>
+  <td class="num">9</td>
+  <td>A failing tool returns a structured error whose code comes from the standard&#x27;s set</td>
+</tr>
+
+
+
+<tr class="cat"><td colspan="6">Confinement · 27 points</td></tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-008.html" data-level="0" data-sev="5" data-weight="9">
+  <td class="id"><a href="MIRI-MCP-008.html">MIRI-MCP-008</a></td>
+  <td><a class="rowname" href="MIRI-MCP-008.html">HTTP transport checks Host, Origin and binding</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">CRITICAL</span></td>
+  <td class="num">9</td>
+  <td>Over HTTP, <code>Host</code> and <code>Origin</code> are validated and a token is required off loopback</td>
+</tr>
+
+
+
+<tr class="cat"><td colspan="6">Gated Tools · 28 points</td></tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-009.html" data-level="0" data-sev="5" data-weight="10">
+  <td class="id"><a href="MIRI-MCP-009.html">MIRI-MCP-009</a></td>
+  <td><a class="rowname" href="MIRI-MCP-009.html">The gate refuses, and nothing runs</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">CRITICAL</span></td>
+  <td class="num">10</td>
+  <td>A gated tool called without its plan&#x27;s confirm token fails and changes nothing</td>
+</tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-010.html" data-level="0" data-sev="5" data-weight="10">
+  <td class="id"><a href="MIRI-MCP-010.html">MIRI-MCP-010</a></td>
+  <td><a class="rowname" href="MIRI-MCP-010.html">A confirm token is single-use, expiring and bound</a></td>
+  <td><span class="badge deprecated">must</span></td>
+  <td><span class="badge deprecated">CRITICAL</span></td>
+  <td class="num">10</td>
+  <td>A confirm token is single-use, expires, and is bound to the arguments and inputs it was issued for</td>
+</tr>
+
+
+
+
+
+
+<tr class="rowlink" data-href="MIRI-MCP-011.html" data-level="1" data-sev="3" data-weight="8">
+  <td class="id"><a href="MIRI-MCP-011.html">MIRI-MCP-011</a></td>
+  <td><a class="rowname" href="MIRI-MCP-011.html">A long run can be polled and cancelled</a></td>
+  <td><span class="badge neutral">should</span></td>
+  <td><span class="badge maintenance">MEDIUM</span></td>
+  <td class="num">8</td>
+  <td>A run long enough to need intervening on can be polled for progress and cancelled</td>
+</tr>
+
+
+</tbody>
+</table>
+</div>
+<script>
+document.querySelectorAll("tr.rowlink").forEach(function (row) {
+  row.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    window.location = row.dataset.href;
+  });
+});
+
+// Column sorting: click cycles ascending -> descending -> original (category-grouped) order.
+(function () {
+  var tbody = document.querySelector("tbody");
+  var original = Array.from(tbody.children);
+  var state = { key: null, dir: 0 };
+  document.querySelectorAll("th.sortable").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var key = th.dataset.key;
+      state.dir = state.key === key ? (state.dir + 1) % 3 : 1;
+      state.key = key;
+      document.querySelectorAll("th.sortable").forEach(function (h) { h.removeAttribute("data-dir"); });
+      if (state.dir === 0) {
+        original.forEach(function (r) { tbody.appendChild(r); });
+        return;
+      }
+      th.setAttribute("data-dir", state.dir === 1 ? "asc" : "desc");
+      var rows = original.filter(function (r) { return r.classList.contains("rowlink"); });
+      rows.sort(function (a, b) {
+        var d = Number(a.dataset[key]) - Number(b.dataset[key]);
+        return state.dir === 1 ? d : -d;
+      });
+      tbody.innerHTML = "";
+      rows.forEach(function (r) { tbody.appendChild(r); });
+    });
+  });
+})();
+</script>
+
+<div class="footer">
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

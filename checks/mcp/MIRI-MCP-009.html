@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRI-MCP-009 — The gate refuses, and nothing runs · miri-standard</title>
+<link rel="icon" type="image/png" href="../../assets/miri-green.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="../../index.html"><img class="avatar" src="../../assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="../../changelog.html" title="What each release delivered">
+    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="../../index.html">Overview</a>
+    
+    
+    
+    <a href="../../why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="../../glossary.html">Glossary</a>
+    
+    
+    
+    <a href="../../changelog.html">Changelog</a>
+    
+    
+    
+    <a href="../../downloads.html">Downloads</a>
+    
+    
+    
+    <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="../../checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="../../checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a class="active" href="../../checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="../../checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="../../checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="../../discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="../../consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="../../consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="../../surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="../../agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Schema <b>check-v1</b></span><span>Status <b>canonical</b></span><span>Added <b>0.1-draft</b></span></div>
+<h1>MIRI-MCP-009 — The gate refuses, and nothing runs</h1>
+<p class="lede">A gated tool called without its plan&#x27;s confirm token fails and changes nothing</p>
+
+<div class="badgerow">
+  <span class="badge deprecated">must</span>
+  <span class="badge deprecated">severity CRITICAL · 5</span>
+  <span class="tag">weight 10</span>
+  <span class="tag">conditional</span>
+  
+  <span class="tag">MCP Conformance §6.1</span><span class="tag">The Error Envelope §4</span>
+</div>
+
+<p class="deffile">Definition:
+<span class="mono">standards/mcp/checks/MIRI-MCP-009.yaml</span> ·
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-009.yaml">view</a> ·
+<a href="https://raw.githubusercontent.com/miri-whl/miri-standard/main/standards/mcp/checks/MIRI-MCP-009.yaml">raw</a></p>
+
+<div class="cardstack">
+  <div class="card"><div class="card-title">Violation</div>
+    <span class="mono example-bad"># call apply_migration { &quot;name&quot;: &quot;0007_drop_users&quot; }        # no token
+{&quot;schema_version&quot;: &quot;1&quot;, &quot;ok&quot;: false,
+ &quot;error&quot;: {&quot;code&quot;: &quot;CONFIRMATION_REQUIRED&quot;, &quot;retryable&quot;: false}}
+
+$ git -C workspace status --short
+ D migrations/0007_drop_users.py
+
+It refused. It also ran.
+</span></div>
+  <div class="card"><div class="card-title">Compliant</div>
+    <span class="mono example-good"># call apply_migration { &quot;name&quot;: &quot;0007_drop_users&quot; }        # no token
+{&quot;schema_version&quot;: &quot;1&quot;, &quot;ok&quot;: false,
+ &quot;error&quot;: {&quot;code&quot;: &quot;CONFIRMATION_REQUIRED&quot;, &quot;retryable&quot;: false,
+           &quot;suggestions&quot;: [&quot;call plan_migration and pass its confirm token&quot;]}}
+
+$ git -C workspace status --short
+# clean
+</span></div>
+</div>
+
+<h2>Why this matters</h2>
+<p>The gate is the mechanism standing between an agent&#x27;s plan and an irreversible act, and it is the only part of a server a person is asked to trust in advance. A gate that reports a refusal after it has already written is not a gate, and the report is the part an implementer tests, because it is the part that is visible. Nothing in the protocol requires a gate at all, so a server that grew one after an incident has no way to show it holds and no way to notice when a refactor moves the write above the check. The failure is silent by construction: the caller sees a refusal either way. Checking the workspace rather than the response is what makes this decidable, and it is why this check is defined in terms of bytes rather than in terms of an error code the server controls.</p>
+
+<h2>Definition</h2>
+<p>A gated tool is one that writes into the workspace, runs the project&#x27;s code, or spends money. This check calls each one without a token and verifies two things: that it fails with <code>CONFIRMATION_REQUIRED</code>, and that the workspace is byte-identical afterwards. The second is the one that matters.</p>
+
+<h2>When it fires</h2>
+<ul class="plain">
+  <li>APPLICABILITY. The server offers at least one gated tool - one that writes into the workspace, runs the project&#x27;s code, or spends. A read-only server has no gate: the check is EXCLUDED from the numerator and the denominator, never awarded</li><li>A gated tool called with no confirm token performs its action</li><li>A gated tool called with no confirm token returns a refusal, but the workspace differs before and after</li><li>A gated tool called with no confirm token fails with a code other than <code>CONFIRMATION_REQUIRED</code> or a declared refinement of it</li><li>A gated tool accepts a token that the server never issued, such as a well-formed string of the right shape</li><li>The plan tool itself performs the action it was asked to plan</li>
+</ul>
+
+
+<h2>How to fix it</h2>
+<p>Check the confirm token before any side effect, and verify it against state the server issued.</p>
+<ol class="plain">
+  <li>Check the token before any side effect, at the top of the handler rather than inside the code path that acts</li><li>Return <code>CONFIRMATION_REQUIRED</code> on a missing or unrecognized token (Error Envelope §4)</li><li>Verify the token against issued state on the server, never by its shape alone</li><li>Keep the plan tool free of side effects, so that planning is always safe to call</li>
+</ol>
+
+<h2>Fields</h2>
+<dl class="meta">
+  <dt>severity.default</dt><dd>CRITICAL (numeric 5 of 5)</dd>
+  <dt>violation_unit</dt><dd>each gated tool that acts without a confirm token</dd>
+  
+  <dt>population_unit</dt><dd>all gated tools</dd>
+  
+  
+  <dt>category</dt><dd>Gated Tools</dd>
+  <dt>status</dt><dd>active</dd>
+  <dt>added_in</dt><dd>0.1-draft</dd>
+  
+</dl>
+
+<h2>References</h2>
+<ul class="plain">
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/mcp-conformance.md">MCP Conformance §6.1</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/../error-envelope.md">The Error Envelope §4</a> <em>(spec)</em></li>
+  
+</ul>
+
+<p class="source-note">Source of truth:
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/checks/MIRI-MCP-009.yaml" class="mono">MIRI-MCP-009.yaml</a> ·
+schema <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/check-v1.json" class="mono">check-v1.json</a> ·
+canonical <a href="https://miri-whl.github.io/checks/mcp/MIRI-MCP-009.html" class="mono">MIRI-MCP-009.html</a></p>
+
+<div class="prevnext">
+  <a href="MIRI-MCP-008.html">← MIRI-MCP-008</a>
+  <a href="MIRI-MCP-010.html">MIRI-MCP-010 →</a>
+</div>
+
+<div class="footer">
+  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

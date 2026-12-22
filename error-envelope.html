@@ -106,6 +106,23 @@
   </div>
   
   <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a href="checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
     <div class="label">Consumption</div>
     
     
@@ -202,7 +219,7 @@
 <h2 id="6-codes-a-specification-refines">6. Codes a Specification Refines</h2>
 <p>A Miri specification MAY define a narrower code for a situation a standard code already covers, and MUST declare which standard code it refines. The Discovery Contract does this twice. A discovery surface raises <code>INVALID_INPUT</code> where <code>VALIDATION</code> applies, because an input that violated a grammar and an argument that failed to parse are different things to a consumer debugging the call. It raises <code>UNAUTHENTICATED</code> where <code>AUTH</code> applies, because the surface MUST NOT say whether the token was missing or wrong.</p>
 <p>Four rules make a refinement safe:</p>
-<ol><li><strong>The parent is declared.</strong> The table defining the code names the standard code it refines. A specification</li><li>   that cannot name one has not refined a code; it has added one under §5.</li><li><strong>The parent is the fallback.</strong> A consumer that does not recognize a refined code MUST treat it as its declared</li><li>   parent. This is what the mechanism buys: a client that knows only the five branches correctly on every Miri</li><li>   error ever defined, and a client that knows more branches more precisely.</li><li><strong><code>retryable</code> is inherited.</strong> A refining code carries the same <code>retryable</code> as its parent. A refinement narrows</li><li>   what happened, never whether trying again can help.</li><li><strong>The parent is not also raised.</strong> Where a specification has refined a code, its artifacts raise the refinement</li><li>   and not the parent, so a consumer sees one name for one situation.</li></ol>
+<ol><li><strong>The parent is declared.</strong> The table defining the code names the standard code it refines. A specification that cannot name one has not refined a code; it has added one under §5.</li><li><strong>The parent is the fallback.</strong> A consumer that does not recognize a refined code MUST treat it as its declared parent. This is what the mechanism buys: a client that knows only the five branches correctly on every Miri error ever defined, and a client that knows more branches more precisely.</li><li><strong><code>retryable</code> is inherited.</strong> A refining code carries the same <code>retryable</code> as its parent. A refinement narrows what happened, never whether trying again can help.</li><li><strong>The parent is not also raised.</strong> Where a specification has refined a code, its artifacts raise the refinement and not the parent, so a consumer sees one name for one situation.</li></ol>
 <p>Refinement is open to a tool as well, declared the same way in whatever the tool publishes as its code list.</p>
 <h2 id="7-renaming-a-code">7. Renaming a Code</h2>
 <p>A tool that renames a code to match this document SHOULD carry the old name in a <code>legacy_code</code> field on the error object for one minor release:</p>
@@ -219,7 +236,7 @@
 <p><code>legacy_code</code> is for a rename. It is not a second code, and a tool MUST NOT use it to report a different situation from the one <code>code</code> reports.</p>
 <p>---</p>
 <h2 id="references">References</h2>
-<ul><li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">Miri Standard: CLI Lifecycle and Vulnerability Signaling</a>, §2.6</li><li><a href="discovery-contract.html">Miri Discovery Contract</a>, §4.1 and §4.3</li><li><a href="https://www.rfc-editor.org/rfc/rfc7807">RFC 7807</a>, Problem Details for HTTP APIs, which separates a stable</li><li>  machine <code>type</code> from human <code>title</code> and <code>detail</code> for the reason §2 closes the key set</li><li><a href="https://grpc.github.io/grpc/core/md_doc_statuscodes.html">gRPC status codes</a>, prior art for a small closed set</li><li>  every implementation shares, with service-specific detail carried alongside rather than in the code</li></ul>
+<ul><li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/cli-lifecycle-specification.md">Miri Standard: CLI Lifecycle and Vulnerability Signaling</a>, §2.6</li><li><a href="discovery-contract.html">Miri Discovery Contract</a>, §4.1 and §4.3</li><li><a href="https://www.rfc-editor.org/rfc/rfc7807">RFC 7807</a>, Problem Details for HTTP APIs, which separates a stable machine <code>type</code> from human <code>title</code> and <code>detail</code> for the reason §2 closes the key set</li><li><a href="https://grpc.github.io/grpc/core/md_doc_statuscodes.html">gRPC status codes</a>, prior art for a small closed set every implementation shares, with service-specific detail carried alongside rather than in the code</li></ul>
 </article>
 
 <aside class="toc" aria-label="On this page">
