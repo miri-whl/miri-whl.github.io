@@ -184,6 +184,13 @@
 <p>All notable changes to the Miri Standard are recorded here.</p>
 <p>Versions follow the policy in <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/README.md#versioning">standards/README.md</a>: a <strong>major</strong> version marks a breaking change, a <strong>minor</strong> version a backward-compatible addition, and a <strong>patch</strong> version bug fixes and clarifications only. That policy is a contract with implementers, and it is worth keeping strictly: a reader should be able to see <code>0.3.1</code> and know it contains no additions without having to check.</p>
 <p>While the major version is 0 the standard is in initial development, so a <strong>minor</strong> bump may carry a breaking change (<a href="https://semver.org/#spec-item-4">Semantic Versioning §4</a>). Where one does, the entry says <strong>BREAKING</strong> in its first line and names what breaks. From 1.0.0 onward a breaking change takes a major bump.</p>
+<h2 id="unreleased">Unreleased</h2>
+<h3 id="changed">Changed</h3>
+<ul><li><strong>The wheel mutation test rebuilds only the arm it mutated.</strong> A mutation edits one file under one arm&#x27;s data directory, so the other sixteen arms cannot have changed — and the test was rebuilding all seventeen anyway, once per mutation. Measured on this machine: a full rebuild is 18.05s against 1.17s for a single arm, and <code>make python-mutation</code> went from 337s to 53.9s end to end. On CI it was most of the schema job, which had grown from 2m15s to 8m42s across three pull requests as arms and mutations were added, because the cost is the product of the two.</li></ul>
+<p><code>build_python_fixtures.py</code> takes <code>--only &lt;arm&gt;</code>, and <code>fixture_mutation.run</code> takes an optional <code>rebuild_of</code> giving the per-mutation command. A suite that does not pass one keeps the old behavior exactly, which is why the CLI and MCP suites are untouched: their arms are not wheels, and their mutation runs are 14s and 83s.</p>
+<p>The speed is not paid for with the guarantee. A single-arm build cannot compare an arm against itself, so it byte-compares the rebuilt arm&#x27;s source against the siblings already in the build tree — the same property the full build asserts, by a different route — and an arm that is exempt by design says so rather than passing silently. Self-tested by appending a line to <code>src/_template/__init__.py</code> and confirming a single-arm rebuild fails with a non-zero exit.</p>
+<p>The first draft of that comparison had the defect this repository keeps finding in its own checks: with no sibling in the build tree it compared nothing and passed, so a pruned or half-built tree would have reported the guarantee it had not checked. An empty peer set is now a failure, and the message says to rebuild the whole tree first.</p>
+<p>The full rebuild still runs in the driver&#x27;s <code>finally</code>, so the tree a caller is left with is unchanged.</p>
 <h2 id="0110-2026-12-23">0.11.0 — 2026-12-23</h2>
 <h3 id="added">Added</h3>
 <ul><li><strong><code>P13</code>, the first golden that grades a skip rather than a finding.</strong> The applicability audit below gave all forty conditional checks a predicate naming EXCLUDED or FORFEITED as the cost of failing it. Nothing then asserted that any linter treated the two differently, and nothing in the arithmetic can: both leave the numerator and the denominator, so a linter that labels every skip <code>condition_not_applicable</code> scores exactly as one that reasons about each. The difference is a claim — scope versus ignorance — and, for a MUST, the grade.</li></ul>
@@ -538,6 +545,8 @@
   <p class="toc-title">On this page</p>
   <nav>
     <ol>
+    
+      <li class="lvl2"><a href="#unreleased">Unreleased</a></li>
     
       <li class="lvl2"><a href="#0110-2026-12-23">0.11.0 — 2026-12-23</a></li>
     
