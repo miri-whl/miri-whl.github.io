@@ -212,7 +212,7 @@
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>a <code>lifecycle</code> block with <code>status: &quot;deprecated&quot;</code> lacks <code>deprecated_since</code></li><li>neither <code>removed_in</code> nor <code>replacement</code> is populated on a deprecated surface</li><li>populated fields are unusable — <code>removed_in</code> is not a valid version, or <code>replacement</code> is an empty string</li>
+  <li>APPLICABILITY. At least one <code>--describe</code> entry carries a <code>lifecycle</code> object whose <code>status</code> is <code>deprecated</code>. Where none does, the check is EXCLUDED from the numerator and the denominator, never awarded - and a surface that behaves as deprecated while carrying no such block is MIRI-CLI-031&#x27;s finding, not an exclusion here</li><li>a <code>lifecycle</code> block with <code>status: &quot;deprecated&quot;</code> lacks <code>deprecated_since</code></li><li>neither <code>removed_in</code> nor <code>replacement</code> is populated on a deprecated surface</li><li>populated fields are unusable — <code>removed_in</code> is not a valid version, or <code>replacement</code> is an empty string</li>
 </ul>
 
 

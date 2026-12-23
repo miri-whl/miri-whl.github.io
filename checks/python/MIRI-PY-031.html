@@ -214,7 +214,7 @@ sdk-manifest.json api_index.DatabaseClient.key_methods:
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>A <code>deprecations[].replacement</code> value in migration-guide.json names an interface path with no matching entry in the same wheel&#x27;s sdk-manifest.json <code>api_index</code> (as a class, a method under <code>key_methods</code>, or a module-level function)</li><li><code>replacement</code> is null, empty, or free-form prose from which no interface path can be parsed</li><li><code>replacement</code> names an interface that is itself listed in the same release&#x27;s <code>deprecations</code> (a chain into another dead end)</li>
+  <li>APPLICABILITY. <code>migration-guide.json</code> declares at least one entry under <code>deprecations</code>. Where it declares none, the check is EXCLUDED from the numerator and the denominator, never awarded; the obligation to declare them at all is MIRI-PY-029&#x27;s</li><li>A <code>deprecations[].replacement</code> value in migration-guide.json names an interface path with no matching entry in the same wheel&#x27;s sdk-manifest.json <code>api_index</code> (as a class, a method under <code>key_methods</code>, or a module-level function)</li><li><code>replacement</code> is null, empty, or free-form prose from which no interface path can be parsed</li><li><code>replacement</code> names an interface that is itself listed in the same release&#x27;s <code>deprecations</code> (a chain into another dead end)</li>
 </ul>
 
 

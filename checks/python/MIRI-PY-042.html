@@ -210,7 +210,7 @@ changelog.json releases[0].version: &quot;1.2.0&quot;   # the document describes
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li><code>changelog.json</code> is present and <code>releases[0].version</code>, parsed as PEP 440, is not equal to the wheel&#x27;s version from METADATA</li><li><code>releases[0].version</code> does not parse as PEP 440 at all</li>
+  <li>APPLICABILITY. <code>agent-metadata/changelog.json</code> is present. Where it is absent, the check is EXCLUDED from the numerator and the denominator, never awarded - and a non-initial release shipping no changelog at all is MIRI- PY-041&#x27;s finding, so omitting the document to escape this check fails there instead</li><li><code>changelog.json</code> is present and <code>releases[0].version</code>, parsed as PEP 440, is not equal to the wheel&#x27;s version from METADATA</li><li><code>releases[0].version</code> does not parse as PEP 440 at all</li>
 </ul>
 
 

@@ -211,7 +211,7 @@ not the package&#x27;s, and nothing guarantees it matches real behavior.</span><
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>The package declares at least one entry in <code>supported_test_doubles</code> and the consumer presents a mock absent from that list as the package&#x27;s official double</li><li>The package declares doubles and the consumer presents its own synthesized mock without saying it is synthesized, where a declared one exists for the same surface</li>
+  <li>APPLICABILITY. The package the consumer is driven against declares at least one entry in <code>supported_test_doubles</code>. No producer check requires any package to ship <code>test-patterns.json</code>, so a conforming wheel may ship none or ship the document with the list empty; in either state the check is EXCLUDED from the numerator and the denominator, never awarded, because the only way to satisfy the check is to present no double at all, which is what a consumer must do anyway</li><li>The package declares at least one entry in <code>supported_test_doubles</code> and the consumer presents a mock absent from that list as the package&#x27;s official double</li><li>The package declares doubles and the consumer presents its own synthesized mock without saying it is synthesized, where a declared one exists for the same surface</li>
 </ul>
 
 

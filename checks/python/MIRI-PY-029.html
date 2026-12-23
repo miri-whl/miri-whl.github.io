@@ -214,7 +214,7 @@ migration-guide.json:  &quot;deprecations&quot;: []
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>An interface carrying a PEP 702 marker has no matching entry in the <code>deprecations</code> array of <code>migration-guide.json</code></li><li>A matching entry exists but its <code>replacement</code> or <code>removal_version</code> contradicts the decorator message</li>
+  <li>APPLICABILITY. At least one interface in the wheel carries a PEP 702 marker, decided by reading the distributed code rather than any metadata document. Where none does, the check is EXCLUDED from the numerator and the denominator, never awarded</li><li>An interface carrying a PEP 702 marker has no matching entry in the <code>deprecations</code> array of <code>migration-guide.json</code></li><li>A matching entry exists but its <code>replacement</code> or <code>removal_version</code> contradicts the decorator message</li>
 </ul>
 
 

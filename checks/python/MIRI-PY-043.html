@@ -227,7 +227,7 @@ Raised by the miri-py team in two steps: first that a delta which cannot be meas
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>Comparing against the previous release (requirement: <code>previous-release</code>): an <code>api_index</code> key present in one release and absent from the other is named in no <code>releases[0]</code> entry&#x27;s <code>symbols</code></li><li>An <code>api_index</code> entry whose <code>type</code> or signature-bearing fields changed between the two releases is named in no <code>releases[0]</code> entry&#x27;s <code>symbols</code></li>
+  <li>APPLICABILITY. The <code>previous-release</code> capability is available AND the two releases&#x27; <code>api_index</code> documents are known to cover the package, since the delta is measured over the index and the index decides the population. An empty delta SETTLES the condition and the check is EXCLUDED from the numerator and the denominator, never awarded. Where the index does not cover the package the condition is UNSETTLED: the check FORFEITS and is reported, because an empty delta there is evidence of nothing</li><li>Comparing against the previous release (requirement: <code>previous-release</code>): an <code>api_index</code> key present in one release and absent from the other is named in no <code>releases[0]</code> entry&#x27;s <code>symbols</code></li><li>An <code>api_index</code> entry whose <code>type</code> or signature-bearing fields changed between the two releases is named in no <code>releases[0]</code> entry&#x27;s <code>symbols</code></li>
 </ul>
 
 

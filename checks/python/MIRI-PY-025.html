@@ -211,7 +211,7 @@
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>Any component in a <code>.dist-info/sboms/</code> document lacks a purl</li><li>Any component purl fails parsing under the purl specification grammar (<code>pkg:</code> scheme, type, name, optional version and qualifiers)</li>
+  <li>APPLICABILITY. The wheel ships at least one document under <code>.dist-info/sboms/</code>. Where it ships none, the check is EXCLUDED from the numerator and the denominator, never awarded - and a wheel with non-Python components and no SBOM at all is MIRI-PY-024&#x27;s finding, not an exclusion here</li><li>Any component in a <code>.dist-info/sboms/</code> document lacks a purl</li><li>Any component purl fails parsing under the purl specification grammar (<code>pkg:</code> scheme, type, name, optional version and qualifiers)</li>
 </ul>
 
 

@@ -214,7 +214,7 @@
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>A <code>deprecations[].removal_version</code> in migration-guide.json compares less than or equal to the wheel&#x27;s own version from <code>dist-info/METADATA</code> under PEP 440 ordering (<code>packaging.version.Version</code>)</li><li>A <code>removal_version</code> does not parse as a valid PEP 440 version at all</li>
+  <li>APPLICABILITY. At least one <code>deprecations[]</code> entry declares a <code>removal_version</code>. Where none does, the check is EXCLUDED from the numerator and the denominator, never awarded - an entry omitting the field entirely is MIRI- PY-009&#x27;s finding, which requires it</li><li>A <code>deprecations[].removal_version</code> in migration-guide.json compares less than or equal to the wheel&#x27;s own version from <code>dist-info/METADATA</code> under PEP 440 ordering (<code>packaging.version.Version</code>)</li><li>A <code>removal_version</code> does not parse as a valid PEP 440 version at all</li>
 </ul>
 
 

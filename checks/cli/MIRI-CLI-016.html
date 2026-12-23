@@ -177,7 +177,7 @@
 
 <div class="spec-eyebrow"><span>Schema <b>check-v1</b></span><span>Status <b>canonical</b></span><span>Added <b>0.1-draft</b></span></div>
 <h1>MIRI-CLI-016 — Identity purl</h1>
-<p class="lede"><code>identity.purl</code> present, well-formed, matches distribution channel</p>
+<p class="lede"><code>identity.purl</code> present, well-formed, agreeing with the advisory ecosystem it declares</p>
 
 <div class="badgerow">
   <span class="badge deprecated">must</span>
@@ -210,7 +210,7 @@
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li><code>identity.purl</code> is absent from the --describe output</li><li>The value fails purl grammar — no <code>pkg:</code> scheme, missing type or name, or no <code>@version</code> segment</li><li>The purl type contradicts the actual install channel (an npm-distributed tool declaring pkg:generic; a crates.io-published tool declaring pkg:npm)</li><li>The type is pkg:generic without a <code>repository_url</code> qualifier locating the release source</li>
+  <li><code>identity.purl</code> is absent from the --describe output</li><li>The value fails purl grammar — no <code>pkg:</code> scheme, missing type or name, or no <code>@version</code> segment</li><li>The purl type and the OSV ecosystem the CLI declares for itself in <code>advisory_sources</code> name different channels, so the pair cannot join: <code>pkg:npm/...</code> against ecosystem <code>crates.io</code>, <code>pkg:cargo/...</code> against ecosystem <code>npm</code>. Until 0.11.0 this clause read &quot;the purl type contradicts the ACTUAL install channel&quot;, which is not decidable from the artifact: a linter cannot see where a binary on disk came from, and the check declared no capability that would let it find out. Two conformant linters could therefore reach opposite verdicts on the same CLI. The pairing the artifact itself declares is decidable, and it is the thing the purl exists for - whether the declared type matches where the binary was really fetched from remains unscored, because nothing the linter can observe settles it</li><li>The type is pkg:generic without a <code>repository_url</code> qualifier locating the release source</li>
 </ul>
 
 

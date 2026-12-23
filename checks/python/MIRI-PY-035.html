@@ -214,7 +214,7 @@ def legacy_connect(self):
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>Calling or importing an interface listed in migration-guide.json <code>deprecations</code> under <code>warnings.catch_warnings(record=True)</code> with <code>simplefilter(&quot;always&quot;)</code> captures no warning</li><li>A warning is emitted but its category is not <code>DeprecationWarning</code> or a subclass (e.g. <code>UserWarning</code>, or a bare print to stderr)</li><li>The deprecation exists only as docstring or comment text, with no PEP 702 decorator and no <code>warnings.warn</code> call on the executable path</li>
+  <li>APPLICABILITY. <code>migration-guide.json</code> lists at least one interface under <code>deprecations</code>, and the <code>execution</code> capability is available to import and call it. Where nothing is deprecated, the check is EXCLUDED from the numerator and the denominator, never awarded; where the capability is unavailable, the check FORFEITS and is reported rather than passed</li><li>Calling or importing an interface listed in migration-guide.json <code>deprecations</code> under <code>warnings.catch_warnings(record=True)</code> with <code>simplefilter(&quot;always&quot;)</code> captures no warning</li><li>A warning is emitted but its category is not <code>DeprecationWarning</code> or a subclass (e.g. <code>UserWarning</code>, or a bare print to stderr)</li><li>The deprecation exists only as docstring or comment text, with no PEP 702 decorator and no <code>warnings.warn</code> call on the executable path</li>
 </ul>
 
 

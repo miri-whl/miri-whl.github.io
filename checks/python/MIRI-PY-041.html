@@ -213,7 +213,7 @@
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>A previous release exists (the linter can establish one — MIRI-PY-030&#x27;s condition) and <code>agent-metadata/changelog.json</code> is absent from the wheel</li><li>The document is present and fails validation against changelog-v1.json — <code>schema_version</code> not <code>&quot;1&quot;</code>, <code>releases</code> empty, an entry without <code>summary</code>, an unknown key anywhere</li><li><code>releases</code> is not ordered newest-first by PEP 440 version</li>
+  <li>APPLICABILITY. The wheel is not the project&#x27;s first release, settled exactly as MIRI-PY-030 settles it. A first release has nothing to describe, and requiring the document unconditionally would manufacture the empty-artifact class the freshness contract exists to kill, so the check is EXCLUDED from the numerator and the denominator, never awarded</li><li>A previous release exists (the linter can establish one — MIRI-PY-030&#x27;s condition) and <code>agent-metadata/changelog.json</code> is absent from the wheel</li><li>The document is present and fails validation against changelog-v1.json — <code>schema_version</code> not <code>&quot;1&quot;</code>, <code>releases</code> empty, an entry without <code>summary</code>, an unknown key anywhere</li><li><code>releases</code> is not ordered newest-first by PEP 440 version</li>
 </ul>
 
 

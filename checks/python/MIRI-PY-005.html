@@ -215,7 +215,7 @@
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>The index named by <code>identity.registry</code>, queried via its PEP 691 JSON API (<code>Accept: application/vnd.pypi.simple.v1+json</code>), returns <code>&quot;provenance&quot;: null</code> for the release&#x27;s files</li><li>The declared registry is a public index and no PEP 740 attestation objects exist for any distribution file of the release</li><li>Attestations cover some files of the release but not others (e.g. the wheel is attested, the sdist is not)</li>
+  <li>APPLICABILITY. The release is open-source and its declared <code>identity.registry</code> is a public index supporting PEP 740 provenance. For private or internal distribution, the check is EXCLUDED from the numerator and the denominator, never awarded</li><li>The index named by <code>identity.registry</code>, queried via its PEP 691 JSON API (<code>Accept: application/vnd.pypi.simple.v1+json</code>), returns <code>&quot;provenance&quot;: null</code> for the release&#x27;s files</li><li>The declared registry is a public index and no PEP 740 attestation objects exist for any distribution file of the release</li><li>Attestations cover some files of the release but not others (e.g. the wheel is attested, the sdist is not)</li>
 </ul>
 
 

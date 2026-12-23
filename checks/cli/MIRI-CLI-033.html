@@ -214,7 +214,7 @@ Usage: acme-cli get [flags]
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>for a surface present in the previous release&#x27;s <code>--describe</code> but absent from the current one, invoking it yields a generic parse failure (usage dump, &quot;unrecognized arguments&quot;, &quot;unknown flag&quot;) instead of a JSON error on the machine channel</li><li>the error emitted lacks a stable <code>error.code</code>, <code>retryable: false</code>, or a non-empty <code>suggestions</code> array naming the replacement</li>
+  <li>APPLICABILITY. At least one surface present in the previous release&#x27;s <code>--describe</code> is absent from the current one, and the <code>previous-release</code> capability is available. The condition is settled by diffing two releases rather than by anything this release declares. Where nothing was removed, the check is EXCLUDED from the numerator and the denominator, never awarded</li><li>for a surface present in the previous release&#x27;s <code>--describe</code> but absent from the current one, invoking it yields a generic parse failure (usage dump, &quot;unrecognized arguments&quot;, &quot;unknown flag&quot;) instead of a JSON error on the machine channel</li><li>the error emitted lacks a stable <code>error.code</code>, <code>retryable: false</code>, or a non-empty <code>suggestions</code> array naming the replacement</li>
 </ul>
 
 

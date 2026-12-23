@@ -215,7 +215,7 @@ changelog and --describe agree because both render one schema struct</span></div
 
 <h2>When it fires</h2>
 <ul class="plain">
-  <li>A surface whose <code>lifecycle.deprecated_since</code> is release X does not appear among the deprecated entries of <code>changelog --since &lt;release before X&gt; --json</code></li><li>The changelog entry for the deprecating release exists but omits the surface&#x27;s name or names a different surface than the <code>lifecycle</code> block</li><li>The requirement&#x27;s <code>previous-release</code> capability is available and the deprecation set extracted from successive <code>--describe</code> outputs is not a subset of the changelog&#x27;s deprecated entries</li>
+  <li>APPLICABILITY. At least one surface carries <code>lifecycle.deprecated_since</code>, and the <code>previous-release</code> capability is available to read the changelog of the deprecating release. Where nothing is deprecated, the check is EXCLUDED from the numerator and the denominator, never awarded</li><li>A surface whose <code>lifecycle.deprecated_since</code> is release X does not appear among the deprecated entries of <code>changelog --since &lt;release before X&gt; --json</code></li><li>The changelog entry for the deprecating release exists but omits the surface&#x27;s name or names a different surface than the <code>lifecycle</code> block</li><li>The requirement&#x27;s <code>previous-release</code> capability is available and the deprecation set extracted from successive <code>--describe</code> outputs is not a subset of the changelog&#x27;s deprecated entries</li>
 </ul>
 
 
