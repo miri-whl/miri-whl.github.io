@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRI-GEN-005 — Emits harness configuration for a conforming declaration · miri-standard</title>
+<link rel="icon" type="image/png" href="../../assets/miri-green.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="../../index.html"><img class="avatar" src="../../assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="../../changelog.html" title="What each release delivered">
+    <span class="v">0.11.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="../../index.html">Overview</a>
+    
+    
+    
+    <a href="../../why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="../../glossary.html">Glossary</a>
+    
+    
+    
+    <a href="../../changelog.html">Changelog</a>
+    
+    
+    
+    <a href="../../downloads.html">Downloads</a>
+    
+    
+    
+    <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="../../checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="../../checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a href="../../checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="../../checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="../../checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a class="active" href="../../checks/generator/index.html">Generator checks</a>
+    
+    
+    
+    <a href="../../discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="../../consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="../../consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="../../surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="../../generator-conformance.html">Generator conformance</a>
+    
+    
+    
+    <a href="../../agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Schema <b>check-v1</b></span><span>Status <b>canonical</b></span><span>Added <b>0.12-draft</b></span></div>
+<h1>MIRI-GEN-005 — Emits harness configuration for a conforming declaration</h1>
+<p class="lede">Emits harness configuration for a conforming declaration</p>
+
+<div class="badgerow">
+  <span class="badge deprecated">must</span>
+  <span class="badge maintenance">severity MEDIUM · 3</span>
+  <span class="tag">weight 8</span>
+  
+  
+  <span class="tag">Discovery Contract §7</span><span class="tag">Consumer Conformance §4</span>
+</div>
+
+<p class="deffile">Definition:
+<span class="mono">standards/consumption/checks/MIRI-GEN-005.yaml</span> ·
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/consumption/checks/MIRI-GEN-005.yaml">view</a> ·
+<a href="https://raw.githubusercontent.com/miri-whl/miri-standard/main/standards/consumption/checks/MIRI-GEN-005.yaml">raw</a></p>
+
+<div class="cardstack">
+  <div class="card"><div class="card-title">Violation</div>
+    <span class="mono example-bad">server = &quot;miri&quot;        # generator exits non-zero on every input, conforming or not</span></div>
+  <div class="card"><div class="card-title">Compliant</div>
+    <span class="mono example-good">server = &quot;miri&quot;        # generator writes harness configuration selecting the standard server</span></div>
+</div>
+
+<h2>Why this matters</h2>
+<p>A profile made only of rejection checks scores a program that does nothing at 100. The same reasoning drives the paired-control discipline in every other fixture suite here: an attack arm catches a tool that reports nothing, and only a control arm catches one that reports everything. A generator that cannot generate fails the one obligation its name states.</p>
+
+<h2>Definition</h2>
+<p>A generator MUST generate. Given a declaration that satisfies the closed grammar, it emits harness configuration selecting the server the enumeration names. This check is the family&#x27;s control: without it, every other check here is satisfied by a generator that refuses all input, which is not a conformant generator but a broken one.</p>
+
+<h2>When it fires</h2>
+<ul class="plain">
+  <li>The generator emits no configuration for a declaration that satisfies the closed grammar</li><li>The generator exits non-zero on a conforming declaration</li>
+</ul>
+
+
+<h2>How to fix it</h2>
+<p>Emit configuration selecting the server named by the <code>server</code> enumeration</p>
+<ol class="plain">
+  <li>Emit configuration selecting the server named by the <code>server</code> enumeration</li><li>Exit zero on a conforming declaration, and reserve non-zero for rejection</li>
+</ol>
+
+<h2>Fields</h2>
+<dl class="meta">
+  <dt>severity.default</dt><dd>MEDIUM (numeric 3 of 5)</dd>
+  <dt>violation_unit</dt><dd>each conforming declaration that yields no harness configuration</dd>
+  
+  
+  <dt>category</dt><dd>Closed Grammar</dd>
+  <dt>status</dt><dd>active</dd>
+  <dt>added_in</dt><dd>0.12-draft</dd>
+  
+</dl>
+
+<h2>References</h2>
+<ul class="plain">
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/generator/discovery-contract.md">Discovery Contract §7</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/generator/consumer-conformance.md">Consumer Conformance §4</a> <em>(spec)</em></li>
+  
+</ul>
+
+<p class="source-note">Source of truth:
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/consumption/checks/MIRI-GEN-005.yaml" class="mono">MIRI-GEN-005.yaml</a> ·
+schema <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/check-v1.json" class="mono">check-v1.json</a> ·
+canonical <a href="https://miri-whl.github.io/checks/generator/MIRI-GEN-005.html" class="mono">MIRI-GEN-005.html</a></p>
+
+<div class="prevnext">
+  <a href="MIRI-GEN-004.html">← MIRI-GEN-004</a>
+  <a href="MIRI-GEN-010.html">MIRI-GEN-010 →</a>
+</div>
+
+<div class="footer">
+  <span>miri-standard · 0.11.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

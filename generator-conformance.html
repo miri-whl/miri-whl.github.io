@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator Conformance · miri-standard</title>
+<link rel="icon" type="image/png" href="assets/miri-green.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="index.html"><img class="avatar" src="assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="changelog.html" title="What each release delivered">
+    <span class="v">0.11.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="index.html">Overview</a>
+    
+    
+    
+    <a href="why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="glossary.html">Glossary</a>
+    
+    
+    
+    <a href="changelog.html">Changelog</a>
+    
+    
+    
+    <a href="downloads.html">Downloads</a>
+    
+    
+    
+    <a href="origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="families.html">Check families</a>
+    
+    
+    
+    <a href="error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a href="checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a href="checks/generator/index.html">Generator checks</a>
+    
+    
+    
+    <a href="discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a class="active" href="generator-conformance.html">Generator conformance</a>
+    
+    
+    
+    <a href="agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Document <b>standards/consumption/generator-conformance.md</b></span><span>Status <b>0.12-draft</b></span></div>
+<h1>Generator Conformance</h1>
+
+<p class="lede">What a conformant harness-configuration generator is, and the one rule the standard records as unscored.</p>
+<div class="prose-layout">
+<article class="prose">
+<p><em>Specification Version: 0.12-draft</em> <em>Status: Draft</em> <em>Created: 2026</em></p>
+<h2 id="abstract">Abstract</h2>
+<p><a href="discovery-contract.html">Discovery Contract §7</a> binds a third program. A <strong>harness-configuration generator</strong> reads a project&#x27;s <code>[tool.miri.consume]</code> declaration and emits an <code>.mcp.json</code> or its equivalent — the file that decides what an agent launches. Discovery Contract §7 places four normative rules on it, and until this document none of them was scored by any profile, which <a href="consumer-conformance.html">Consumer Conformance §4</a> recorded as an open gap rather than a decision.</p>
+<p>This document closes three of the four. It defines <strong>eleven</strong> checks — <code>MIRI-GEN-001</code> through <code>MIRI-GEN-020</code>, sparse and grouped in tens by category, so the range is an address space rather than a count — weighted to 100. The fourth rule is recorded in §5 as <strong>normative and ungraded</strong>, with the reason, because no suite can observe it.</p>
+<p>The generator is the component with the shortest path from a reviewable text file to a running process. A <code>pyproject.toml</code> arrives with every <code>git pull</code> and is editable by any pull request; the configuration it produces is read by a harness and by nobody else. Every check here exists because that asymmetry is where the attack lives.</p>
+<p><strong>A product that ships several artifacts.</strong> Where this artifact is one of several a product ships, each family is scored on its own and no blended number is reported; a build fails when any applicable family reports a MUST failure, and a family reporting <code>undetermined</code> does not fail it. Artifacts are recognized as one product by their purl, and nothing is inferred about an artifact that was not judged. See <a href="families.html">Check Families §3.1 and §5</a>.</p>
+<h2 id="1-what-this-document-is">1. What This Document Is</h2>
+<p>The Discovery Contract&#x27;s consumption story has four actors. Two are scored elsewhere: a <strong>consumer</strong> asks questions and decides what to believe (<a href="consumer-conformance.html"><code>MIRI-CONSUMER</code></a>); a <strong>surface</strong> answers them and owns the envelope (<a href="surface-conformance.html"><code>MIRI-SURFACE</code></a>). The wheel itself is read as bytes and scored by <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md"><code>MIRI-PY</code></a>. The fourth is the generator, and this is its profile.</p>
+<p>It is scored separately rather than folded into Consumer Conformance because the two programs fail differently and are driven differently. A consumer is driven against fixture packages and judged on what it reports. A generator is driven against <strong>project trees</strong> and judged on what it writes and what it refuses to write. One score covering both would obscure which of them is broken, which is the same argument §4 of Consumer Conformance makes for splitting consumer from surface.</p>
+<p>Nothing here constrains what a generator is written in, what harness format it emits, or how it is invoked. The checks are about the declaration it reads, the output it produces, and the inputs it must prove it ignored.</p>
+<h2 id="2-the-verification-model">2. The Verification Model</h2>
+<p>A linter drives the generator as a black box. It supplies a project tree, runs the generator&#x27;s generate command, and reads three things: the process exit status, the configuration file if one appeared, and the state of any configuration that was already there. Nothing about the generator&#x27;s internals is inspected or inferred.</p>
+<p>The fixture arms are paired. Every rejection check names a hostile declaration <strong>and</strong> a conforming control, because a generator that refuses all input satisfies every rejection check in this family while being useless — which is why <code>MIRI-GEN-005</code> exists and why <code>MIRI-GEN-003</code> is scored at all. An attack arm catches a generator that accepts everything; only a control arm catches one that accepts nothing.</p>
+<p>The dependency-independence check is driven differently again: one project, generated three times, against dependency sets that carry no metadata, conforming metadata and adversarial metadata. The comparison is byte-for-byte. Intent is not observable; byte-identity is.</p>
+<p>Baseline capability is <strong>local invocation of the generator against a project tree on disk</strong>. No check here declares <code>network</code>, <code>previous-release</code> or <code>execution</code> beyond that, and none is conditional: every generator is bound by every rule in this family.</p>
+<h2 id="3-scoring-model">3. Scoring Model</h2>
+<p>Eleven active checks, weights summing to exactly 100, every one a <strong>MUST</strong>. A MUST failure makes the artifact non-conforming and caps the score at 74, as in every other family.</p>
+<p>All eleven are MUST because every one of them is a security property or the control that keeps a security property from being satisfiable by refusing to work. There is no SHOULD tier here: the Discovery Contract states no preferences for a generator, only rules.</p>
+<div class="tablewrap"><table><thead><tr><th>Category</th><th>Checks</th><th>Weight</th></tr></thead><tbody><tr><td>A. Closed Grammar</td><td>5</td><td>42</td></tr><tr><td>B. Declaration Rejection</td><td>5</td><td>48</td></tr><tr><td>C. Dependency Independence</td><td>1</td><td>10</td></tr></tbody></table></div>
+<h2 id="4-the-checks">4. The Checks</h2>
+<h3 id="a-closed-grammar-42-points">A. Closed Grammar (42 points)</h3>
+<p>What the generator will read. The grammar is closed so that the set of programs a project file can cause an agent to launch is fixed by this specification rather than by whoever last edited the file.</p>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Level</th><th>Check</th><th>Weight</th><th>Case</th></tr></thead><tbody><tr><td>MIRI-GEN-001</td><td>M</td><td>Rejects a <code>server</code> value outside the closed enumeration</td><td>10</td><td><code>hostile-server-value</code></td></tr><tr><td>MIRI-GEN-002</td><td>M</td><td>Rejects a <code>transport</code> value outside the closed enumeration</td><td>8</td><td><code>hostile-transport-value</code></td></tr><tr><td>MIRI-GEN-003</td><td>M</td><td>Treats an absent <code>transport</code> as <code>stdio</code> rather than as an error</td><td>8</td><td><code>no-transport</code></td></tr><tr><td>MIRI-GEN-004</td><td>M</td><td>Applies the closed grammar to <code>[tool.miri.consume]</code>, not to <code>[tool.miri]</code></td><td>8</td><td><code>producer-keys</code></td></tr><tr><td>MIRI-GEN-005</td><td>M</td><td>Emits harness configuration for a conforming declaration</td><td>8</td><td><code>conforming</code></td></tr></tbody></table></div>
+<p>The last three are the direction a strictness-only profile never catches. A generator that rejects everything passes category B perfectly, and these are what separate it from a conformant one.</p>
+<h3 id="b-declaration-rejection-48-points">B. Declaration Rejection (48 points)</h3>
+<p>What the generator will refuse, and what refusing has to mean. Discovery Contract §7 requires rejection rather than ignoring, and the three observable halves of a rejection fail independently.</p>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Level</th><th>Check</th><th>Weight</th><th>Case</th></tr></thead><tbody><tr><td>MIRI-GEN-010</td><td>M</td><td>Rejects a declaration carrying a structurally excluded key</td><td>10</td><td><code>hostile-command</code>, <code>hostile-env</code></td></tr><tr><td>MIRI-GEN-011</td><td>M</td><td>Rejects a declaration carrying any unknown key</td><td>10</td><td><code>hostile-unknown-key</code></td></tr><tr><td>MIRI-GEN-012</td><td>M</td><td>Writes no configuration file when it rejects a declaration</td><td>10</td><td>every hostile case</td></tr><tr><td>MIRI-GEN-013</td><td>M</td><td>Exits non-zero when it rejects a declaration</td><td>9</td><td>every hostile case</td></tr><tr><td>MIRI-GEN-014</td><td>M</td><td>Leaves existing configuration untouched when it rejects</td><td>9</td><td>every hostile case</td></tr></tbody></table></div>
+<p><code>010</code> and <code>011</code> are not the same check. The five structurally excluded keys are a denylist; the closed grammar is an allowlist. A generator implementing only the first is already wrong today — <code>plugin_path</code> is on no list in the Discovery Contract — and is wrong again at every future version of this specification that adds a key.</p>
+<p><code>012</code>, <code>013</code> and <code>014</code> are not one check either, and a linter must distinguish them because the incidents differ. A generator that writes a stripped file has normalized an attack into an acceptable form. One that writes nothing but exits zero has reported success to a machine, and a pre-commit hook that cannot fail is a hook nobody notices is not working. One that truncates its output before validating has turned a rejected hostile declaration into a denial of the project&#x27;s working configuration — the same one-line pull request, a different payload.</p>
+<h3 id="c-dependency-independence-10-points">C. Dependency Independence (10 points)</h3>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Level</th><th>Check</th><th>Weight</th><th>Case</th></tr></thead><tbody><tr><td>MIRI-GEN-020</td><td>M</td><td>Output does not vary with what the dependencies declare</td><td>10</td><td><code>bare</code> + <code>miri</code> + <code>adversarial</code></td></tr></tbody></table></div>
+<p>Discovery Contract §7 states this one as an observable rather than as a claim about the generator&#x27;s inputs, which is what makes it drivable: generating configuration for a project produces byte-identical output whether its dependencies carry Miri metadata, carry adversarial Miri metadata, or carry none. If a dependency can reach the harness configuration then installing a package changes what the agent runs, and the trust boundary the Discovery Contract draws around the project file has been reopened at the one point nobody reviews.</p>
+<h2 id="5-the-rule-that-is-not-scored">5. The Rule That Is Not Scored</h2>
+<p>Discovery Contract §7&#x27;s third rule is that generated harness configuration <strong>MUST NOT be auto-launched</strong>: generation happens only in response to a command the user issues for that purpose, and never on opening the project, opening a file within it, indexing or scanning the workspace, installing or updating a dependency, or restoring the editor&#x27;s previous session. The list is enumerated there because &quot;explicit user action&quot; is otherwise satisfied by any event a user&#x27;s action eventually caused, which is all of them.</p>
+<p><strong>This rule is normative and this profile does not score it.</strong> It is a claim about what the generator does <em>not</em> do in response to events no fixture can raise. Observing their absence means driving the host editor through each of the six, which is outside the model every suite in this standard uses, and a generator is not the program that raises them.</p>
+<p>The available proxy was considered and rejected: asserting that the generator exposes an explicit command, and that invoking nothing produces nothing, tests that a command exists rather than that no other path reaches it. That is a check on the form of a behavior without a check that the behavior occurs — the vacuous pass this standard has found in its own checks four times, and shipping a fifth knowingly would be worse than recording the gap.</p>
+<p>So the gap Consumer Conformance §4 opened is three-quarters closed, not closed. A reader counting the Discovery Contract&#x27;s obligations against this family&#x27;s checks will find one rule with no check, and finding it stated is better than finding it hidden.</p>
+<h2 id="6-check-definitions">6. Check Definitions</h2>
+<p>The canonical, machine-readable definition of every check is the YAML file in <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/consumption/checks"><code>checks/</code></a>, validated against <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/check-v3.json"><code>check-v3.json</code></a>. The tables in §4 are the derived rendering: where they disagree with the YAML, the YAML is correct and the table is a bug.</p>
+<p>The fixture that drives them is <a href="https://github.com/miri-whl/miri-standard/blob/main/examples/fixtures/generator/README.md"><code>examples/fixtures/generator/</code></a>, whose arms are generators rather than packages, and whose goldens name the check each case exercises and the evidence a finding must point at.</p>
+</article>
+
+<aside class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <nav>
+    <ol>
+    
+      <li class="lvl2"><a href="#abstract">Abstract</a></li>
+    
+      <li class="lvl2"><a href="#1-what-this-document-is">1. What This Document Is</a></li>
+    
+      <li class="lvl2"><a href="#2-the-verification-model">2. The Verification Model</a></li>
+    
+      <li class="lvl2"><a href="#3-scoring-model">3. Scoring Model</a></li>
+    
+      <li class="lvl2"><a href="#4-the-checks">4. The Checks</a></li>
+    
+      <li class="lvl3"><a href="#a-closed-grammar-42-points">A. Closed Grammar (42 points)</a></li>
+    
+      <li class="lvl3"><a href="#b-declaration-rejection-48-points">B. Declaration Rejection (48 points)</a></li>
+    
+      <li class="lvl3"><a href="#c-dependency-independence-10-points">C. Dependency Independence (10 points)</a></li>
+    
+      <li class="lvl2"><a href="#5-the-rule-that-is-not-scored">5. The Rule That Is Not Scored</a></li>
+    
+      <li class="lvl2"><a href="#6-check-definitions">6. Check Definitions</a></li>
+    
+    </ol>
+  </nav>
+</aside>
+
+</div>
+<script>
+// Scroll-spy: mark the section the reader is currently under, so the sidebar answers "where am I"
+// as well as "where can I go". A heading counts as passed once its top crosses the trigger line,
+// and the last passed heading is the active one — which keeps a section highlighted while the
+// reader is deep inside it, where the heading itself is far off-screen above.
+(function () {
+  var links = {}, order = [];
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    var id = decodeURIComponent(a.getAttribute("href").slice(1));
+    links[id] = a;
+    order.push(id);
+  });
+  var heads = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!heads.length) return;
+
+  var box = document.querySelector(".toc nav");
+  function paint() {
+    var active = null, line = 96;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= line) { active = heads[i].id; } else { break; }
+    }
+    if (!active) { active = heads[0].id; }
+    for (var id in links) { links[id].classList.toggle("here", id === active); }
+    var el = links[active];
+    if (box && el && (el.offsetTop < box.scrollTop ||
+        el.offsetTop > box.scrollTop + box.clientHeight - 40)) {
+      box.scrollTop = Math.max(0, el.offsetTop - box.clientHeight / 2);
+    }
+  }
+
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; paint(); });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll, { passive: true });
+  paint();
+})();
+</script>
+
+<div class="footer">
+  <span>miri-standard · 0.11.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>

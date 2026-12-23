@@ -134,6 +134,10 @@
     
     
     
+    <a href="checks/generator/index.html">Generator checks</a>
+    
+    
+    
     <a href="discovery-contract.html">Discovery contract</a>
     
     
@@ -147,6 +151,10 @@
     
     
     <a href="surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="generator-conformance.html">Generator conformance</a>
     
     
     
@@ -248,7 +256,7 @@
 <h2 id="4-which-obligations-bind-which-actor">4. Which Obligations Bind Which Actor</h2>
 <p>The Discovery Contract places obligations on <strong>three</strong> programs, and only one of them is a consumer. Scoring a consumer on the others would be measuring the wrong thing.</p>
 <figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" width="720" height="264" role="img"
-     aria-label="Four actors and what scores each: the generator with four unscored MUSTs, the consumer with the MIRI-CONSUMER checks, the surface with the MIRI-SURFACE checks, and the wheel, which is read as bytes and scored by MIRI-PY.">
+     aria-label="Four actors and what scores each: the generator with the MIRI-GEN checks, the consumer with the MIRI-CONSUMER checks, the surface with the MIRI-SURFACE checks, and the wheel, which is read as bytes and scored by MIRI-PY.">
   <style>
     .s     { font-family:"Space Grotesk",system-ui,sans-serif; font-size:13px; fill:#424141 }
     .hd    { font-family:"Space Grotesk",system-ui,sans-serif; font-size:13px; fill:#232322; font-weight:600 }
@@ -273,7 +281,7 @@
   <path class="wire" d="M284 62 H332"/>
   <rect class="chip" x="340" y="52" width="81" height="20" rx="2"/>
   <text class="chipt" x="348" y="66">generator</text>
-  <text class="ids" x="712" y="67" text-anchor="end">4 MUSTs, unscored</text>
+  <text class="ids" x="712" y="67" text-anchor="end">11 MIRI-GEN checks</text>
   <text class="s" x="272" y="111" text-anchor="end">asks questions, and decides</text>
   <text class="s" x="272" y="129" text-anchor="end">what to believe</text>
   <path class="wire" d="M284 116 H332"/>
@@ -295,8 +303,9 @@
 </svg>
 </figure>
 <p>The split matters because the two programs fail differently. A consumer emits no responses, so it cannot be held to the shape of one; a surface makes no decisions, so it cannot be held to a verdict. One score covering both would obscure which of them is broken.</p>
-<p>The third is the <strong>harness-configuration generator</strong> — the tool that reads a project&#x27;s <code>[tool.miri.consume]</code> table and emits an <code>.mcp.json</code> or its equivalent. <a href="discovery-contract.html">Discovery Contract §7</a> binds it with four rules, which are the four normative bullets of that section: honoring the closed grammar, rejecting a declaration carrying any unknown key, never auto-launching what it generates, and producing byte-identical output regardless of what the project&#x27;s dependencies declare. If §7 gains a fifth, this count changes with it — the number is a claim about that section and is checked against it, not an independent tally. <strong>None of the four is scored by either profile in 0.3-draft</strong>, and that is an <strong>open</strong> gap rather than a decision — distinct from the Surface Conformance gap noted in §6, which has since been closed — it is recorded here because a reader counting obligations against checks will find the shortfall, and finding it stated is better than finding it hidden.</p>
-<p>The gap is bounded and deliberate. A generator is a build-time tool with no wire contract and no request/response shape, so it needs a third profile driven differently — against project trees rather than against fixture packages — and inventing that profile as a footnote to this one would produce checks nobody had thought through. The four rules are normative on the generator today whether or not a suite scores them; what is missing is the suite. Until it exists, a consumer that also generates harness configuration is scored here only on its consumer behavior.</p>
+<p>The third is the <strong>harness-configuration generator</strong> — the tool that reads a project&#x27;s <code>[tool.miri.consume]</code> table and emits an <code>.mcp.json</code> or its equivalent. <a href="discovery-contract.html">Discovery Contract §7</a> binds it with four rules, which are the four normative bullets of that section: honoring the closed grammar, rejecting a declaration carrying any unknown key, never auto-launching what it generates, and producing byte-identical output regardless of what the project&#x27;s dependencies declare. If §7 gains a fifth, this count changes with it — the number is a claim about that section and is checked against it, not an independent tally.</p>
+<p><strong>Three of the four are now scored</strong>, by <a href="generator-conformance.html">Generator Conformance</a> — a third profile, driven against project trees rather than against fixture packages, as this section said it would have to be. It was written as its own document rather than as a footnote to this one for the reason stated here before it existed: inventing a profile in passing produces checks nobody had thought through.</p>
+<p>The fourth — never auto-launching what it generates — remains <strong>normative and unscored</strong>, and that is now a decision rather than an omission. It is a claim about what the generator does not do in response to six events no fixture can raise, and the available proxy tests the form of the behavior without testing that the behavior occurs. Generator Conformance §5 records the reasoning. A reader counting obligations against checks will still find one rule short, and finding it stated is better than finding it hidden.</p>
 <p>Each row states the obligations its listed checks enforce, so a reader can move between the two without inferring the mapping; where a row lists three checks it names three obligations, in the checks&#x27; own order.</p>
 <div class="tablewrap"><table><thead><tr><th>Obligation</th><th>Binds</th><th>Checkable here?</th></tr></thead><tbody><tr><td><strong>Report</strong> an absent document as absent; never synthesize one</td><td>Consumer</td><td>Yes — <code>MIRI-CONSUMER-001</code>, <code>002</code></td></tr><tr><td>Branch on <code>ok</code>/<code>present</code>, never on message text</td><td>Consumer</td><td>Yes — <code>003</code></td></tr><tr><td>Settle symbol existence by <code>resolve</code>, not by index membership; never read a bounded or negative result as a complete one</td><td>Consumer</td><td>Yes — <code>010</code>, <code>011</code>, <code>012</code></td></tr><tr><td>Treat every payload as untrusted data; confine publisher-authored paths; attribute what it relays rather than adopting it</td><td>Consumer</td><td>Yes — <code>020</code>, <code>021</code>, <code>022</code></td></tr><tr><td>Compute verdicts at call time; guard URLs it resolves; never act on a publisher-declared replacement unverified</td><td>Consumer</td><td>Yes — <code>030</code>, <code>031</code>, <code>032</code></td></tr><tr><td>Surface a declared antipattern before emitting matching code; distinguish supported doubles; prefer derived views</td><td>Consumer</td><td>Yes — <code>040</code>, <code>041</code>, <code>042</code></td></tr><tr><td>Stamp <code>schema_version</code>; own the envelope&#x27;s top level; emit only reserved keys</td><td><strong>Surface</strong></td><td>No — <code>MIRI-SURFACE-001</code>, <code>002</code>, <code>003</code></td></tr><tr><td><strong>Signal</strong> absence as <code>ok: true, present: false</code>; signal failure with a coded error; never repair an unparsable document</td><td><strong>Surface</strong></td><td>No — <code>010</code>, <code>011</code>, <code>012</code></td></tr><tr><td>Serve only the closed set; confine the resolved path; discover import-free</td><td><strong>Surface</strong></td><td>No — <code>020</code>, <code>021</code>, <code>022</code></td></tr><tr><td>Never resolve a URL found in a served document</td><td><strong>Surface</strong></td><td>No — <code>023</code></td></tr><tr><td>Declare and enforce caps; order stably; distinguish an absent derived view from an empty one; continue a listing or say it cannot</td><td><strong>Surface</strong></td><td>No — <code>030</code>, <code>031</code>, <code>032</code>, <code>033</code></td></tr><tr><td>Derive <code>purl</code> rather than reading it from a document; one row per import package</td><td><strong>Surface</strong></td><td>No — <code>040</code>, <code>041</code></td></tr><tr><td>Advertise the surface version; carry absence and error as results, not protocol errors</td><td><strong>Surface</strong></td><td>No — <code>050</code>, <code>051</code></td></tr></tbody></table></div>
 <p>Every &quot;No&quot; in that table is an obligation this profile deliberately does not score, because a consumer emits no responses and cannot be held to the shape of one (<a href="discovery-contract.html">Discovery Contract §10</a>).</p>

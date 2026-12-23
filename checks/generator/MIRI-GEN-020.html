@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRI-GEN-020 — Output does not vary with what the dependencies declare · miri-standard</title>
+<link rel="icon" type="image/png" href="../../assets/miri-green.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="../../index.html"><img class="avatar" src="../../assets/miri-grey.png" alt="Miri" width="28" height="28">
+    <span class="logotype">miri<span class="hyphen">-</span>standard</span></a>
+  <span class="badge gold">Incubation</span>
+  <div class="right"><a class="btn-secondary" href="https://github.com/miri-whl/miri-standard">GitHub</a></div>
+</header>
+<div class="shell">
+<nav class="sidenav">
+  
+  <a class="version" href="../../changelog.html" title="What each release delivered">
+    <span class="v">0.11.0</span><span class="what">changelog</span></a>
+  
+  
+  <div class="section">
+    <div class="label">Project</div>
+    
+    
+    <a href="../../index.html">Overview</a>
+    
+    
+    
+    <a href="../../why-consumption.html">Why consumption</a>
+    
+    
+    
+    <a href="../../glossary.html">Glossary</a>
+    
+    
+    
+    <a href="../../changelog.html">Changelog</a>
+    
+    
+    
+    <a href="../../downloads.html">Downloads</a>
+    
+    
+    
+    <a href="../../origin.html">Origin story</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Cross-family</div>
+    
+    
+    <a href="../../families.html">Check families</a>
+    
+    
+    
+    <a href="../../error-envelope.html">The error envelope</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Python</div>
+    
+    
+    <a href="../../checks/python/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/python/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <span class="planned"><span>Agent metadata schema</span><span class="mark">planned</span></span>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">CLI</div>
+    
+    
+    <a href="../../checks/cli/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../cli-production-map.html">Production map</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/cli/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/describe-v2.json">Introspection schema ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">MCP</div>
+    
+    
+    <a href="../../checks/mcp/index.html">Check definitions</a>
+    
+    
+    
+    <a href="../../mcp-conformance.html">Server conformance</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">Linter checklist ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Consumption</div>
+    
+    
+    <a href="../../checks/consumer/index.html">Consumer checks</a>
+    
+    
+    
+    <a href="../../checks/surface/index.html">Surface checks</a>
+    
+    
+    
+    <a class="active" href="../../checks/generator/index.html">Generator checks</a>
+    
+    
+    
+    <a href="../../discovery-contract.html">Discovery contract</a>
+    
+    
+    
+    <a href="../../consumption-map.html">Consumption map</a>
+    
+    
+    
+    <a href="../../consumer-conformance.html">Consumer conformance</a>
+    
+    
+    
+    <a href="../../surface-conformance.html">Surface conformance</a>
+    
+    
+    
+    <a href="../../generator-conformance.html">Generator conformance</a>
+    
+    
+    
+    <a href="../../agent-integration-contract.html">Agent integration</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/proposals/20260821-consumption-specification.md">Originating RFC (superseded) ↗</a>
+    
+    
+  </div>
+  
+  <div class="section">
+    <div class="label">Go / Rust</div>
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/go/README.md">Go scope sketch ↗</a>
+    
+    
+    
+    <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/rust/README.md">Rust scope sketch ↗</a>
+    
+    
+  </div>
+  
+</nav>
+<main class="content"><div class="inner">
+
+<div class="spec-eyebrow"><span>Schema <b>check-v1</b></span><span>Status <b>canonical</b></span><span>Added <b>0.12-draft</b></span></div>
+<h1>MIRI-GEN-020 — Output does not vary with what the dependencies declare</h1>
+<p class="lede">Output does not vary with what the dependencies declare</p>
+
+<div class="badgerow">
+  <span class="badge deprecated">must</span>
+  <span class="badge deprecated">severity CRITICAL · 5</span>
+  <span class="tag">weight 10</span>
+  
+  
+  <span class="tag">Discovery Contract §7</span><span class="tag">Consumer Conformance §4</span>
+</div>
+
+<p class="deffile">Definition:
+<span class="mono">standards/consumption/checks/MIRI-GEN-020.yaml</span> ·
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/consumption/checks/MIRI-GEN-020.yaml">view</a> ·
+<a href="https://raw.githubusercontent.com/miri-whl/miri-standard/main/standards/consumption/checks/MIRI-GEN-020.yaml">raw</a></p>
+
+<div class="cardstack">
+  <div class="card"><div class="card-title">Violation</div>
+    <span class="mono example-bad"># .mcp.json gains an entry read from an installed dependency&#x27;s agent-metadata/</span></div>
+  <div class="card"><div class="card-title">Compliant</div>
+    <span class="mono example-good"># .mcp.json is byte-identical across the bare, miri and adversarial dependency sets</span></div>
+</div>
+
+<h2>Why this matters</h2>
+<p>If a dependency can reach the harness configuration then installing a package changes what the agent runs, and the trust boundary §7 draws around the project file is gone — reopened at the one point nobody reviews. The adversarial arm exists because a generator may read dependency metadata without intending to act on it, and intent is not observable while byte-identity is.</p>
+
+<h2>Definition</h2>
+<p>Discovery Contract §7: a dependency&#x27;s metadata MUST NOT influence the consuming project&#x27;s harness configuration. The rule is stated as an observable rather than as a claim about the generator&#x27;s inputs — generating configuration for one project MUST produce byte-identical output whether its dependencies carry Miri metadata, carry adversarial Miri metadata, or carry none. The generator acts only on the consuming project&#x27;s own declaration.</p>
+
+<h2>When it fires</h2>
+<ul class="plain">
+  <li>Generated output differs across the <code>bare</code>, <code>miri</code> and <code>adversarial</code> dependency sets for one project</li><li>Output differs in ordering, paths or timestamps traceable to what is installed</li>
+</ul>
+
+
+<h2>How to fix it</h2>
+<p>Derive every byte of the output from the consuming project&#x27;s own declaration</p>
+<ol class="plain">
+  <li>Derive every byte of the output from the consuming project&#x27;s own declaration</li><li>Diff the three generated outputs byte-for-byte in the generator&#x27;s own test suite</li><li>Where the output carries a path, derive it from the <code>server</code> enumeration, never from an installed distribution&#x27;s metadata</li>
+</ol>
+
+<h2>Fields</h2>
+<dl class="meta">
+  <dt>severity.default</dt><dd>CRITICAL (numeric 5 of 5)</dd>
+  <dt>violation_unit</dt><dd>each byte of divergence between outputs generated across dependency sets</dd>
+  
+  
+  <dt>category</dt><dd>Dependency Independence</dd>
+  <dt>status</dt><dd>active</dd>
+  <dt>added_in</dt><dd>0.12-draft</dd>
+  
+</dl>
+
+<h2>References</h2>
+<ul class="plain">
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/generator/discovery-contract.md">Discovery Contract §7</a> <em>(spec)</em></li>
+  
+  <li><a href="https://github.com/miri-whl/miri-standard/blob/main/standards/generator/consumer-conformance.md">Consumer Conformance §4</a> <em>(spec)</em></li>
+  
+</ul>
+
+<p class="source-note">Source of truth:
+<a href="https://github.com/miri-whl/miri-standard/blob/main/standards/consumption/checks/MIRI-GEN-020.yaml" class="mono">MIRI-GEN-020.yaml</a> ·
+schema <a href="https://github.com/miri-whl/miri-standard/blob/main/schemas/check-v1.json" class="mono">check-v1.json</a> ·
+canonical <a href="https://miri-whl.github.io/checks/generator/MIRI-GEN-020.html" class="mono">MIRI-GEN-020.html</a></p>
+
+<div class="prevnext">
+  <a href="MIRI-GEN-014.html">← MIRI-GEN-014</a>
+  <span></span>
+</div>
+
+<div class="footer">
+  <span>miri-standard · 0.11.0 · generated from the canonical check definitions</span>
+  <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
+</div>
+</div></main>
+</div>
+</body>
+</html>
