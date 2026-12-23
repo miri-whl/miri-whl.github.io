@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="changelog.html" title="What each release delivered">
-    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+    <span class="v">0.11.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -175,7 +175,7 @@
 </nav>
 <main class="content"><div class="inner">
 
-<div class="spec-eyebrow"><span>Document <b>CHANGELOG.md</b></span><span>Current version <b>0.10.0</b></span></div>
+<div class="spec-eyebrow"><span>Document <b>CHANGELOG.md</b></span><span>Current version <b>0.11.0</b></span></div>
 <h1>Changelog</h1>
 
 <p class="lede">What each release delivered, and what a version number promises. A patch release contains bug fixes and clarifications only.</p>
@@ -184,7 +184,7 @@
 <p>All notable changes to the Miri Standard are recorded here.</p>
 <p>Versions follow the policy in <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/README.md#versioning">standards/README.md</a>: a <strong>major</strong> version marks a breaking change, a <strong>minor</strong> version a backward-compatible addition, and a <strong>patch</strong> version bug fixes and clarifications only. That policy is a contract with implementers, and it is worth keeping strictly: a reader should be able to see <code>0.3.1</code> and know it contains no additions without having to check.</p>
 <p>While the major version is 0 the standard is in initial development, so a <strong>minor</strong> bump may carry a breaking change (<a href="https://semver.org/#spec-item-4">Semantic Versioning §4</a>). Where one does, the entry says <strong>BREAKING</strong> in its first line and names what breaks. From 1.0.0 onward a breaking change takes a major bump.</p>
-<h2 id="unreleased">Unreleased</h2>
+<h2 id="0110-2026-12-23">0.11.0 — 2026-12-23</h2>
 <h3 id="added">Added</h3>
 <ul><li><strong><code>P13</code>, the first golden that grades a skip rather than a finding.</strong> The applicability audit below gave all forty conditional checks a predicate naming EXCLUDED or FORFEITED as the cost of failing it. Nothing then asserted that any linter treated the two differently, and nothing in the arithmetic can: both leave the numerator and the denominator, so a linter that labels every skip <code>condition_not_applicable</code> scores exactly as one that reasons about each. The difference is a claim — scope versus ignorance — and, for a MUST, the grade.</li></ul>
 <p>It needed no new arm. <code>conforming-1.1.0</code> and <code>scoped-1.1.0</code> already carry <code>api_index</code> keys identical to <code>conforming-1.0.0</code>&#x27;s, so <code>MIRI-PY-043</code> measures the same empty delta on both and nothing about the measurement tells them apart. One field decides: an absent <code>surface_coverage</code> claims the index covers the package, so the empty delta settles the condition and the check is EXCLUDED; <code>surface_coverage: declared</code> makes the index a subset, so the same empty delta settles nothing and the check is FORFEITED as <code>comparison_not_possible</code>.</p>
@@ -539,7 +539,7 @@
   <nav>
     <ol>
     
-      <li class="lvl2"><a href="#unreleased">Unreleased</a></li>
+      <li class="lvl2"><a href="#0110-2026-12-23">0.11.0 — 2026-12-23</a></li>
     
       <li class="lvl2"><a href="#0100-2026-12-22">0.10.0 — 2026-12-22</a></li>
     
@@ -615,7 +615,7 @@
 </script>
 
 <div class="footer">
-  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.11.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>

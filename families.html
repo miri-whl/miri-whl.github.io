@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="changelog.html" title="What each release delivered">
-    <span class="v">0.10.0</span><span class="what">changelog</span></a>
+    <span class="v">0.11.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -266,7 +266,7 @@
 <p>Its 11 checks come in two profiles. <strong>Core</strong> applies to every server: all four annotations on every tool, a read-only tool that changes nothing, an <code>outputSchema</code> that each structured result validates against, confinement of paths and symlinks, relayed text marked as untrusted, failures carrying the standard&#x27;s codes, and, over HTTP, <code>Host</code> and <code>Origin</code> validation with a token required off loopback. <strong>Full</strong> adds the gated-tool checks, which are conditional: a read-only server leaves them out of its score rather than earning them.</p>
 <p>The family is <strong>behavioral</strong>, not static. Every rule is decided by starting the server, reading what it declares, calling tools, and comparing a workspace before and after, so a server written in any language and shipping no command line is judged fully and on the same scale as any other. One check compares each tool&#x27;s annotations against its command-line twin&#x27;s describe marks; that one is conditional on the product also shipping a CLI.</p>
 <p>Five of the eleven are conditional, more than any other family carries, because what a server offers varies more than what a wheel or a command line offers. A read-only stdio server with no command-line twin is scored on 6 checks worth 57 points, and its report says so.</p>
-<p><strong>No fixture exercises this family yet</strong>, which the checklist records rather than leaves to be found. Every other producer family is scored against executable arms built so a claimed detection can be shown; this one ships with its rules argued rather than demonstrated.</p>
+<p><strong>Every check in this family has a fixture</strong> as of 0.11.0. <code>greetmcp</code> ships three arms from one byte-identical implementation, so a claimed detection can be shown rather than asserted — and building it is what found three rules that were not mechanically decidable as written, each of which a server could have satisfied by declaring nothing. A family argued rather than demonstrated is a family nobody has tried to run.</p>
 <p>See the <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/mcp/linter-checklist.md">MCP Linter Checklist</a> and <a href="mcp-conformance.html">MCP Server Conformance</a>.</p>
 <h3 id="miri-surface-what-a-discovery-server-answers">MIRI-SURFACE: what a discovery server answers</h3>
 <p>The <a href="discovery-contract.html">Discovery Contract</a> defines the read-only operations an agent uses to read the Miri metadata of installed packages. A <strong>surface</strong> is any program that answers those operations. <code>MIRI-SURFACE</code>&#x27;s checks cover the envelope, absence and errors, boundaries, bounded answers, provenance and the binding. Most of them check that the surface does <em>not</em> do something: execute the package it describes, fetch what the metadata points at, or repair a document it could not parse.</p>
@@ -366,7 +366,7 @@
 <p>The standard owns the families: the IDs, definitions, levels and conditions. Seven proposals were filed by the maintainers of the reference linter after an audit of how fairly it can judge other projects. Five are settled in 0.10.0 and two remain open.</p>
 <div class="tablewrap"><table><thead><tr><th>Proposal</th><th>What it settled, or still would</th><th>Status</th></tr></thead><tbody><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/30">30</a></td><td>The five error codes are a floor, and how a tool adds documented codes of its own</td><td>Settled in 0.10.0</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/31">31</a></td><td>A declared <code>artifact_kind</code>, and five <code>MIRI-PY</code> checks conditional on a library</td><td>Settled in 0.10.0</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/32">32</a></td><td><code>describe-v2</code>, with <code>uses_model</code>, <code>open_world</code> and <code>error_codes</code></td><td>Settled in 0.10.0</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/35">35</a></td><td>Which families apply to a product, one grade per family, and the gate</td><td>Settled in 0.10.0, as §3.1 and §5 above</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/37">37</a></td><td>A wheel no index distributes can still carry a truthful purl</td><td>Settled in 0.10.0</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/33">33</a></td><td><code>MIRI-MCP</code>, a family for any MCP server</td><td>Settled in 0.10.0</td></tr><tr><td><a href="https://github.com/miri-whl/miri-standard/issues/34">34</a></td><td>The umbrella: the order the proposals are needed in</td><td>Settled in 0.10.0</td></tr></tbody></table></div>
 <p>Two smaller points travelled with them and are also settled. A lint report now names the profile it judged and SHOULD record the SHA-256 and filename of the bytes, so that two reports can be tied to the same artifact. And the error code table has moved out of the CLI specification, where a server shipping no command line would still have been bound by a document about command lines, into <a href="error-envelope.html">The Error Envelope</a>, which both families cite.</p>
-<p>All seven are settled. What remains is not a specification gap but an evidence one: <code>MIRI-MCP</code> ships with eleven checks and no fixture to run them against, so its rules are argued rather than demonstrated. That is the first piece of work after this release.</p>
+<p>All seven are settled, and the evidence gap that outlived them is closed too. <code>MIRI-MCP</code> shipped at 0.10.0 with eleven checks and nothing to run them against; <code>greetmcp</code> arrived at 0.11.0 with a golden for each of them, and cost the specification three rules that had survived a check family, a checklist and a review round as prose without being decidable. Four of the five pull requests in that release found a defect the same way, which is the case for building fixtures rather than reading specifications harder.</p>
 </article>
 
 <aside class="toc" aria-label="On this page">
@@ -460,7 +460,7 @@
 </script>
 
 <div class="footer">
-  <span>miri-standard · 0.10.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.11.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>
