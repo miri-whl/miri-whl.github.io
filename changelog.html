@@ -18,7 +18,7 @@
 <nav class="sidenav">
   
   <a class="version" href="changelog.html" title="What each release delivered">
-    <span class="v">0.11.0</span><span class="what">changelog</span></a>
+    <span class="v">0.12.0</span><span class="what">changelog</span></a>
   
   
   <div class="section">
@@ -183,7 +183,7 @@
 </nav>
 <main class="content"><div class="inner">
 
-<div class="spec-eyebrow"><span>Document <b>CHANGELOG.md</b></span><span>Current version <b>0.11.0</b></span></div>
+<div class="spec-eyebrow"><span>Document <b>CHANGELOG.md</b></span><span>Current version <b>0.12.0</b></span></div>
 <h1>Changelog</h1>
 
 <p class="lede">What each release delivered, and what a version number promises. A patch release contains bug fixes and clarifications only.</p>
@@ -192,7 +192,7 @@
 <p>All notable changes to the Miri Standard are recorded here.</p>
 <p>Versions follow the policy in <a href="https://github.com/miri-whl/miri-standard/blob/main/standards/README.md#versioning">standards/README.md</a>: a <strong>major</strong> version marks a breaking change, a <strong>minor</strong> version a backward-compatible addition, and a <strong>patch</strong> version bug fixes and clarifications only. That policy is a contract with implementers, and it is worth keeping strictly: a reader should be able to see <code>0.3.1</code> and know it contains no additions without having to check.</p>
 <p>While the major version is 0 the standard is in initial development, so a <strong>minor</strong> bump may carry a breaking change (<a href="https://semver.org/#spec-item-4">Semantic Versioning §4</a>). Where one does, the entry says <strong>BREAKING</strong> in its first line and names what breaks. From 1.0.0 onward a breaking change takes a major bump.</p>
-<h2 id="unreleased">Unreleased</h2>
+<h2 id="0120-2026-12-23">0.12.0 — 2026-12-23</h2>
 <h3 id="added">Added</h3>
 <ul><li><strong><code>MIRI-GEN</code>, the sixth check family: the harness-configuration generator.</strong> Discovery Contract §7 binds the tool that reads a project&#x27;s <code>[tool.miri.consume]</code> declaration and writes an <code>.mcp.json</code>, and until now nothing scored it — recorded in Consumer Conformance §4 as an open gap rather than a decision, and the largest named hole in the standard itself. Eleven checks weighted to 100, all MUST, in <code>standards/consumption/generator-conformance.md</code>, driven against <strong>project trees</strong> rather than packages.</li></ul>
 <p>It is the shortest path in this standard from a reviewable text file to a running process. A <code>pyproject.toml</code> arrives with every <code>git pull</code> and is editable by any pull request; the configuration it produces is read by a harness and by nobody else. Every check exists because of that asymmetry.</p>
@@ -203,6 +203,11 @@
 <p><strong>Two of the four rules already had fixture material nobody drove.</strong> <code>examples/fixtures/consuming-project/</code> has shipped five paired declarations since 0.3-draft, and <code>tools/validate_fixtures.py</code> asserted only that each hostile file really does violate the grammar — never that anything rejects it. They were the input to a test that was never written, which is the dead-assertion shape the mutation tests exist to catch, one level up. Three declarations were added (<code>no-transport</code>, <code>producer-keys</code>, <code>hostile-transport-value</code>) and all eight are now load-bearing.</p>
 <p>That same assertion was also wrong in a second way, and is fixed. It decided hostility from key names alone and hardcoded &quot;every file but one is hostile&quot;, so <code>hostile-transport-value</code> — whose keys are both legal and whose <em>value</em> is not — passed as conforming, and adding a second conforming declaration broke the count. It now judges values against both enumerations and counts hostile files by name.</p>
 <h3 id="fixed">Fixed</h3>
+<ul><li><strong>The published checks wheel carried a family it did not declare.</strong> <code>build_checks_wheel.py</code> globs the check YAML and hand-lists the families, so <code>MIRI-GEN</code>&#x27;s eleven definitions entered the wheel on their own while its <code>FAMILIES</code> entry did not. A consumer filtering by <code>id_prefix</code> would have found none of them; one reading <code>checks/consumption/</code> by directory would have summed 300 against a 100-point invariant — the exact failure that function&#x27;s own docstring warns about, with the number it warns about now wrong. The family is declared, and the builder now fails rather than publishing a wheel that under-reports itself: any family prefix among the carried definitions with no <code>FAMILIES</code> entry stops the build, naming it.</li></ul>
+<ul><li><strong>Neither release asset was built by anything on a pull request.</strong> The checks wheel and the fixture pack were produced for the first time by <code>publish-checks.yml</code>, at the tag. That is the whole reason the pack could ship the <code>greetmcp</code> suite with nothing to drive it for a release: no pull request ever built it, so nothing noticed. <code>make release-assets</code> builds both, is in <code>make check</code>, and has a matching CI step — about 30 seconds for the pair. The pack&#x27;s own gate had also never gained <code>validate-generator-fixtures</code>, which is fixed in the same change.</li></ul>
+<p>This is the third instance in one release of one shape: a builder that globs the tree for content and hand-lists the metadata about it. The content travels on its own; the metadata does not, and nothing notices.</p>
+<ul><li><strong>The downloads page described a five-suite fixture pack as three.</strong> <code>website/site.yaml</code>&#x27;s description of the pack named &quot;11 consumption variants, 4 CLI arms, 9 greetlib wheels&quot; and &quot;40 goldens&quot; — numbers from 0.7.1, two suites and 29 goldens ago, on the published page a consumer reads before downloading anything. The pack&#x27;s own <code>README.md</code> and <code>MANIFEST.json</code> have always been generated from the tree, so the fix is to stop restating them: the page now says what the pack is and points at the two files that count it. A fourth instance of the same shape, with the hand-written half in a different file from the builder.</li></ul>
+<ul><li><strong>The README put the standard five releases behind itself.</strong> Project Status read &quot;version 0.7.2&quot;. There is one live version declaration — <code>website/site.yaml</code>, from which the changelog heading and the wheel version both derive — and prose restating it is a mirror with no source. <code>make consistency</code> now asserts the two agree, which is the same treatment <code>check_site_versions()</code> gave the spec-header mirror at 0.10.0. Three further copies of the project&#x27;s stage (<code>standards/feedback/README.md</code> at &quot;0.2-draft&quot;, <code>memory-bank/productContext.md</code> at &quot;0.1-draft&quot;, <code>MATURITY.md</code>&#x27;s review date and its still-unchecked &quot;Initial standards documentation&quot; box) are corrected, and the two draft numbers dropped rather than re-mirrored. Three Development-phase criteria are ticked in the same pass — published core standards, a reference implementation, established testing — each with the evidence it rests on written down beside it. The phase itself does not advance: what remains is three maintainers, community participation and regular meetings, which a single-maintainer project cannot ship its way into.</li></ul>
 <ul><li><strong>The fixture pack shipped the MCP suite with no way to run it.</strong> <code>tools/build_fixture_pack.py</code> walks the fixture tree wholesale, so a new suite&#x27;s files arrive in the release asset on their own — and lists its validators by hand, so they do not. <code>miri-standard-fixtures-0.11.0.tar.gz</code> therefore carried the <code>greetmcp</code> arms, that release&#x27;s headline, with <code>validate_mcp_fixtures.py</code> absent. The pack now carries all five validators and <code>fixture_mutation.py</code>, its embedded README states five suites with the real arm and golden counts (the CLI and wheel rows had also gone stale, at 11 and 9/7 against 12 and 17/13), and its manifest counts goldens for all five. A comment at the list says adding a suite means adding its validator there.</li></ul>
 <ul><li><strong><code>lint-report-v1.json</code> had no <code>generator</code> target</strong>, so <code>MIRI-GEN</code> was scoreable by its checklist while no conformant report could name it — <code>target</code> is required, and no conformant report could name the family it had just scored. This is the second time this enum has gone stale the same way: the consumption targets were missing until 0.10.0, which its own description records. It now records both, and says that a new family means a new value in the same change.</li></ul>
 <ul><li><strong>A severed bullet in <code>standards/consumption/README.md</code>.</strong> The Surface Conformance entry ended at &quot;18 numbered&quot; and its tail — the <code>MIRI-SURFACE</code> count and the one-profile-per-actor rationale — had been orphaned under the Agent Integration bullet, which was inserted into the middle of it. The rationale is now its own paragraph and names three programs rather than two. The suite&#x27;s fixture paragraph also still described one package built three ways, which has been five suites for two releases.</li></ul>
@@ -568,7 +573,7 @@
   <nav>
     <ol>
     
-      <li class="lvl2"><a href="#unreleased">Unreleased</a></li>
+      <li class="lvl2"><a href="#0120-2026-12-23">0.12.0 — 2026-12-23</a></li>
     
       <li class="lvl2"><a href="#0110-2026-12-23">0.11.0 — 2026-12-23</a></li>
     
@@ -646,7 +651,7 @@
 </script>
 
 <div class="footer">
-  <span>miri-standard · 0.11.0 · generated from the canonical check definitions</span>
+  <span>miri-standard · 0.12.0 · generated from the canonical check definitions</span>
   <span><a href="https://github.com/miri-whl/miri-standard/tree/main/schemas">schemas</a> · <a href="https://github.com/miri-whl/miri-standard/tree/main/standards">specifications</a></span>
 </div>
 </div></main>
