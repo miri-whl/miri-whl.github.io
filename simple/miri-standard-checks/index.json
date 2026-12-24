@@ -10,7 +10,9 @@
     {
       "filename": "miri_standard_checks-0.12.0-py3-none-any.whl",
       "url": "https://github.com/miri-whl/miri-standard/releases/download/0.12.0/miri_standard_checks-0.12.0-py3-none-any.whl",
-      "hashes": {},
+      "hashes": {
+        "sha256": "3a1625b0e12cdbe97d797141f77c9fe90fdbd2808b9d47adde8e298fe2e4ed89"
+      },
       "requires-python": ">=3.9",
       "yanked": false
     }
